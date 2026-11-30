@@ -2,13 +2,22 @@ import Link from "next/link";
 import { schools } from "@/data/site-data";
 import { allScheduleGames, allScheduleTeams } from "@/data/public-schedule-data";
 import { formatRecord } from "@/data/team-record";
-import type { Game } from "@/domain/models";
+import { curatedScheduleTeams } from "@/data/schedule-display-data";
+import type { Game, Team } from "@/domain/models";
 
 function formatDate(date: string) { return new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", timeZone: "UTC" }).format(new Date(`${date}T00:00:00Z`)); }
 
 function gameStatus(game: Game, result: boolean) {
   if (!result) return game.status === "postponed" ? "Postponed" : null;
   return "Final";
+}
+
+function CalendarRecord({ team }: { team: Team }) {
+  const games = allScheduleGames.filter((game) => game.teamId === team.id);
+  const league = team.league || curatedScheduleTeams.find((candidate) => candidate.id === team.id && candidate.league)?.league;
+  return <span className="rail-team-record">
+    ({formatRecord(games)}){league && <> ({formatRecord(games.filter((game) => game.leagueGame))}) {league}</>}
+  </span>;
 }
 
 export function HomeGameRail({ games, result = false, emptyMessage }: { games: Game[]; result?: boolean; emptyMessage: string }) {
@@ -37,8 +46,8 @@ export function HomeGameRail({ games, result = false, emptyMessage }: { games: G
           <strong className={awayWon ? "rail-team-winner" : undefined}><span>{awayTeam}</span>{awayScore !== undefined && <b>{awayScore}</b>}</strong>
           <strong className={homeWon ? "rail-team-winner" : undefined}><span>{homeTeam}</span>{homeScore !== undefined && <b>{homeScore}</b>}</strong>
         </> : <>
-          <strong>{school.name} <span className="rail-team-record">({formatRecord(allScheduleGames.filter((item) => item.teamId === team.id))})</span></strong>
-          <strong>{opponentPrefix}{game.opponent}{opponentTeam && <> <span className="rail-team-record">({formatRecord(allScheduleGames.filter((item) => item.teamId === opponentTeam.id))})</span></>}</strong>
+          <strong>{school.name} <CalendarRecord team={team} /></strong>
+          <strong>{opponentPrefix}{game.opponent}{opponentTeam && <> <CalendarRecord team={opponentTeam} /></>}</strong>
         </>}
         <small>{team.sportName}</small>
       </span>
