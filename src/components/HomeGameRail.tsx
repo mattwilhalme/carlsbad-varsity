@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { schools } from "@/data/site-data";
-import { allScheduleTeams } from "@/data/public-schedule-data";
+import { allScheduleGames, allScheduleTeams } from "@/data/public-schedule-data";
+import { formatRecord } from "@/data/team-record";
 import type { Game } from "@/domain/models";
 
 function formatDate(date: string) { return new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", timeZone: "UTC" }).format(new Date(`${date}T00:00:00Z`)); }
@@ -24,13 +25,21 @@ export function HomeGameRail({ games, result = false, emptyMessage }: { games: G
     const homeWon = result && homeScore !== undefined && awayScore !== undefined && homeScore > awayScore;
     const awayWon = result && homeScore !== undefined && awayScore !== undefined && awayScore > homeScore;
     const opponentPrefix = game.homeAway === "Away" ? "at " : game.homeAway === "Home" ? "vs. " : "";
+    const opponentTeam = allScheduleTeams.find((candidate) =>
+      candidate.sportSlug === team.sportSlug && candidate.season === team.season &&
+      [schools[candidate.schoolSlug].name, schools[candidate.schoolSlug].shortName]
+        .some((name) => name.toLowerCase() === game.opponent.trim().toLowerCase()),
+    );
     return <Link href={`/games/${game.id}/`} className="rail-game" key={game.id}>
       <span className="rail-game-meta"><time dateTime={game.date}>{formatDate(game.date)}</time>{status && <b className={game.result ? `outcome-${game.result.toLowerCase()}` : undefined}>{status}</b>}</span>
       <span className="rail-matchup">
         {result ? <>
           <strong className={awayWon ? "rail-team-winner" : undefined}><span>{awayTeam}</span>{awayScore !== undefined && <b>{awayScore}</b>}</strong>
           <strong className={homeWon ? "rail-team-winner" : undefined}><span>{homeTeam}</span>{homeScore !== undefined && <b>{homeScore}</b>}</strong>
-        </> : <><strong>{school.name}</strong><strong>{opponentPrefix}{game.opponent}</strong></>}
+        </> : <>
+          <strong>{school.name} <span className="rail-team-record">({formatRecord(allScheduleGames.filter((item) => item.teamId === team.id))})</span></strong>
+          <strong>{opponentPrefix}{game.opponent}{opponentTeam && <> <span className="rail-team-record">({formatRecord(allScheduleGames.filter((item) => item.teamId === opponentTeam.id))})</span></>}</strong>
+        </>}
         <small>{team.sportName}</small>
       </span>
     </Link>;
