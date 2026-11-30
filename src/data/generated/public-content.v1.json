@@ -1,7 +1,7 @@
 {
   "articles": {
     "version": "north-county-varsity.articles.v1",
-    "generatedAt": "2026-11-30T16:12:10.766Z",
+    "generatedAt": "2026-11-30T19:46:05.167Z",
     "articles": [
       {
         "id": "30",
@@ -122,7 +122,7 @@
   },
   "homepage": {
     "version": "north-county-varsity.homepage.v1",
-    "generatedAt": "2026-11-30T16:12:10.844Z",
+    "generatedAt": "2026-11-30T19:46:05.216Z",
     "homepage": {
       "id": "1",
       "title": "North County Varsity",
@@ -148,7 +148,7 @@
   },
   "scheduleDisplay": {
     "version": "north-county-varsity.schedule-display.v2",
-    "generatedAt": "2026-11-30T16:12:11.144Z",
+    "generatedAt": "2026-11-30T19:46:05.448Z",
     "display": {
       "id": "1",
       "title": "North County Varsity Schedule Display",
@@ -231,25 +231,8 @@
               "opponentScore": 67,
               "scoreSource": "maxpreps",
               "scoreSourceUrl": null,
-              "scoreUpdatedAt": "2026-11-30T08:42:23.348Z",
-              "updatedAt": "2026-11-30T08:42:23.350Z"
-            },
-            {
-              "id": "cms-5",
-              "date": "2026-11-24",
-              "startsAt": null,
-              "timeTBD": true,
-              "eventTitle": "San Diego Thanksgiving Classic",
-              "opponent": "Mira Mesa",
-              "site": "away",
-              "venue": null,
-              "status": "final",
-              "teamScore": 74,
-              "opponentScore": 67,
-              "scoreSource": "maxpreps",
-              "scoreSourceUrl": null,
-              "scoreUpdatedAt": "2026-11-30T08:42:23.610Z",
-              "updatedAt": "2026-11-30T08:42:23.611Z"
+              "scoreUpdatedAt": "2026-11-30T19:43:47.886Z",
+              "updatedAt": "2026-11-30T19:43:47.888Z"
             },
             {
               "id": "cms-169",
@@ -267,6 +250,23 @@
               "scoreSourceUrl": null,
               "scoreUpdatedAt": "2026-11-27T19:36:13.857Z",
               "updatedAt": "2026-11-27T19:36:13.861Z"
+            },
+            {
+              "id": "cms-5",
+              "date": "2026-11-27",
+              "startsAt": null,
+              "timeTBD": true,
+              "eventTitle": "San Diego Thanksgiving Classic",
+              "opponent": "Bonita Vista",
+              "site": "neutral",
+              "venue": null,
+              "status": "final",
+              "teamScore": 50,
+              "opponentScore": 72,
+              "scoreSource": "maxpreps",
+              "scoreSourceUrl": null,
+              "scoreUpdatedAt": "2026-11-30T19:43:25.760Z",
+              "updatedAt": "2026-11-30T19:43:25.765Z"
             },
             {
               "id": "cms-7",
@@ -660,13 +660,13 @@
               "opponent": "Los Alamitos",
               "site": "away",
               "venue": "Marina High School Gym, 15871 Springdale St, Huntington Beach, California, 92649, United States",
-              "status": "scheduled",
-              "teamScore": null,
-              "opponentScore": null,
-              "scoreSource": null,
+              "status": "final",
+              "teamScore": 53,
+              "opponentScore": 60,
+              "scoreSource": "maxpreps",
               "scoreSourceUrl": null,
-              "scoreUpdatedAt": "2026-11-30T08:42:47.531Z",
-              "updatedAt": "2026-11-30T08:42:47.532Z"
+              "scoreUpdatedAt": "2026-11-30T19:44:45.421Z",
+              "updatedAt": "2026-11-30T19:44:45.427Z"
             },
             {
               "id": "cms-34",
