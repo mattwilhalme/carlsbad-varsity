@@ -14,9 +14,9 @@ const ARTICLE_KEYS = new Set([
 const HOMEPAGE_KEYS = new Set(["id", "title", "publication", "updatedAt", "stories"]);
 const SCHEDULE_DISPLAY_KEYS = new Set(["id", "title", "publication", "updatedAt", "sources"]);
 const SCHEDULE_SOURCE_KEYS = new Set(["scheduleImportId", "destinations", "team", "startsOn", "endsOn", "games"]);
-const SCHEDULE_TEAM_KEYS = new Set(["id", "season", "school", "sport"]);
+const SCHEDULE_TEAM_KEYS = new Set(["id", "season", "school", "sport", "league"]);
 const SCHEDULE_RELATION_KEYS = new Set(["id", "name", "slug"]);
-const SCHEDULE_GAME_KEYS = new Set(["id", "date", "startsAt", "timeTBD", "eventTitle", "opponent", "site", "venue", "status", "teamScore", "opponentScore", "scoreSource", "scoreSourceUrl", "scoreUpdatedAt", "updatedAt"]);
+const SCHEDULE_GAME_KEYS = new Set(["id", "date", "startsAt", "timeTBD", "eventTitle", "leagueGame", "opponent", "site", "venue", "status", "teamScore", "opponentScore", "scoreSource", "scoreSourceUrl", "scoreUpdatedAt", "updatedAt"]);
 
 function rejectPrivateFields(value, allowed, label) {
   for (const key of Object.keys(value)) {
@@ -82,11 +82,13 @@ export function validateScheduleDisplaySnapshot(value) {
     importIds.add(source.scheduleImportId);
     if (!source.destinations.length || source.destinations.some((item) => !destinations.has(item))) throw new Error("Invalid public schedule destination");
     rejectPrivateFields(source.team, SCHEDULE_TEAM_KEYS, "public schedule team");
+    if (source.team.league != null && typeof source.team.league !== "string") throw new Error("Invalid public schedule league");
     for (const relation of [source.team.school, source.team.sport]) {
       if (relation !== null) rejectPrivateFields(relation, SCHEDULE_RELATION_KEYS, "public schedule relation");
     }
     for (const game of source.games) {
       rejectPrivateFields(game, SCHEDULE_GAME_KEYS, "public schedule game");
+      if (game.leagueGame !== undefined && typeof game.leagueGame !== "boolean") throw new Error("Invalid public league game flag");
       if (typeof game.id !== "string" || gameIds.has(game.id) || typeof game.date !== "string") throw new Error("Invalid or duplicate public schedule game");
       const hasTeamScore = game.teamScore !== null;
       const hasOpponentScore = game.opponentScore !== null;

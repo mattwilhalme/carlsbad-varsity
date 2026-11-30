@@ -28,6 +28,7 @@ export interface Team {
   sportName: string;
   level: "Varsity";
   season: string;
+  league?: string;
 }
 
 export type GameSite = "Home" | "Away" | "Neutral";
@@ -61,6 +62,8 @@ export interface Game {
   time?: string;
   opponent: string;
   eventTitle?: string;
+  leagueGame?: boolean;
+  league?: string;
   opponentShortName?: string;
   opponentLogo?: string;
   homeAway: GameSite;

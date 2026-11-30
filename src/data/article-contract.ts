@@ -80,6 +80,7 @@ export interface PublicScheduleDisplaySnapshotV2 {
       team: {
         id: string;
         season: string;
+        league?: string | null;
         school: { id: string; name: string; slug: string } | null;
         sport: { id: string; name: string; slug: string } | null;
       };
@@ -91,6 +92,7 @@ export interface PublicScheduleDisplaySnapshotV2 {
         startsAt: string | null;
         timeTBD: boolean;
         eventTitle: string | null;
+        leagueGame?: boolean;
         opponent: string;
         site: "home" | "away" | "neutral";
         venue: string | null;

@@ -2,7 +2,7 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { cities, games, schoolPath, schools } from "@/data/site-data";
 import { SeasonSchedule } from "@/components/SeasonSchedule";
 import type { Game, Team } from "@/domain/models";
-import { hasPublishedScheduleDisplay } from "@/data/schedule-display-data";
+import { curatedScheduleSources, hasPublishedScheduleDisplay } from "@/data/schedule-display-data";
 
 export function TeamPage({ cmsSchedules, team }: { cmsSchedules: Record<string, Game[]>; team: Team }) {
   const school = schools[team.schoolSlug];
@@ -13,6 +13,12 @@ export function TeamPage({ cmsSchedules, team }: { cmsSchedules: Record<string, 
     [team.season]: [...teamGames, ...(cmsSchedules[team.season] || [])],
   };
   const currentSeason = Object.keys(schedules).sort((a, b) => b.localeCompare(a))[0] || team.season;
+  const leagues = Object.fromEntries(curatedScheduleSources
+    .filter((source) => source.destinations.includes("team-page") && source.team.schoolSlug === team.schoolSlug && source.team.sportSlug === team.sportSlug && source.team.league)
+    .map(({ team }) => [team.season, team.league]));
+  for (const [season, seasonGames] of Object.entries(schedules)) {
+    leagues[season] ??= seasonGames.find((game) => game.league)?.league;
+  }
   const theme = { "--team-primary": school.colors.primary, "--team-gold": school.colors.gold } as React.CSSProperties;
 
   return (
@@ -30,7 +36,7 @@ export function TeamPage({ cmsSchedules, team }: { cmsSchedules: Record<string, 
 
       <div className="page-shell editorial-grid">
         <section className="schedule section-rule" aria-labelledby="schedule-heading">
-          <SeasonSchedule schedules={schedules} school={school} />
+          <SeasonSchedule schedules={schedules} school={school} leagues={leagues} />
         </section>
 
       </div>

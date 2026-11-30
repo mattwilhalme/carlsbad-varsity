@@ -10,12 +10,16 @@ interface CMSGame {
   homeAway: GameSite;
   location?: string;
   status: GameStatus;
+  leagueGame?: boolean;
+  teamScore?: number;
+  opponentScore?: number;
   sourceUrl?: string;
   updatedAt?: string;
 }
 
 interface CMSSeason {
   season: string;
+  league?: string | null;
   games: CMSGame[];
 }
 
@@ -45,6 +49,7 @@ export async function getCMSSchedule(team: Team): Promise<Record<string, Game[]>
       const teamId = `${team.schoolSlug}-${team.sportSlug}-${label}`;
       return [label, season.games.map((game) => ({
         ...game,
+        league: season.league || undefined,
         teamId,
         dataStatus: "verified" as const,
         cmsManaged: true,

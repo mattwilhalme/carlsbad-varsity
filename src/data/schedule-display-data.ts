@@ -32,6 +32,7 @@ export const curatedScheduleSources = (display?.sources || []).flatMap((source) 
     sportName: source.team.sport?.name || sportSlug,
     level: "Varsity",
     season,
+    league: source.team.league || undefined,
   };
   const games: Game[] = source.games.map((game) => {
     const teamScore = typeof game.teamScore === "number" ? game.teamScore : undefined;
@@ -50,6 +51,7 @@ export const curatedScheduleSources = (display?.sources || []).flatMap((source) 
       time: gameTime(game.startsAt, game.timeTBD),
       opponent: game.opponent,
       eventTitle: game.eventTitle || undefined,
+      leagueGame: game.leagueGame,
       homeAway: game.site === "home" ? "Home" : game.site === "away" ? "Away" : "Neutral",
       location: game.venue || undefined,
       status: game.status,
