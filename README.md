@@ -6,6 +6,7 @@ An independent varsity sports news and schedules platform for North County San D
 
 ```bash
 npm install
+cp .env.example .env.local
 npm run dev
 ```
 
@@ -43,6 +44,14 @@ Only public origins belong in this frontend. Payload secrets, database URLs, sto
 
 With both development servers running, use **Preview** from a Payload article. Payload opens the static-compatible `/preview/` frontend route, which sends a short-lived, slug-bound bearer token to the CMS preview endpoint and renders the draft through the same article presentation component as published stories. Preview content is never written to the generated public bundle. Treat preview URLs as private while they remain valid.
 
+## PostHog analytics
+
+PostHog initializes in `src/instrumentation-client.ts` when
+`NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN` is set. Add the public project token and
+ingestion host from PostHog Project settings to `.env.local`. Page views,
+page leaves, and common interactions are then captured automatically by the
+browser SDK.
+
 ## GitHub Pages
 
 Every push to `main` builds and deploys the static export to GitHub Pages. The workflow sets the `/carlsbad-varsity` base path used by the project site URL.
@@ -52,6 +61,13 @@ Published CMS content is synchronized by the dedicated **Sync published CMS cont
 If a sync fails, open its Actions run and inspect **Verify published-content contracts** or **Synchronize published content**, then use **Re-run failed jobs** after the CMS is healthy. An unavailable or malformed CMS response never replaces the committed snapshot. To restore earlier content, use `git log -- src/data/generated/public-content.v1.json`, restore that file from the chosen commit with `git restore --source=<commit> -- src/data/generated/public-content.v1.json`, review it, commit, and push; the push deploys the restored snapshot.
 
 The static Request Coverage page submits to the private North County Press CMS. Set `NEXT_PUBLIC_CMS_URL` at build time to override the default `https://north-county-press.onrender.com` CMS origin.
+
+For production analytics, add these GitHub Actions repository variables under
+**Settings → Secrets and variables → Actions → Variables**:
+
+- `POSTHOG_PROJECT_TOKEN`: the public `phc_...` project token
+- `POSTHOG_HOST`: the regional ingestion host (for example,
+  `https://us.i.posthog.com`)
 
 ## Data policy
 
