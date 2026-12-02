@@ -37,7 +37,7 @@ export function SchoolPageView({ school }: { school: School }) {
         </div>
       </section>
       <div className="page-shell school-page-grid">
-        <SchoolNewsWell stories={stories} />
+        <SchoolNewsWell stories={stories} schoolSlug={school.slug} />
         <SchoolSchedule school={school} seasons={seasons} />
       </div>
     </main>
