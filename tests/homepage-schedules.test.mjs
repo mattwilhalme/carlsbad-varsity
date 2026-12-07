@@ -3,22 +3,21 @@ import { readFile } from "node:fs/promises";
 import test from "node:test";
 
 const homepage = await readFile(new URL("../src/app/page.tsx", import.meta.url), "utf8");
-const rail = await readFile(new URL("../src/components/HomeGameRail.tsx", import.meta.url), "utf8");
+const scoreboard = await readFile(new URL("../src/components/Scoreboard.tsx", import.meta.url), "utf8");
 
-test("homepage schedule rails use curated placements without placeholder games", () => {
+test("homepage scoreboard uses curated placements and excludes placeholder games", () => {
   assert.match(homepage, /getCuratedHomepageGames\(\)/);
-  assert.match(homepage, /hasPublishedScheduleDisplay \? curatedGames\.upcoming/);
-  assert.match(homepage, /hasPublishedScheduleDisplay \? curatedGames\.results/);
-  assert.match(homepage, /game\.dataStatus === "verified"/);
+  assert.match(homepage, /curatedSchedule=\{curatedGames\.upcoming/);
+  assert.match(homepage, /curatedScores=\{curatedGames\.results/);
+  assert.match(homepage, /game\.dataStatus !== "verified"/);
+  assert.match(scoreboard, /curated\.length \? curated : dated/);
 });
 
-test("homepage game cards support CMS teams and honest empty states", () => {
-  assert.match(rail, /allScheduleTeams\.find/);
-  assert.doesNotMatch(rail, /\(1-0\)/);
-  assert.match(rail, /return "Final"/);
-  assert.match(rail, /className="rail-empty"/);
-  assert.match(rail, /rail-team-winner/);
-  assert.match(rail, /awayScore/);
+test("scoreboard uses scored finals and renders empty states", () => {
+  assert.match(scoreboard, /game\.status === "final" && Number\.isInteger\(game\.teamScore\) && Number\.isInteger\(game\.opponentScore\)/);
+  assert.match(scoreboard, /No recent results available/);
+  assert.match(scoreboard, /No upcoming games available/);
+  assert.match(scoreboard, /data-winner/);
 });
 
 test("game pages use plain-language outcomes and omit venue and score-source facts", async () => {
