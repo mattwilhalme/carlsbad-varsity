@@ -423,8 +423,8 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--brand-gold); o
 .school-directory li a { display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; align-items: center; gap: 10px; min-height: 54px; padding: 6px 4px; text-decoration: none; }
 .school-directory li a:hover { background: var(--wash); }
 .school-directory small { display: block; margin-top: 3px; color: var(--muted); }
-.directory-logo { display: grid; width: 34px; height: 34px; place-items: center; color: var(--ink); background: var(--wash); font-weight: 800; }
-.directory-logo img, .school-identity-logo img { object-fit: contain; }
+.directory-initials { display: grid; width: 34px; height: 34px; place-items: center; border: 2px solid; border-radius: 50%; font-size: .62rem; font-weight: 800; }
+.school-identity-logo img { object-fit: contain; }
 .school-team-links { display: flex; flex-wrap: wrap; gap: 8px 16px; font-weight: 700; }
 .school-identity-logo { display: inline-flex; width: 52px; height: 52px; }
 .publication-header button:focus-visible, .school-directory input:focus-visible { outline: 3px solid var(--brand-gold); outline-offset: 2px; }

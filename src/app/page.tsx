@@ -21,7 +21,8 @@ export default function Home() {
   });
   return <main className="editorial-home">
     <div className="page-shell homepage-layout">
-      <Scoreboard entries={entries} teams={allScheduleTeams} schools={options}
+      <Scoreboard initialToday={new Intl.DateTimeFormat("en-CA", { dateStyle: "short", timeZone: "America/Los_Angeles" }).format(new Date())}
+        entries={entries} teams={allScheduleTeams} schools={options}
         curatedScores={curatedGames.results.map((game) => game.id)} curatedSchedule={curatedGames.upcoming.map((game) => game.id)} />
       <section className="homepage-news" aria-labelledby="top-stories-heading">
         <h1 id="top-stories-heading" className="latest-coverage-title">Latest Coverage</h1>

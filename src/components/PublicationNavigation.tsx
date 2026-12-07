@@ -2,9 +2,8 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { StoryImage } from "@/components/StoryImage";
 
-type DirectorySchool = { slug: string; name: string; city: string; logo: string; href: string };
+type DirectorySchool = { slug: string; name: string; city: string; initials: string; primary: string; accent: string; ink: string; href: string };
 const pacific = "America/Los_Angeles";
 const longDate = new Intl.DateTimeFormat("en-US", { dateStyle: "full", timeZone: pacific });
 const shortDate = new Intl.DateTimeFormat("en-US", {
@@ -72,9 +71,10 @@ export function PublicationNavigation({ directory }: { directory: DirectorySchoo
         {results.length ? <ul>{results.map((school) => (
           <li key={school.slug}>
             <Link href={school.href} onClick={() => dialog.current?.close()}>
-              <span className="directory-logo" aria-hidden="true">{school.logo
-                ? <StoryImage src={school.logo} alt="" width={34} height={34} sizes="34px" />
-                : school.name.slice(0, 1)}</span>
+              <span className="directory-initials" aria-hidden="true"
+                style={{ backgroundColor: school.primary, borderColor: school.accent, color: school.ink }}>
+                {school.initials}
+              </span>
               <span><strong>{school.name}</strong><small>{school.city}</small></span>
               <span aria-hidden="true">›</span>
             </Link>

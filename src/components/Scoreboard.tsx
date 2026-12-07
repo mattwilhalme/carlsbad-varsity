@@ -41,11 +41,11 @@ function uniqueMatchups(entries: Entry[]) {
   ));
 }
 
-export function Scoreboard({ entries, schools, teams, curatedScores, curatedSchedule }: {
-  entries: Entry[]; schools: SchoolOption[]; teams: Team[]; curatedScores: string[]; curatedSchedule: string[];
+export function Scoreboard({ entries, schools, teams, curatedScores, curatedSchedule, initialToday }: {
+  entries: Entry[]; schools: SchoolOption[]; teams: Team[]; curatedScores: string[]; curatedSchedule: string[]; initialToday: string;
 }) {
   const [filters, setFilters] = useState(defaults);
-  const [today, setToday] = useState("");
+  const [today, setToday] = useState(initialToday);
   useEffect(() => {
     const update = () => setFilters(readFilters());
     const tick = () => setToday(pacificDate.format(new Date()));
@@ -69,6 +69,8 @@ export function Scoreboard({ entries, schools, teams, curatedScores, curatedSche
     setFilters(next);
   }
 
+  const month = Number(today.slice(5, 7));
+  const seasonStart = Number(today.slice(0, 4)) - (month >= 7 ? 0 : 1);
   const selectedSchool = schools.find((school) => school.slug === filters.school);
   const eligibleTeams = teams.filter((team) => filters.level === "All" || team.level === "Varsity");
   const sports = new Map(eligibleTeams
@@ -85,7 +87,7 @@ export function Scoreboard({ entries, schools, teams, curatedScores, curatedSche
     entry.team.schoolSlug === selectedSchool.slug || entry.opponentSchoolSlug === selectedSchool.slug);
   const scoreView = filters.view === "Scores";
   const sorted = matchingGames
-    .filter((entry) => scoreView ? finalScore(entry) : entry.status !== "final" && (!today || entry.date >= today || Boolean(filters.date)))
+    .filter((entry) => scoreView ? finalScore(entry) && (Boolean(filters.sport) || Number(entry.team.season.slice(0, 4)) === seasonStart) : entry.status !== "final" && (!today || entry.date >= today || Boolean(filters.date)))
     .sort((a, b) => (scoreView ? b.date.localeCompare(a.date) : a.date.localeCompare(b.date)) || (a.time ?? "").localeCompare(b.time ?? ""));
   const curatedIds = scoreView ? curatedScores : curatedSchedule;
   const curated = !selectedSchool && !filters.sport && !filters.date && filters.level === "Varsity" && !filters.full
@@ -171,8 +173,8 @@ export function Scoreboard({ entries, schools, teams, curatedScores, curatedSche
               <span>{!selectedDate && <time dateTime={entry.date}>{displayDate.format(new Date(`${entry.date}T00:00:00Z`))}</time>}
                 {!filters.sport && <small>{entry.team.sportName}</small>}</span>
               <span className="scoreboard-matchup">
-                <span data-winner={scoreView && (entry.teamScore ?? 0) > (entry.opponentScore ?? 0)}>{school?.logo && <StoryImage src={school.logo} alt="" width={20} height={20} sizes="20px" />}<b>{school?.name ?? entry.team.schoolSlug}</b>{scoreView && <strong>{entry.teamScore}{(entry.teamScore ?? 0) > (entry.opponentScore ?? 0) && <span className="visually-hidden">, winner</span>}</strong>}</span>
-                <span data-winner={scoreView && (entry.opponentScore ?? 0) > (entry.teamScore ?? 0)}>{opponent?.logo && <StoryImage src={opponent.logo} alt="" width={20} height={20} sizes="20px" />}<b>{entry.opponent}</b>{scoreView && <strong>{entry.opponentScore}{(entry.opponentScore ?? 0) > (entry.teamScore ?? 0) && <span className="visually-hidden">, winner</span>}</strong>}</span>
+                <span data-winner={scoreView && (entry.teamScore ?? 0) > (entry.opponentScore ?? 0)}>{scoreView && school?.logo && <StoryImage src={school.logo} alt="" width={20} height={20} sizes="20px" />}<b>{school?.name ?? entry.team.schoolSlug}</b>{scoreView && <strong>{entry.teamScore}{(entry.teamScore ?? 0) > (entry.opponentScore ?? 0) && <span className="visually-hidden">, winner</span>}</strong>}</span>
+                <span data-winner={scoreView && (entry.opponentScore ?? 0) > (entry.teamScore ?? 0)}>{scoreView && opponent?.logo && <StoryImage src={opponent.logo} alt="" width={20} height={20} sizes="20px" />}<b>{entry.opponent}</b>{scoreView && <strong>{entry.opponentScore}{(entry.opponentScore ?? 0) > (entry.teamScore ?? 0) && <span className="visually-hidden">, winner</span>}</strong>}</span>
               </span>
               <span className="scoreboard-status">{scoreView ? "Final" : entry.status === "scheduled" ? entry.time || "TBD" : entry.status}
                 {!scoreView && <small>{entry.homeAway}</small>}</span>
