@@ -1,7 +1,7 @@
 {
   "articles": {
     "version": "north-county-varsity.articles.v1",
-    "generatedAt": "2026-12-07T18:35:52.709Z",
+    "generatedAt": "2026-12-07T19:03:24.427Z",
     "articles": [
       {
         "id": "30",
@@ -122,7 +122,7 @@
   },
   "homepage": {
     "version": "north-county-varsity.homepage.v1",
-    "generatedAt": "2026-12-07T18:35:52.807Z",
+    "generatedAt": "2026-12-07T19:03:24.794Z",
     "homepage": {
       "id": "1",
       "title": "North County Varsity",
@@ -148,7 +148,7 @@
   },
   "scheduleDisplay": {
     "version": "north-county-varsity.schedule-display.v2",
-    "generatedAt": "2026-12-07T18:35:53.966Z",
+    "generatedAt": "2026-12-07T19:03:25.095Z",
     "display": {
       "id": "1",
       "title": "North County Varsity Schedule Display",
@@ -989,5 +989,81 @@
         }
       ]
     }
+  },
+  "schoolCatalog": {
+    "version": "north-county-varsity.schools.v1",
+    "schools": [
+      {
+        "slug": "carlsbad",
+        "name": "Carlsbad",
+        "shortName": "Carlsbad",
+        "city": "Carlsbad",
+        "region": "North County San Diego",
+        "mascot": "Lancers",
+        "officialUrl": "https://chs.carlsbadusd.net/",
+        "colors": {
+          "primary": "#4A2E80",
+          "gold": "#C5A059",
+          "bright": "#FFD700",
+          "ink": "#000000"
+        }
+      },
+      {
+        "slug": "la-costa-canyon",
+        "name": "La Costa Canyon",
+        "shortName": "La Costa Canyon",
+        "city": "Carlsbad",
+        "region": "North County San Diego",
+        "mascot": "Mavericks",
+        "officialUrl": "https://lc.sduhsd.net/",
+        "colors": {
+          "primary": "#1F3372",
+          "gold": "#AAA06C",
+          "ink": "#FFFFFF"
+        }
+      },
+      {
+        "slug": "rancho-buena-vista",
+        "name": "Rancho Buena Vista",
+        "shortName": "Rancho Buena Vista",
+        "city": "Vista",
+        "region": "North County San Diego",
+        "mascot": "Longhorns",
+        "officialUrl": "https://rbv.vistausd.org/",
+        "colors": {
+          "primary": "#701C32",
+          "gold": "#C6C8CA",
+          "ink": "#FFFFFF"
+        }
+      },
+      {
+        "slug": "sage-creek",
+        "name": "Sage Creek",
+        "shortName": "Sage Creek",
+        "city": "Carlsbad",
+        "region": "North County San Diego",
+        "mascot": "Bobcats",
+        "officialUrl": "https://schs.carlsbadusd.net/",
+        "colors": {
+          "primary": "#004400",
+          "gold": "#B9A028",
+          "ink": "#07110a"
+        }
+      },
+      {
+        "slug": "torrey-pines",
+        "name": "Torrey Pines",
+        "shortName": "Torrey Pines",
+        "city": "San Diego",
+        "region": "North County San Diego",
+        "mascot": "Falcons",
+        "officialUrl": "https://tp.sduhsd.net/",
+        "colors": {
+          "primary": "#8C1834",
+          "gold": "#F1C24A",
+          "ink": "#FFFFFF"
+        }
+      }
+    ]
   }
 }
