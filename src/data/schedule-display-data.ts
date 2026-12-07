@@ -1,11 +1,11 @@
 import type { PublicScheduleDisplaySnapshotV2 } from "@/data/article-contract";
 import publicContent from "@/data/generated/public-content.v1.json";
-import type { Game, SchoolSlug, SportSlug, Team } from "@/domain/models";
+import { cmsTeams, schools, teamIdFor } from "@/data/site-data";
+import type { Game, Team } from "@/domain/models";
 
 const snapshot = (publicContent as unknown as { scheduleDisplay: PublicScheduleDisplaySnapshotV2 }).scheduleDisplay;
 const display = snapshot.display;
-const schoolSlugs = new Set<SchoolSlug>(["carlsbad", "sage-creek"]);
-const sportSlugs = new Set<SportSlug>(["boys-basketball", "girls-basketball"]);
+type PublicGame = NonNullable<PublicScheduleDisplaySnapshotV2["display"]>["sources"][number]["games"][number];
 
 function displaySeason(value: string) {
   return value.replace(/(\d{4})-(\d{2})/, "$1–$2");
@@ -20,13 +20,49 @@ function gameTime(startsAt: string | null, timeTBD: boolean) {
 
 export const hasPublishedScheduleDisplay = Boolean(display);
 
+function mapPublicGame(game: PublicGame, team: Team): Game {
+  const { schoolSlug, sportSlug, season } = team;
+  const teamScore = typeof game.teamScore === "number" ? game.teamScore : undefined;
+  const opponentScore = typeof game.opponentScore === "number" ? game.opponentScore : undefined;
+  const result = teamScore !== undefined && opponentScore !== undefined
+    ? teamScore > opponentScore ? "W" : teamScore < opponentScore ? "L" : "T"
+    : undefined;
+  return {
+    id: game.id,
+    teamId: team.id,
+    schoolSlug,
+    sportSlug,
+    sportName: team.sportName,
+    season,
+    date: game.date,
+    time: gameTime(game.startsAt, game.timeTBD),
+    opponent: game.opponent,
+    eventTitle: game.eventTitle || undefined,
+    leagueGame: game.leagueGame,
+    homeAway: game.site === "home" ? "Home" : game.site === "away" ? "Away" : "Neutral",
+    location: game.venue || undefined,
+    status: game.status,
+    teamScore,
+    opponentScore,
+    result,
+    scoreSource: game.scoreSource ?? undefined,
+    scoreSourceUrl: game.scoreSourceUrl ?? undefined,
+    scoreUpdatedAt: game.scoreUpdatedAt ?? undefined,
+    updatedAt: game.updatedAt,
+    dataStatus: "verified",
+    cmsManaged: true,
+  };
+}
+
+export const cmsScheduleGames = cmsTeams.flatMap(({ team, games }) => games.map((game) => mapPublicGame(game, team)));
+
 export const curatedScheduleSources = (display?.sources || []).flatMap((source) => {
-  const schoolSlug = source.team.school?.slug as SchoolSlug | undefined;
-  const sportSlug = source.team.sport?.slug as SportSlug | undefined;
-  if (!schoolSlug || !sportSlug || !schoolSlugs.has(schoolSlug) || !sportSlugs.has(sportSlug)) return [];
+  const schoolSlug = source.team.school?.slug;
+  const sportSlug = source.team.sport?.slug;
+  if (!schoolSlug || !sportSlug || !Object.hasOwn(schools, schoolSlug)) return [];
   const season = displaySeason(source.team.season);
   const team: Team = {
-    id: `${schoolSlug}-${sportSlug}-${season}`,
+    id: teamIdFor({ schoolSlug, sportSlug, season, level: "Varsity" }),
     schoolSlug,
     sportSlug,
     sportName: source.team.sport?.name || sportSlug,
@@ -34,38 +70,7 @@ export const curatedScheduleSources = (display?.sources || []).flatMap((source) 
     season,
     league: source.team.league || undefined,
   };
-  const games: Game[] = source.games.map((game) => {
-    const teamScore = typeof game.teamScore === "number" ? game.teamScore : undefined;
-    const opponentScore = typeof game.opponentScore === "number" ? game.opponentScore : undefined;
-    const result = teamScore !== undefined && opponentScore !== undefined
-      ? teamScore > opponentScore ? "W" : teamScore < opponentScore ? "L" : "T"
-      : undefined;
-    return {
-      id: game.id,
-      teamId: team.id,
-      schoolSlug,
-      sportSlug,
-      sportName: team.sportName,
-      season,
-      date: game.date,
-      time: gameTime(game.startsAt, game.timeTBD),
-      opponent: game.opponent,
-      eventTitle: game.eventTitle || undefined,
-      leagueGame: game.leagueGame,
-      homeAway: game.site === "home" ? "Home" : game.site === "away" ? "Away" : "Neutral",
-      location: game.venue || undefined,
-      status: game.status,
-      teamScore,
-      opponentScore,
-      result,
-      scoreSource: game.scoreSource ?? undefined,
-      scoreSourceUrl: game.scoreSourceUrl ?? undefined,
-      scoreUpdatedAt: game.scoreUpdatedAt ?? undefined,
-      updatedAt: game.updatedAt,
-      dataStatus: "verified",
-      cmsManaged: true,
-    };
-  });
+  const games = source.games.map((game) => mapPublicGame(game, team));
   return [{ ...source, team, games }];
 });
 

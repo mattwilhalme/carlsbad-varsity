@@ -1,17 +1,9 @@
+import { schoolCatalog } from "@/data/school-catalog";
 import type { City, CitySlug, Game, School, SchoolSlug, SportSlug, Team } from "@/domain/models";
-
-export const cities: Record<CitySlug, City> = {
-  carlsbad: {
-    slug: "carlsbad",
-    name: "Carlsbad",
-    region: "North County San Diego",
-    schoolSlugs: ["carlsbad", "sage-creek"],
-  },
-};
 
 export const siteUrl = "https://mattwilhalme.github.io/carlsbad-varsity";
 
-export const schools: Record<SchoolSlug, School> = {
+const legacySchools: Record<SchoolSlug, School> = {
   carlsbad: {
     slug: "carlsbad",
     citySlug: "carlsbad",
@@ -45,12 +37,56 @@ const team = (schoolSlug: SchoolSlug, sportSlug: SportSlug, sportName: string, s
   season,
 });
 
-export const teams: Team[] = [
+const legacyTeams: Team[] = [
   team("carlsbad", "boys-basketball", "Boys’ Basketball", "2025–26"),
   team("carlsbad", "girls-basketball", "Girls’ Basketball", "2025–26"),
   team("sage-creek", "boys-basketball", "Boys’ Basketball", "2025–26"),
   team("sage-creek", "girls-basketball", "Girls’ Basketball", "2025–26"),
 ];
+
+export function teamIdFor(team: Pick<Team, "schoolSlug" | "sportSlug" | "season" | "level">) {
+  const prefix = `${team.schoolSlug}-${team.sportSlug}`;
+  return team.level === "Varsity" ? `${prefix}-${team.season}` : `${prefix}-${team.level.toLowerCase()}-${team.season}`;
+}
+
+export const cmsTeams = (schoolCatalog?.teams ?? []).map(({ games, ...team }) => ({
+  team: { ...team, id: teamIdFor(team) },
+  games,
+}));
+const teamsById = new Map(cmsTeams.map(({ team }) => [team.id, team]));
+for (const team of legacyTeams) {
+  if ((!schoolCatalog || schoolCatalog.schools.some((school) => school.slug === team.schoolSlug)) && !teamsById.has(team.id)) {
+    teamsById.set(team.id, team);
+  }
+}
+export const teams = [...teamsById.values()].sort((a, b) =>
+  Number(b.level === "Varsity") - Number(a.level === "Varsity") || b.season.localeCompare(a.season),
+);
+
+export const schools: Record<SchoolSlug, School> = schoolCatalog
+  ? Object.fromEntries(schoolCatalog.schools.map((school) => [school.slug, {
+    slug: school.slug,
+    name: school.name,
+    shortName: school.shortName,
+    mascot: school.mascot,
+    officialUrl: school.officialUrl,
+    citySlug: school.citySlug,
+    colors: school.colors,
+    logo: school.logo || legacySchools[school.slug]?.logo || "",
+    sports: [...new Set(teams.filter((team) => team.schoolSlug === school.slug).map((team) => team.sportSlug))],
+  }]))
+  : legacySchools;
+
+export const cities: Record<CitySlug, City> = {};
+for (const school of schoolCatalog?.schools ?? [
+  { citySlug: "carlsbad", city: "Carlsbad", region: "North County San Diego", slug: "carlsbad" },
+  { citySlug: "carlsbad", city: "Carlsbad", region: "North County San Diego", slug: "sage-creek" },
+]) {
+  cities[school.citySlug] ??= { slug: school.citySlug, name: school.city, region: school.region, schoolSlugs: [] };
+  cities[school.citySlug].schoolSlugs.push(school.slug);
+}
+
+export const teamRoutes = teams.filter((team) => getTeam(team.schoolSlug, team.sportSlug) === team);
 
 const BOYS_ID = "sage-creek-boys-basketball-2025–26";
 const GIRLS_ID = "sage-creek-girls-basketball-2025–26";
@@ -77,7 +113,7 @@ function verifiedGames(teamId: string, sourceUrl: string, rows: ScheduleRow[]): 
   }));
 }
 
-export const games: Game[] = [
+const legacyGames: Game[] = [
   { id: "carlsbad-bbb-2026-001", teamId: "carlsbad-boys-basketball-2025–26", date: "2026-11-12", time: "7:00 PM", opponent: "Oceanside", homeAway: "Home", location: "Carlsbad", status: "scheduled", dataStatus: "placeholder" },
   { id: "carlsbad-gbb-2026-001", teamId: "carlsbad-girls-basketball-2025–26", date: "2026-11-14", time: "5:30 PM", opponent: "Vista", homeAway: "Away", status: "scheduled", dataStatus: "placeholder" },
   { id: "carlsbad-bbb-2026-002", teamId: "carlsbad-boys-basketball-2025–26", date: "2026-11-18", time: "6:30 PM", opponent: "La Costa Canyon", homeAway: "Home", location: "Carlsbad", status: "scheduled", dataStatus: "placeholder" },
@@ -147,6 +183,8 @@ export const games: Game[] = [
   ]),
 ];
 
+export const games = legacyGames.filter((game) => teamsById.has(game.teamId));
+
 export function getTeam(schoolSlug: string, sportSlug: string) {
   return teams.find((item) => item.schoolSlug === schoolSlug && item.sportSlug === sportSlug);
 }
@@ -154,6 +192,10 @@ export function getTeam(schoolSlug: string, sportSlug: string) {
 export function schoolPath(schoolSlug: SchoolSlug, sportSlug?: SportSlug) {
   const school = schools[schoolSlug];
   return `/${school.citySlug}/${school.slug}/${sportSlug ? `${sportSlug}/` : ""}`;
+}
+
+export function schoolLogoPath(logo: string) {
+  return logo.startsWith("/") ? `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${logo}` : logo;
 }
 
 export function canonicalUrl(path: string) {

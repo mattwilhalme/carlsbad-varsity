@@ -10,6 +10,15 @@ export function SchoolSchedule({ school, seasons }: { school: School; seasons: S
   const [season, setSeason] = useState(seasons[0]?.season || "");
   const selected = seasons.find((item) => item.season === season) || seasons[0];
 
+  if (!seasons.length) {
+    return (
+      <section className="school-schedule section-rule" aria-labelledby="schedule-heading">
+        <h2 id="schedule-heading">Schedule &amp; results</h2>
+        <p>No team schedules published yet.</p>
+      </section>
+    );
+  }
+
   return (
     <section className="school-schedule section-rule" aria-labelledby="schedule-heading">
       <div className="section-heading season-heading">

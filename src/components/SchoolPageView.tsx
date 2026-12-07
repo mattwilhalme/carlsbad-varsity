@@ -1,9 +1,11 @@
+import Link from "next/link";
+import { StoryImage } from "@/components/StoryImage";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { SchoolNewsWell } from "@/components/SchoolNewsWell";
 import { SchoolSchedule } from "@/components/SchoolSchedule";
 import { getSchoolStories } from "@/data/editorial-data";
-import { curatedScheduleSources } from "@/data/schedule-display-data";
-import { cities, games, teams } from "@/data/site-data";
+import { cmsScheduleGames, curatedScheduleSources } from "@/data/schedule-display-data";
+import { cities, games, schoolLogoPath, schoolPath, teamRoutes, teams } from "@/data/site-data";
 import type { School } from "@/domain/models";
 
 export function SchoolPageView({ school }: { school: School }) {
@@ -11,6 +13,11 @@ export function SchoolPageView({ school }: { school: School }) {
   const activeSources = curatedScheduleSources.filter((source) => source.destinations.includes("team-page") && source.team.schoolSlug === school.slug);
   const activeSeasons = new Map<string, typeof games>();
   for (const source of activeSources) activeSeasons.set(source.team.season, [...(activeSeasons.get(source.team.season) || []), ...source.games]);
+  for (const game of cmsScheduleGames) {
+    if (game.schoolSlug !== school.slug || !game.season) continue;
+    const entries = activeSeasons.get(game.season) ?? [];
+    activeSeasons.set(game.season, [...entries.filter((entry) => entry.id !== game.id), game]);
+  }
   const activeSeasonNames = new Set(activeSeasons.keys());
   const schoolTeams = teams.filter((team) => team.schoolSlug === school.slug);
   const legacySeasons = new Map<string, typeof games>();
@@ -34,6 +41,12 @@ export function SchoolPageView({ school }: { school: School }) {
           <Breadcrumbs items={[{ label: "North County Varsity", href: "/" }, { label: city.name, href: `/${city.slug}/` }, { label: school.shortName }]} />
           <p className="eyebrow">{school.name} · {school.mascot}</p>
           <h1>{school.shortName}</h1>
+          {school.logo && <span className="school-identity-logo"><StoryImage src={schoolLogoPath(school.logo)} alt={`${school.shortName} logo`} width={52} height={52} sizes="52px" /></span>}
+          {school.sports.length > 0 && <nav className="school-team-links" aria-label="School teams">
+            {teamRoutes.filter((team) => team.schoolSlug === school.slug).map((team) => (
+              <Link href={schoolPath(school.slug, team.sportSlug)} key={team.sportSlug}>{team.sportName}</Link>
+            ))}
+          </nav>}
         </div>
       </section>
       <div className="page-shell school-page-grid">

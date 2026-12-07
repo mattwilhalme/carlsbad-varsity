@@ -1,14 +1,14 @@
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { MoreCoverage } from "@/components/MoreCoverage";
-import { cities, schoolPath, schools } from "@/data/site-data";
+import { cities, getTeam, schoolPath, schools } from "@/data/site-data";
 import { allScheduleTeams } from "@/data/public-schedule-data";
 import type { Game } from "@/domain/models";
 
-function TeamIdentity({ name, score, winner }: { name: string; score?: number; winner: boolean }) {
+function TeamIdentity({ name, score, winner, href }: { name: string; score?: number; winner: boolean; href?: string }) {
   return (
     <div className={`game-team${winner ? " game-winner" : ""}`}>
-      <div><strong>{name}</strong>{winner && <span>Winner</span>}</div>
+      <div><strong>{href ? <Link href={href}>{name}</Link> : name}</strong>{winner && <span>Winner</span>}</div>
       {score !== undefined && <b>{score}</b>}
     </div>
   );
@@ -21,8 +21,16 @@ export function GameDetail({ game }: { game: Game }) {
   const city = cities[school.citySlug];
   const schoolWon = game.status === "final" && game.teamScore !== undefined && game.opponentScore !== undefined && game.teamScore > game.opponentScore;
   const opponentWon = game.status === "final" && game.teamScore !== undefined && game.opponentScore !== undefined && game.opponentScore > game.teamScore;
-  const schoolEntry = { name: school.shortName, score: game.teamScore, winner: schoolWon };
-  const opponentEntry = { name: game.opponent, score: game.opponentScore, winner: opponentWon };
+  const teamHref = schoolPath(school.slug, getTeam(school.slug, team.sportSlug)?.sportSlug);
+  const opponentName = game.opponent.trim().toLowerCase();
+  const matchingSchools = Object.values(schools).filter((candidate) => candidate.slug !== school.slug &&
+    [candidate.name, candidate.shortName].some((name) => name.toLowerCase() === opponentName));
+  const opponentSchool = matchingSchools.length === 1 ? matchingSchools[0] : undefined;
+  const opponentHref = opponentSchool
+    ? schoolPath(opponentSchool.slug, getTeam(opponentSchool.slug, team.sportSlug)?.sportSlug)
+    : undefined;
+  const schoolEntry = { name: school.shortName, score: game.teamScore, winner: schoolWon, href: teamHref };
+  const opponentEntry = { name: game.opponent, score: game.opponentScore, winner: opponentWon, href: opponentHref };
   const firstTeam = game.homeAway === "Home" ? opponentEntry : schoolEntry;
   const secondTeam = game.homeAway === "Home" ? schoolEntry : opponentEntry;
   const date = new Intl.DateTimeFormat("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric", timeZone: "UTC" }).format(new Date(`${game.date}T00:00:00Z`));
@@ -35,8 +43,8 @@ export function GameDetail({ game }: { game: Game }) {
     <main style={theme}>
       <header className="game-hero">
         <div className="page-shell game-hero-inner">
-          <Breadcrumbs items={[{ label: "North County Varsity", href: "/" }, { label: city.name, href: `/${city.slug}/` }, { label: school.shortName, href: schoolPath(school.slug) }, { label: team.sportName, href: schoolPath(school.slug, team.sportSlug) }, { label: game.status === "final" ? "Final" : "Game" }]} />
-          <Link className="back-link" href={schoolPath(school.slug, team.sportSlug)}>← Back to {team.sportName}</Link>
+          <Breadcrumbs items={[{ label: "North County Varsity", href: "/" }, { label: city.name, href: `/${city.slug}/` }, { label: school.shortName, href: schoolPath(school.slug) }, { label: team.sportName, href: teamHref }, { label: game.status === "final" ? "Final" : "Game" }]} />
+          <Link className="back-link" href={teamHref}>← Back to {team.sportName}</Link>
           <p className="eyebrow">{school.name} · {team.sportName} · {team.level}</p>
           <h1>{game.status === "final" ? "Final" : game.status === "scheduled" ? "Game Preview" : game.status}</h1>
           <p className="game-date-line"><time dateTime={game.date}>{date}</time> · {game.time || "TBD"}</p>

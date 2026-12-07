@@ -1,3 +1,5 @@
+import { cmsTeams } from "@/data/site-data";
+import { cmsScheduleGames } from "@/data/schedule-display-data";
 import type { Game, GameSite, GameStatus, Team } from "@/domain/models";
 import { getCuratedTeamSchedules, hasPublishedScheduleDisplay } from "@/data/schedule-display-data";
 
@@ -34,6 +36,16 @@ function displaySeason(value: string) {
 }
 
 export async function getCMSSchedule(team: Team): Promise<Record<string, Game[]>> {
+  if (cmsTeams.length) {
+    const schedules = getCuratedTeamSchedules(team);
+    for (const { team: entry } of cmsTeams) {
+      if (entry.schoolSlug === team.schoolSlug && entry.sportSlug === team.sportSlug && entry.level === team.level) {
+        const entries = cmsScheduleGames.filter((game) => game.teamId === entry.id);
+        if (entries.length) schedules[entry.season] = entries;
+      }
+    }
+    return schedules;
+  }
   if (hasPublishedScheduleDisplay) return getCuratedTeamSchedules(team);
   const endpoint = new URL("/api/public-schedules", cmsUrl);
   endpoint.searchParams.set("school", team.schoolSlug);

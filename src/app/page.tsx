@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { HomeGameRail } from "@/components/HomeGameRail";
-import { SchoolNav } from "@/components/SchoolNav";
 import { StoryImage } from "@/components/StoryImage";
 import { articlePath, leadStory, secondaryStories } from "@/data/editorial-data";
 import { games } from "@/data/site-data";
@@ -12,7 +11,6 @@ export default function Home() {
   const upcomingGames = hasPublishedScheduleDisplay ? curatedGames.upcoming : verifiedGames.filter((game) => game.status === "scheduled").sort((a, b) => a.date.localeCompare(b.date)).slice(0, 4);
   const recentResults = hasPublishedScheduleDisplay ? curatedGames.results : verifiedGames.filter((game) => game.status === "final").sort((a, b) => b.date.localeCompare(a.date)).slice(0, 4);
   return <main className="editorial-home">
-    <SchoolNav placement="home" />
     <div className="page-shell homepage-rule"><p>Independent high school sports coverage of North County San Diego</p></div>
     <div className="page-shell homepage-layout">
       <section className="homepage-news" aria-labelledby="top-stories-heading">

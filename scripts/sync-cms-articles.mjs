@@ -5,6 +5,7 @@ import { pathToFileURL } from "node:url";
 export const CONTRACT_VERSION = "north-county-varsity.articles.v1";
 export const HOMEPAGE_CONTRACT_VERSION = "north-county-varsity.homepage.v1";
 export const SCHEDULE_DISPLAY_CONTRACT_VERSION = "north-county-varsity.schedule-display.v2";
+export const SCHOOLS_CONTRACT_VERSION = "north-county-varsity.schools.v1";
 export const DEFAULT_OUTPUT = "src/data/generated/public-content.v1.json";
 
 const ARTICLE_KEYS = new Set([
@@ -101,11 +102,54 @@ export function validateScheduleDisplaySnapshot(value) {
   return value;
 }
 
+export function validateSchoolSnapshot(value) {
+  if (value?.version !== SCHOOLS_CONTRACT_VERSION || !Array.isArray(value.schools) || !Array.isArray(value.teams)) {
+    throw new Error("Unsupported CMS schools contract");
+  }
+  rejectPrivateFields(value, new Set(["version", "schools", "teams"]), "school catalog");
+  const routeSlug = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+  const slugs = new Set();
+  const gameIds = new Set();
+  for (const school of value.schools) {
+    rejectPrivateFields(school, new Set(["slug", "citySlug", "name", "shortName", "city", "region", "mascot", "officialUrl", "logo", "colors"]), "school");
+    for (const field of ["slug", "citySlug", "name", "shortName", "city", "region", "mascot", "officialUrl", "logo"]) {
+      if (typeof school[field] !== "string") throw new Error(`Invalid public school field: ${field}`);
+    }
+    if (!routeSlug.test(school.slug) || !routeSlug.test(school.citySlug) || slugs.has(school.slug)) {
+      throw new Error(`Invalid or duplicate public school: ${school.slug}`);
+    }
+    if (school.logo && !/^\/(?!\/)|^https?:\/\//.test(school.logo)) throw new Error("Invalid school logo URL");
+    rejectPrivateFields(school.colors, new Set(["primary", "gold", "ink", "bright"]), "school colors");
+    for (const field of ["primary", "gold", "ink", ...(school.colors.bright ? ["bright"] : [])]) {
+      if (!/^#[a-f0-9]{6}$/i.test(school.colors[field])) throw new Error(`Invalid school color: ${field}`);
+    }
+    slugs.add(school.slug);
+  }
+  for (const team of value.teams) {
+    rejectPrivateFields(team, new Set(["schoolSlug", "sportSlug", "sportName", "level", "season", "league", "games"]), "school team");
+    if (!slugs.has(team.schoolSlug) || !routeSlug.test(team.sportSlug) || typeof team.sportName !== "string"
+      || !["Varsity", "JV", "Freshman"].includes(team.level) || typeof team.season !== "string"
+      || (team.league !== undefined && typeof team.league !== "string") || !Array.isArray(team.games)) {
+      throw new Error("Invalid public school team");
+    }
+    for (const game of team.games) {
+      rejectPrivateFields(game, SCHEDULE_GAME_KEYS, "school game");
+      if (typeof game.id !== "string" || !/^cms-\d+$/.test(game.id) || gameIds.has(game.id)
+        || typeof game.date !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(game.date)) {
+        throw new Error("Invalid or duplicate public school game");
+      }
+      gameIds.add(game.id);
+    }
+  }
+  return value;
+}
+
 function comparableSnapshot(snapshot) {
   return JSON.stringify({
     articles: { ...snapshot.articles, generatedAt: undefined },
     homepage: { ...snapshot.homepage, generatedAt: undefined },
     scheduleDisplay: { ...snapshot.scheduleDisplay, generatedAt: undefined },
+    schoolCatalog: snapshot.schoolCatalog,
   });
 }
 
@@ -119,13 +163,15 @@ export async function syncArticles({
   const articleEndpoint = new URL("/api/public-content/v1/articles", cmsOrigin);
   const homepageEndpoint = new URL("/api/public-content/v1/homepage", cmsOrigin);
   const scheduleDisplayEndpoint = new URL("/api/public-content/v1/schedule-display", cmsOrigin);
+  const schoolsEndpoint = new URL("/api/public-content/v1/schools", cmsOrigin);
+  let schoolsResponse;
   let articleResponse;
   let homepageResponse;
   let scheduleDisplayResponse;
   let lastError;
   for (let attempt = 1; attempt <= attempts; attempt += 1) {
     try {
-      [articleResponse, homepageResponse, scheduleDisplayResponse] = await Promise.all([articleEndpoint, homepageEndpoint, scheduleDisplayEndpoint].map((endpoint) =>
+      [articleResponse, homepageResponse, scheduleDisplayResponse, schoolsResponse] = await Promise.all([articleEndpoint, homepageEndpoint, scheduleDisplayEndpoint, schoolsEndpoint].map((endpoint) =>
         fetchImpl(endpoint, { headers: { Accept: "application/json" }, signal: AbortSignal.timeout(timeoutMs) })));
       break;
     } catch (error) {
@@ -148,16 +194,23 @@ export async function syncArticles({
   const articles = validateSnapshot(await articleResponse.json());
   const homepage = validateHomepageSnapshot(await homepageResponse.json(), articles);
   const scheduleDisplay = validateScheduleDisplaySnapshot(await scheduleDisplayResponse.json());
-  const snapshot = { articles, homepage, scheduleDisplay };
+  if (!schoolsResponse.ok && schoolsResponse.status !== 404) {
+    throw new Error(`CMS school catalog request failed: ${schoolsResponse.status}`);
+  }
   const output = resolve(outputPath);
+  let existing;
   try {
-    const existing = JSON.parse(await readFile(output, "utf8"));
-    if (comparableSnapshot(existing) === comparableSnapshot(snapshot)) {
-      console.log(`Published content is unchanged; kept ${outputPath}`);
-      return { changed: false, snapshot: existing };
-    }
+    existing = JSON.parse(await readFile(output, "utf8"));
   } catch (error) {
     if (error?.code !== "ENOENT" && !(error instanceof SyntaxError)) throw error;
+  }
+  const schoolCatalog = schoolsResponse.ok
+    ? validateSchoolSnapshot(await schoolsResponse.json())
+    : existing?.schoolCatalog;
+  const snapshot = { articles, homepage, scheduleDisplay, ...(schoolCatalog ? { schoolCatalog } : {}) };
+  if (existing && comparableSnapshot(existing) === comparableSnapshot(snapshot)) {
+    console.log(`Published content is unchanged; kept ${outputPath}`);
+    return { changed: false, snapshot: existing };
   }
   const temporary = `${output}.tmp`;
   await mkdir(dirname(output), { recursive: true });

@@ -1,6 +1,6 @@
-export type CitySlug = "carlsbad";
-export type SchoolSlug = "carlsbad" | "sage-creek";
-export type SportSlug = "boys-basketball" | "girls-basketball";
+export type CitySlug = string;
+export type SchoolSlug = string;
+export type SportSlug = string;
 
 export interface City {
   slug: CitySlug;
@@ -26,7 +26,7 @@ export interface Team {
   schoolSlug: SchoolSlug;
   sportSlug: SportSlug;
   sportName: string;
-  level: "Varsity";
+  level: "Varsity" | "JV" | "Freshman";
   season: string;
   league?: string;
 }

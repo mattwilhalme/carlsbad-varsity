@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
 
-import { CONTRACT_VERSION, HOMEPAGE_CONTRACT_VERSION, SCHEDULE_DISPLAY_CONTRACT_VERSION, syncArticles, validateHomepageSnapshot, validateScheduleDisplaySnapshot, validateSnapshot } from "../scripts/sync-cms-articles.mjs";
+import { CONTRACT_VERSION, HOMEPAGE_CONTRACT_VERSION, SCHEDULE_DISPLAY_CONTRACT_VERSION, SCHOOLS_CONTRACT_VERSION, syncArticles, validateHomepageSnapshot, validateScheduleDisplaySnapshot, validateSchoolSnapshot, validateSnapshot } from "../scripts/sync-cms-articles.mjs";
 
 const article = {
   id: "1", slug: "published-story", headline: "Published story", subheadline: "", summary: "Summary",
@@ -20,7 +20,7 @@ const scheduleDisplayResponse = (display = null, generatedAt = "2026-11-14T00:00
 const response = (value, status = 200) => new Response(JSON.stringify(value), { status, headers: { "Content-Type": "application/json" } });
 
 function fetchPair(articles, homepage) {
-  return async (url) => String(url).endsWith("/articles") ? response(articles) : String(url).endsWith("/homepage") ? response(homepage) : response(scheduleDisplayResponse());
+  return async (url) => String(url).endsWith("/articles") ? response(articles) : String(url).endsWith("/homepage") ? response(homepage) : String(url).endsWith("/schools") ? response({}, 404) : response(scheduleDisplayResponse());
 }
 
 test("accepts the versioned article snapshot", () => {
@@ -73,6 +73,23 @@ test("validates complete public scores and rejects incomplete score pairs", () =
   const display = { id: "1", title: "Display", publication: { id: "1", name: "NCV", slug: "ncv" }, updatedAt: "now", sources: [source] };
   assert.equal(validateScheduleDisplaySnapshot(scheduleDisplayResponse(display)).display.sources[0].games[0].teamScore, 72);
   assert.throws(() => validateScheduleDisplaySnapshot(scheduleDisplayResponse({ ...display, sources: [{ ...source, games: [{ ...source.games[0], opponentScore: null }] }] })), /Invalid public schedule score/);
+});
+
+test("school catalog includes eligible schools with no teams and rejects orphaned teams", () => {
+  const school = {
+    slug: "example-high", citySlug: "example-city", name: "Example High", shortName: "Example",
+    city: "Example City", region: "North County", mascot: "Eagles", officialUrl: "https://example.test",
+    logo: "", colors: { primary: "#112233", gold: "#CCAABB", ink: "#FFFFFF" },
+  };
+  const catalog = { version: SCHOOLS_CONTRACT_VERSION, schools: [school], teams: [] };
+  assert.deepEqual(validateSchoolSnapshot(catalog), catalog);
+  assert.throws(() => validateSchoolSnapshot({
+    ...catalog,
+    teams: [{ schoolSlug: "another-school", sportSlug: "girls-volleyball", sportName: "Girls Volleyball", level: "Varsity", season: "2026–27", games: [] }],
+  }), /Invalid public school team/);
+  assert.throws(() => validateSchoolSnapshot({
+    ...catalog, schools: [{ ...school, editorialNotes: "Private" }],
+  }), /Unexpected school field/);
 });
 
 test("published articles do not appear on the Homepage without placement", async () => {
