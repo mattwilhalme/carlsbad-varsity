@@ -1,17 +1,30 @@
 import type { City, CitySlug, Game, School, SchoolSlug, SportSlug, Team } from "@/domain/models";
 
-export const cities: Record<CitySlug, City> = {
-  carlsbad: {
-    slug: "carlsbad",
-    name: "Carlsbad",
-    region: "North County San Diego",
-    schoolSlugs: ["carlsbad", "sage-creek"],
-  },
+import type { PublicScheduleDisplaySnapshotV2 } from "@/data/article-contract";
+import publicContent from "@/data/generated/public-content.v1.json";
+
+type CatalogSchool = Pick<School, "slug" | "name" | "shortName" | "mascot" | "officialUrl" | "colors"> & {
+  city: string;
+  region: string;
 };
+
+const snapshot = publicContent as unknown as {
+  schoolCatalog?: { schools: CatalogSchool[] };
+  scheduleDisplay: PublicScheduleDisplaySnapshotV2;
+};
+const publishedSchools = snapshot.schoolCatalog?.schools;
+const sportLabels = {
+  "boys-basketball": "Boys’ Basketball",
+  "girls-basketball": "Girls’ Basketball",
+} as const;
+
+function citySlugFor(city: string) {
+  return city.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+}
 
 export const siteUrl = "https://mattwilhalme.github.io/carlsbad-varsity";
 
-export const schools: Record<SchoolSlug, School> = {
+const legacySchools: Record<SchoolSlug, School> = {
   carlsbad: {
     slug: "carlsbad",
     citySlug: "carlsbad",
@@ -36,6 +49,32 @@ export const schools: Record<SchoolSlug, School> = {
   },
 };
 
+export const schools: Record<SchoolSlug, School> = Object.assign(Object.create(null), publishedSchools
+  ? Object.fromEntries(publishedSchools.map(({ city, slug, name, shortName, mascot, officialUrl, colors }) => {
+      const legacy = legacySchools[slug];
+      const sports = new Set<SportSlug>(legacy?.sports ?? []);
+      for (const source of snapshot.scheduleDisplay.display?.sources ?? []) {
+        const sport = source.team.sport?.slug;
+        if (source.team.school?.slug === slug && source.destinations.includes("team-page") && sport && Object.hasOwn(sportLabels, sport)) {
+          sports.add(sport as SportSlug);
+        }
+      }
+      return [slug, { slug, name, shortName, mascot, officialUrl, colors, citySlug: citySlugFor(city), sports: [...sports], logo: legacy?.logo ?? "" }];
+    }))
+  : legacySchools);
+
+export const cities: Record<CitySlug, City> = Object.create(null);
+for (const school of Object.values(schools)) {
+  const entry = publishedSchools?.find((item) => item.slug === school.slug);
+  cities[school.citySlug] ??= {
+    slug: school.citySlug,
+    name: entry?.city ?? "Carlsbad",
+    region: entry?.region ?? "North County San Diego",
+    schoolSlugs: [],
+  };
+  cities[school.citySlug].schoolSlugs.push(school.slug);
+}
+
 const team = (schoolSlug: SchoolSlug, sportSlug: SportSlug, sportName: string, season: Team["season"]): Team => ({
   id: `${schoolSlug}-${sportSlug}-${season}`,
   schoolSlug,
@@ -45,11 +84,24 @@ const team = (schoolSlug: SchoolSlug, sportSlug: SportSlug, sportName: string, s
   season,
 });
 
-export const teams: Team[] = [
+const legacyTeams: Team[] = [
   team("carlsbad", "boys-basketball", "Boys’ Basketball", "2025–26"),
   team("carlsbad", "girls-basketball", "Girls’ Basketball", "2025–26"),
   team("sage-creek", "boys-basketball", "Boys’ Basketball", "2025–26"),
   team("sage-creek", "girls-basketball", "Girls’ Basketball", "2025–26"),
+];
+
+export const teams = legacyTeams.filter(({ schoolSlug }) => Boolean(schools[schoolSlug]));
+
+export const teamRoutes = [
+  ...teams,
+  ...Object.values(schools).flatMap((school) => school.sports.flatMap((sport) => {
+    if (teams.some((item) => item.schoolSlug === school.slug && item.sportSlug === sport)) return [];
+    const source = snapshot.scheduleDisplay.display?.sources
+      .filter((item) => item.destinations.includes("team-page") && item.team.school?.slug === school.slug && item.team.sport?.slug === sport)
+      .sort((a, b) => b.team.season.localeCompare(a.team.season))[0];
+    return source ? [team(school.slug, sport, sportLabels[sport], source.team.season.replace(/(\d{4})-(\d{2})/, "$1–$2"))] : [];
+  })),
 ];
 
 const BOYS_ID = "sage-creek-boys-basketball-2025–26";
@@ -148,7 +200,7 @@ export const games: Game[] = [
 ];
 
 export function getTeam(schoolSlug: string, sportSlug: string) {
-  return teams.find((item) => item.schoolSlug === schoolSlug && item.sportSlug === sportSlug);
+  return teamRoutes.find((item) => item.schoolSlug === schoolSlug && item.sportSlug === sportSlug);
 }
 
 export function schoolPath(schoolSlug: SchoolSlug, sportSlug?: SportSlug) {

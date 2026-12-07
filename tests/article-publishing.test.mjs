@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
 
-import { CONTRACT_VERSION, HOMEPAGE_CONTRACT_VERSION, SCHEDULE_DISPLAY_CONTRACT_VERSION, syncArticles, validateHomepageSnapshot, validateScheduleDisplaySnapshot, validateSnapshot } from "../scripts/sync-cms-articles.mjs";
+import { CONTRACT_VERSION, HOMEPAGE_CONTRACT_VERSION, SCHEDULE_DISPLAY_CONTRACT_VERSION, SCHOOL_CATALOG_CONTRACT_VERSION, validateSchoolCatalog, syncArticles, validateHomepageSnapshot, validateScheduleDisplaySnapshot, validateSnapshot } from "../scripts/sync-cms-articles.mjs";
 
 const article = {
   id: "1", slug: "published-story", headline: "Published story", subheadline: "", summary: "Summary",
@@ -19,8 +19,10 @@ const scheduleDisplayResponse = (display = null, generatedAt = "2026-11-14T00:00
   ({ version: SCHEDULE_DISPLAY_CONTRACT_VERSION, generatedAt, display });
 const response = (value, status = 200) => new Response(JSON.stringify(value), { status, headers: { "Content-Type": "application/json" } });
 
-function fetchPair(articles, homepage) {
-  return async (url) => String(url).endsWith("/articles") ? response(articles) : String(url).endsWith("/homepage") ? response(homepage) : response(scheduleDisplayResponse());
+const schoolCatalogResponse = (schools = []) => ({ version: SCHOOL_CATALOG_CONTRACT_VERSION, schools });
+
+function fetchPair(articles, homepage, schools = schoolCatalogResponse()) {
+  return async (url) => String(url).endsWith("/articles") ? response(articles) : String(url).endsWith("/homepage") ? response(homepage) : String(url).endsWith("/schools") ? response(schools) : response(scheduleDisplayResponse());
 }
 
 test("accepts the versioned article snapshot", () => {
@@ -81,10 +83,36 @@ test("published articles do not appear on the Homepage without placement", async
   assert.doesNotMatch(editorialData, /\? publishedStories\s*:\s*configuredStories/);
 });
 
+const sampleSchool = {
+  slug: "torrey-pines", name: "Torrey Pines", shortName: "Torrey Pines", city: "San Diego",
+  region: "North County San Diego", mascot: "Falcons", officialUrl: "https://tp.sduhsd.net/",
+  colors: { primary: "#8C1834", gold: "#F1C24A", ink: "#FFFFFF" },
+};
+
+test("the school catalog validates public fields and safe route and website values", () => {
+  assert.deepEqual(validateSchoolCatalog(schoolCatalogResponse([sampleSchool])).schools, [sampleSchool]);
+  assert.throws(() => validateSchoolCatalog(schoolCatalogResponse([sampleSchool, sampleSchool])), /duplicate public school/);
+  assert.throws(() => validateSchoolCatalog(schoolCatalogResponse([{ ...sampleSchool, slug: "../about" }])), /Invalid/);
+  assert.throws(() => validateSchoolCatalog(schoolCatalogResponse([{ ...sampleSchool, officialUrl: "javascript:alert(1)" }])), /Invalid/);
+  assert.throws(() => validateSchoolCatalog(schoolCatalogResponse([{ ...sampleSchool, publication: 1 }])), /Unexpected public school field/);
+});
+
+test("an active school can be synced and removed independently of schedules", async () => {
+  const directory = await mkdtemp(join(tmpdir(), "ncv-schools-"));
+  const outputPath = join(directory, "snapshot.json");
+  const opts = { cmsOrigin: "https://cms.example", outputPath };
+  const first = await syncArticles({ ...opts, fetchImpl: fetchPair(articlesResponse(), homepageResponse(), schoolCatalogResponse([sampleSchool])) });
+  assert.equal(first.snapshot.schoolCatalog.schools[0].slug, "torrey-pines");
+  assert.equal(first.snapshot.scheduleDisplay.display, null);
+  const removed = await syncArticles({ ...opts, fetchImpl: fetchPair(articlesResponse(), homepageResponse()) });
+  assert.equal(removed.changed, true);
+  assert.deepEqual(removed.snapshot.schoolCatalog.schools, []);
+});
+
 test("unchanged published content does not rewrite the snapshot", async () => {
   const directory = await mkdtemp(join(tmpdir(), "ncv-sync-"));
   const outputPath = join(directory, "snapshot.json");
-  const existing = { articles: articlesResponse(), homepage: homepageResponse(), scheduleDisplay: scheduleDisplayResponse() };
+  const existing = { articles: articlesResponse(), homepage: homepageResponse(), scheduleDisplay: scheduleDisplayResponse(), schoolCatalog: schoolCatalogResponse() };
   await writeFile(outputPath, `${JSON.stringify(existing, null, 2)}\n`);
   const result = await syncArticles({
     cmsOrigin: "https://cms.example",
@@ -98,7 +126,7 @@ test("unchanged published content does not rewrite the snapshot", async () => {
 test("published updates and removals atomically replace the snapshot", async () => {
   const directory = await mkdtemp(join(tmpdir(), "ncv-sync-"));
   const outputPath = join(directory, "snapshot.json");
-  await writeFile(outputPath, `${JSON.stringify({ articles: articlesResponse(), homepage: homepageResponse(), scheduleDisplay: scheduleDisplayResponse() })}\n`);
+  await writeFile(outputPath, `${JSON.stringify({ articles: articlesResponse(), homepage: homepageResponse(), scheduleDisplay: scheduleDisplayResponse(), schoolCatalog: schoolCatalogResponse() })}\n`);
   const updated = { ...article, headline: "Updated headline" };
   const changed = await syncArticles({ cmsOrigin: "https://cms.example", fetchImpl: fetchPair(articlesResponse([updated]), homepageResponse()), outputPath });
   assert.equal(changed.changed, true);

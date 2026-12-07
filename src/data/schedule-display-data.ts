@@ -1,10 +1,10 @@
+import { schools } from "@/data/site-data";
 import type { PublicScheduleDisplaySnapshotV2 } from "@/data/article-contract";
 import publicContent from "@/data/generated/public-content.v1.json";
 import type { Game, SchoolSlug, SportSlug, Team } from "@/domain/models";
 
 const snapshot = (publicContent as unknown as { scheduleDisplay: PublicScheduleDisplaySnapshotV2 }).scheduleDisplay;
 const display = snapshot.display;
-const schoolSlugs = new Set<SchoolSlug>(["carlsbad", "sage-creek"]);
 const sportSlugs = new Set<SportSlug>(["boys-basketball", "girls-basketball"]);
 
 function displaySeason(value: string) {
@@ -23,7 +23,7 @@ export const hasPublishedScheduleDisplay = Boolean(display);
 export const curatedScheduleSources = (display?.sources || []).flatMap((source) => {
   const schoolSlug = source.team.school?.slug as SchoolSlug | undefined;
   const sportSlug = source.team.sport?.slug as SportSlug | undefined;
-  if (!schoolSlug || !sportSlug || !schoolSlugs.has(schoolSlug) || !sportSlugs.has(sportSlug)) return [];
+  if (!schoolSlug || !sportSlug || !schools[schoolSlug] || !sportSlugs.has(sportSlug)) return [];
   const season = displaySeason(source.team.season);
   const team: Team = {
     id: `${schoolSlug}-${sportSlug}-${season}`,

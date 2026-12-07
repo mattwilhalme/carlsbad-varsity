@@ -5,6 +5,7 @@ import { pathToFileURL } from "node:url";
 export const CONTRACT_VERSION = "north-county-varsity.articles.v1";
 export const HOMEPAGE_CONTRACT_VERSION = "north-county-varsity.homepage.v1";
 export const SCHEDULE_DISPLAY_CONTRACT_VERSION = "north-county-varsity.schedule-display.v2";
+export const SCHOOL_CATALOG_CONTRACT_VERSION = "north-county-varsity.schools.v1";
 export const DEFAULT_OUTPUT = "src/data/generated/public-content.v1.json";
 
 const ARTICLE_KEYS = new Set([
@@ -101,11 +102,38 @@ export function validateScheduleDisplaySnapshot(value) {
   return value;
 }
 
+export function validateSchoolCatalog(value) {
+  if (!value || value.version !== SCHOOL_CATALOG_CONTRACT_VERSION || !Array.isArray(value.schools)) {
+    throw new Error("Unsupported CMS school catalog contract");
+  }
+  rejectPrivateFields(value, new Set(["version", "schools"]), "school catalog");
+  const fields = ["slug", "name", "shortName", "city", "region", "mascot", "officialUrl"];
+  const slugs = new Set();
+  for (const school of value.schools) {
+    if (!school || fields.some((key) => typeof school[key] !== "string" || !school[key].trim())
+      || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(school.slug)
+      || !/[a-z0-9]/i.test(school.city)
+      || slugs.has(school.slug)
+      || !URL.canParse(school.officialUrl)
+      || !["https:", "http:"].includes(new URL(school.officialUrl).protocol)
+      || !school.colors
+      || ["primary", "gold", "ink"].some((key) => !/^#[a-f0-9]{6}$/i.test(school.colors[key]))
+      || (school.colors.bright != null && !/^#[a-f0-9]{6}$/i.test(school.colors.bright))) {
+      throw new Error("Invalid or duplicate public school");
+    }
+    rejectPrivateFields(school, new Set([...fields, "colors"]), "public school");
+    rejectPrivateFields(school.colors, new Set(["primary", "gold", "bright", "ink"]), "school colors");
+    slugs.add(school.slug);
+  }
+  return value;
+}
+
 function comparableSnapshot(snapshot) {
   return JSON.stringify({
     articles: { ...snapshot.articles, generatedAt: undefined },
     homepage: { ...snapshot.homepage, generatedAt: undefined },
     scheduleDisplay: { ...snapshot.scheduleDisplay, generatedAt: undefined },
+    schoolCatalog: snapshot.schoolCatalog,
   });
 }
 
@@ -119,13 +147,15 @@ export async function syncArticles({
   const articleEndpoint = new URL("/api/public-content/v1/articles", cmsOrigin);
   const homepageEndpoint = new URL("/api/public-content/v1/homepage", cmsOrigin);
   const scheduleDisplayEndpoint = new URL("/api/public-content/v1/schedule-display", cmsOrigin);
+  const schoolCatalogEndpoint = new URL("/api/public-content/v1/schools", cmsOrigin);
+  let schoolCatalogResponse;
   let articleResponse;
   let homepageResponse;
   let scheduleDisplayResponse;
   let lastError;
   for (let attempt = 1; attempt <= attempts; attempt += 1) {
     try {
-      [articleResponse, homepageResponse, scheduleDisplayResponse] = await Promise.all([articleEndpoint, homepageEndpoint, scheduleDisplayEndpoint].map((endpoint) =>
+      [articleResponse, homepageResponse, scheduleDisplayResponse, schoolCatalogResponse] = await Promise.all([articleEndpoint, homepageEndpoint, scheduleDisplayEndpoint, schoolCatalogEndpoint].map((endpoint) =>
         fetchImpl(endpoint, { headers: { Accept: "application/json" }, signal: AbortSignal.timeout(timeoutMs) })));
       break;
     } catch (error) {
@@ -139,16 +169,17 @@ export async function syncArticles({
       }
     }
   }
-  if (!articleResponse || !homepageResponse || !scheduleDisplayResponse) {
+  if (!articleResponse || !homepageResponse || !scheduleDisplayResponse || !schoolCatalogResponse) {
     throw new Error(`Could not fetch published CMS content from ${cmsOrigin}: ${lastError instanceof Error ? lastError.message : lastError}`);
   }
-  if (!articleResponse.ok || !homepageResponse.ok || !scheduleDisplayResponse.ok) {
-    throw new Error(`CMS published-content request failed: articles=${articleResponse.status}, homepage=${homepageResponse.status}, scheduleDisplay=${scheduleDisplayResponse.status}`);
+  if (!articleResponse.ok || !homepageResponse.ok || !scheduleDisplayResponse.ok || !schoolCatalogResponse.ok) {
+    throw new Error(`CMS published-content request failed: articles=${articleResponse.status}, homepage=${homepageResponse.status}, scheduleDisplay=${scheduleDisplayResponse.status}, schools=${schoolCatalogResponse.status}`);
   }
   const articles = validateSnapshot(await articleResponse.json());
   const homepage = validateHomepageSnapshot(await homepageResponse.json(), articles);
   const scheduleDisplay = validateScheduleDisplaySnapshot(await scheduleDisplayResponse.json());
-  const snapshot = { articles, homepage, scheduleDisplay };
+  const schoolCatalog = validateSchoolCatalog(await schoolCatalogResponse.json());
+  const snapshot = { articles, homepage, scheduleDisplay, schoolCatalog };
   const output = resolve(outputPath);
   try {
     const existing = JSON.parse(await readFile(output, "utf8"));

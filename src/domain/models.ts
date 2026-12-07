@@ -1,5 +1,5 @@
-export type CitySlug = "carlsbad";
-export type SchoolSlug = "carlsbad" | "sage-creek";
+export type CitySlug = string;
+export type SchoolSlug = string;
 export type SportSlug = "boys-basketball" | "girls-basketball";
 
 export interface City {

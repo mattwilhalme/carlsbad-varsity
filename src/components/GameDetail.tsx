@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { MoreCoverage } from "@/components/MoreCoverage";
-import { cities, schoolPath, schools } from "@/data/site-data";
+import { cities, getTeam, schoolPath, schools } from "@/data/site-data";
 import { allScheduleTeams } from "@/data/public-schedule-data";
 import type { Game } from "@/domain/models";
 
@@ -19,6 +19,8 @@ export function GameDetail({ game }: { game: Game }) {
   if (!team) return null;
   const school = schools[team.schoolSlug];
   const city = cities[school.citySlug];
+  const hasTeamPage = Boolean(getTeam(school.slug, team.sportSlug));
+  const backPath = schoolPath(school.slug, hasTeamPage ? team.sportSlug : undefined);
   const schoolWon = game.status === "final" && game.teamScore !== undefined && game.opponentScore !== undefined && game.teamScore > game.opponentScore;
   const opponentWon = game.status === "final" && game.teamScore !== undefined && game.opponentScore !== undefined && game.opponentScore > game.teamScore;
   const schoolEntry = { name: school.shortName, score: game.teamScore, winner: schoolWon };
@@ -35,8 +37,8 @@ export function GameDetail({ game }: { game: Game }) {
     <main style={theme}>
       <header className="game-hero">
         <div className="page-shell game-hero-inner">
-          <Breadcrumbs items={[{ label: "North County Varsity", href: "/" }, { label: city.name, href: `/${city.slug}/` }, { label: school.shortName, href: schoolPath(school.slug) }, { label: team.sportName, href: schoolPath(school.slug, team.sportSlug) }, { label: game.status === "final" ? "Final" : "Game" }]} />
-          <Link className="back-link" href={schoolPath(school.slug, team.sportSlug)}>← Back to {team.sportName}</Link>
+          <Breadcrumbs items={[{ label: "North County Varsity", href: "/" }, { label: city.name, href: `/${city.slug}/` }, { label: school.shortName, href: schoolPath(school.slug) }, { label: team.sportName, href: hasTeamPage ? backPath : undefined }, { label: game.status === "final" ? "Final" : "Game" }]} />
+          <Link className="back-link" href={backPath}>← Back to {hasTeamPage ? team.sportName : school.shortName}</Link>
           <p className="eyebrow">{school.name} · {team.sportName} · {team.level}</p>
           <h1>{game.status === "final" ? "Final" : game.status === "scheduled" ? "Game Preview" : game.status}</h1>
           <p className="game-date-line"><time dateTime={game.date}>{date}</time> · {game.time || "TBD"}</p>

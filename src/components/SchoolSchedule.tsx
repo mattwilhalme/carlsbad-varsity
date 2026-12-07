@@ -14,15 +14,17 @@ export function SchoolSchedule({ school, seasons }: { school: School; seasons: S
     <section className="school-schedule section-rule" aria-labelledby="schedule-heading">
       <div className="section-heading season-heading">
         <div>
-          <label className="kicker" htmlFor={`school-season-${school.slug}`}>Season</label>
-          <select id={`school-season-${school.slug}`} value={season} onChange={(event) => setSeason(event.target.value)}>
-            {seasons.map((option) => <option key={option.season} value={option.season}>{option.season}{option.archived ? " · Archive" : ""}</option>)}
-          </select>
+          {selected && <>
+            <label className="kicker" htmlFor={`school-season-${school.slug}`}>Season</label>
+            <select id={`school-season-${school.slug}`} value={season} onChange={(event) => setSeason(event.target.value)}>
+              {seasons.map((option) => <option key={option.season} value={option.season}>{option.season}{option.archived ? " · Archive" : ""}</option>)}
+            </select>
+          </>}
           <h2 id="schedule-heading">Schedule &amp; results</h2>
         </div>
-        <span className="status-label">{selected?.archived ? "Archived calendar" : "Active calendar"}</span>
+        {selected && <span className="status-label">{selected.archived ? "Archived calendar" : "Active calendar"}</span>}
       </div>
-      <ScheduleList schedule={selected?.games || []} school={school} showSport />
+      {selected ? <ScheduleList schedule={selected.games} school={school} showSport /> : <p>No schedule has been published yet.</p>}
     </section>
   );
 }

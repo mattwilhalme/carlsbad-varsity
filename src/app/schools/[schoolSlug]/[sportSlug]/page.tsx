@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { TeamPage } from "@/components/TeamPage";
-import { canonicalUrl, getTeam, schoolPath, schools, teams } from "@/data/site-data";
+import { canonicalUrl, getTeam, schoolPath, schools, teamRoutes } from "@/data/site-data";
 import { getCMSSchedule } from "@/data/cms-schedules";
 
-export function generateStaticParams() { return teams.map((team) => ({ schoolSlug: team.schoolSlug, sportSlug: team.sportSlug })); }
+export function generateStaticParams() { return teamRoutes.map((team) => ({ schoolSlug: team.schoolSlug, sportSlug: team.sportSlug })); }
 export const dynamicParams = false;
 
 export async function generateMetadata({ params }: { params: Promise<{ schoolSlug: string; sportSlug: string }> }): Promise<Metadata> {
