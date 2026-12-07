@@ -5,7 +5,7 @@ import { pathToFileURL } from "node:url";
 export const CONTRACT_VERSION = "north-county-varsity.articles.v1";
 export const HOMEPAGE_CONTRACT_VERSION = "north-county-varsity.homepage.v1";
 export const SCHEDULE_DISPLAY_CONTRACT_VERSION = "north-county-varsity.schedule-display.v2";
-export const SCHOOLS_CONTRACT_VERSION = "north-county-varsity.schools.v1";
+export const SCHOOLS_CONTRACT_VERSION = "north-county-varsity.schools.v2";
 export const DEFAULT_OUTPUT = "src/data/generated/public-content.v1.json";
 
 const ARTICLE_KEYS = new Set([
@@ -118,6 +118,9 @@ export function validateSchoolSnapshot(value) {
     if (!routeSlug.test(school.slug) || !routeSlug.test(school.citySlug) || slugs.has(school.slug)) {
       throw new Error(`Invalid or duplicate public school: ${school.slug}`);
     }
+    if (!URL.canParse(school.officialUrl) || !["https:", "http:"].includes(new URL(school.officialUrl).protocol)) {
+      throw new Error("Invalid school website URL");
+    }
     if (school.logo && !/^\/(?!\/)|^https?:\/\//.test(school.logo)) throw new Error("Invalid school logo URL");
     rejectPrivateFields(school.colors, new Set(["primary", "gold", "ink", "bright"]), "school colors");
     for (const field of ["primary", "gold", "ink", ...(school.colors.bright ? ["bright"] : [])]) {
@@ -163,7 +166,7 @@ export async function syncArticles({
   const articleEndpoint = new URL("/api/public-content/v1/articles", cmsOrigin);
   const homepageEndpoint = new URL("/api/public-content/v1/homepage", cmsOrigin);
   const scheduleDisplayEndpoint = new URL("/api/public-content/v1/schedule-display", cmsOrigin);
-  const schoolsEndpoint = new URL("/api/public-content/v1/schools", cmsOrigin);
+  const schoolsEndpoint = new URL("/api/public-content/v2/schools", cmsOrigin);
   let schoolsResponse;
   let articleResponse;
   let homepageResponse;

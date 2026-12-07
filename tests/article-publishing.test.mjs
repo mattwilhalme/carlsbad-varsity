@@ -83,6 +83,9 @@ test("school catalog includes eligible schools with no teams and rejects orphane
   };
   const catalog = { version: SCHOOLS_CONTRACT_VERSION, schools: [school], teams: [] };
   assert.deepEqual(validateSchoolSnapshot(catalog), catalog);
+  assert.throws(() => validateSchoolSnapshot({ ...catalog, schools: [school, school] }), /duplicate public school/);
+  assert.throws(() => validateSchoolSnapshot({ ...catalog, schools: [{ ...school, slug: "../about" }] }), /Invalid/);
+  assert.throws(() => validateSchoolSnapshot({ ...catalog, schools: [{ ...school, officialUrl: "javascript:alert(1)" }] }), /Invalid school website URL/);
   assert.throws(() => validateSchoolSnapshot({
     ...catalog,
     teams: [{ schoolSlug: "another-school", sportSlug: "girls-volleyball", sportName: "Girls Volleyball", level: "Varsity", season: "2026–27", games: [] }],

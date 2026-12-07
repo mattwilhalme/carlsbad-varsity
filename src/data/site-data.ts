@@ -63,7 +63,7 @@ export const teams = [...teamsById.values()].sort((a, b) =>
   Number(b.level === "Varsity") - Number(a.level === "Varsity") || b.season.localeCompare(a.season),
 );
 
-export const schools: Record<SchoolSlug, School> = schoolCatalog
+export const schools: Record<SchoolSlug, School> = Object.assign(Object.create(null), schoolCatalog
   ? Object.fromEntries(schoolCatalog.schools.map((school) => [school.slug, {
     slug: school.slug,
     name: school.name,
@@ -75,9 +75,9 @@ export const schools: Record<SchoolSlug, School> = schoolCatalog
     logo: school.logo || legacySchools[school.slug]?.logo || "",
     sports: [...new Set(teams.filter((team) => team.schoolSlug === school.slug).map((team) => team.sportSlug))],
   }]))
-  : legacySchools;
+  : legacySchools);
 
-export const cities: Record<CitySlug, City> = {};
+export const cities: Record<CitySlug, City> = Object.create(null);
 for (const school of schoolCatalog?.schools ?? [
   { citySlug: "carlsbad", city: "Carlsbad", region: "North County San Diego", slug: "carlsbad" },
   { citySlug: "carlsbad", city: "Carlsbad", region: "North County San Diego", slug: "sage-creek" },
