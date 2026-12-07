@@ -1,7 +1,7 @@
 {
   "articles": {
     "version": "north-county-varsity.articles.v1",
-    "generatedAt": "2026-12-06T11:48:00.007Z",
+    "generatedAt": "2026-12-07T02:06:07.605Z",
     "articles": [
       {
         "id": "30",
@@ -122,7 +122,7 @@
   },
   "homepage": {
     "version": "north-county-varsity.homepage.v1",
-    "generatedAt": "2026-12-06T11:48:00.226Z",
+    "generatedAt": "2026-12-07T02:06:07.733Z",
     "homepage": {
       "id": "1",
       "title": "North County Varsity",
@@ -148,7 +148,7 @@
   },
   "scheduleDisplay": {
     "version": "north-county-varsity.schedule-display.v2",
-    "generatedAt": "2026-12-06T11:48:00.584Z",
+    "generatedAt": "2026-12-07T02:06:08.182Z",
     "display": {
       "id": "1",
       "title": "North County Varsity Schedule Display",
@@ -199,8 +199,8 @@
               "opponentScore": 65,
               "scoreSource": "school",
               "scoreSourceUrl": null,
-              "scoreUpdatedAt": "2026-12-06T07:49:40.357Z",
-              "updatedAt": "2026-12-06T07:49:40.358Z"
+              "scoreUpdatedAt": "2026-12-06T20:44:17.193Z",
+              "updatedAt": "2026-12-06T20:44:17.195Z"
             },
             {
               "id": "cms-3",
@@ -217,8 +217,8 @@
               "opponentScore": 90,
               "scoreSource": "maxpreps",
               "scoreSourceUrl": null,
-              "scoreUpdatedAt": "2026-12-06T07:49:40.653Z",
-              "updatedAt": "2026-12-06T07:49:40.655Z"
+              "scoreUpdatedAt": "2026-12-06T20:44:17.490Z",
+              "updatedAt": "2026-12-06T20:44:17.492Z"
             },
             {
               "id": "cms-4",
@@ -235,8 +235,8 @@
               "opponentScore": 67,
               "scoreSource": "maxpreps",
               "scoreSourceUrl": null,
-              "scoreUpdatedAt": "2026-12-06T07:49:40.944Z",
-              "updatedAt": "2026-12-06T07:49:40.946Z"
+              "scoreUpdatedAt": "2026-12-06T20:44:17.781Z",
+              "updatedAt": "2026-12-06T20:44:17.783Z"
             },
             {
               "id": "cms-169",
@@ -271,8 +271,8 @@
               "opponentScore": 72,
               "scoreSource": "maxpreps",
               "scoreSourceUrl": null,
-              "scoreUpdatedAt": "2026-12-06T07:49:41.230Z",
-              "updatedAt": "2026-12-06T07:49:41.231Z"
+              "scoreUpdatedAt": "2026-12-06T20:44:18.077Z",
+              "updatedAt": "2026-12-06T20:44:18.078Z"
             },
             {
               "id": "cms-7",
@@ -289,8 +289,8 @@
               "opponentScore": 74,
               "scoreSource": "maxpreps",
               "scoreSourceUrl": null,
-              "scoreUpdatedAt": "2026-12-06T07:49:41.930Z",
-              "updatedAt": "2026-12-06T07:49:41.931Z"
+              "scoreUpdatedAt": "2026-12-06T20:44:18.633Z",
+              "updatedAt": "2026-12-06T20:44:18.634Z"
             },
             {
               "id": "cms-9",
@@ -307,8 +307,8 @@
               "opponentScore": 52,
               "scoreSource": "maxpreps",
               "scoreSourceUrl": null,
-              "scoreUpdatedAt": "2026-12-06T07:49:42.227Z",
-              "updatedAt": "2026-12-06T07:49:42.231Z"
+              "scoreUpdatedAt": "2026-12-06T20:44:18.928Z",
+              "updatedAt": "2026-12-06T20:44:19.013Z"
             },
             {
               "id": "cms-10",
@@ -325,8 +325,8 @@
               "opponentScore": null,
               "scoreSource": null,
               "scoreSourceUrl": null,
-              "scoreUpdatedAt": "2026-12-06T07:49:42.527Z",
-              "updatedAt": "2026-12-06T07:49:42.529Z"
+              "scoreUpdatedAt": "2026-12-06T20:44:19.387Z",
+              "updatedAt": "2026-12-06T20:44:19.389Z"
             },
             {
               "id": "cms-11",
@@ -343,8 +343,8 @@
               "opponentScore": null,
               "scoreSource": null,
               "scoreSourceUrl": null,
-              "scoreUpdatedAt": "2026-12-06T07:49:42.799Z",
-              "updatedAt": "2026-12-06T07:49:42.801Z"
+              "scoreUpdatedAt": "2026-12-06T20:44:19.653Z",
+              "updatedAt": "2026-12-06T20:44:19.654Z"
             },
             {
               "id": "cms-12",
@@ -361,8 +361,8 @@
               "opponentScore": null,
               "scoreSource": null,
               "scoreSourceUrl": null,
-              "scoreUpdatedAt": "2026-12-06T07:49:43.077Z",
-              "updatedAt": "2026-12-06T07:49:43.078Z"
+              "scoreUpdatedAt": "2026-12-06T20:44:19.917Z",
+              "updatedAt": "2026-12-06T20:44:19.918Z"
             },
             {
               "id": "cms-13",
@@ -379,8 +379,8 @@
               "opponentScore": null,
               "scoreSource": null,
               "scoreSourceUrl": null,
-              "scoreUpdatedAt": "2026-12-06T07:49:43.342Z",
-              "updatedAt": "2026-12-06T07:49:43.344Z"
+              "scoreUpdatedAt": "2026-12-06T20:44:20.181Z",
+              "updatedAt": "2026-12-06T20:44:20.182Z"
             },
             {
               "id": "cms-14",
@@ -397,8 +397,8 @@
               "opponentScore": null,
               "scoreSource": null,
               "scoreSourceUrl": null,
-              "scoreUpdatedAt": "2026-12-06T07:49:43.602Z",
-              "updatedAt": "2026-12-06T07:49:43.603Z"
+              "scoreUpdatedAt": "2026-12-06T20:44:20.445Z",
+              "updatedAt": "2026-12-06T20:44:20.446Z"
             },
             {
               "id": "cms-19",
@@ -415,8 +415,8 @@
               "opponentScore": null,
               "scoreSource": null,
               "scoreSourceUrl": null,
-              "scoreUpdatedAt": "2026-12-06T07:49:44.902Z",
-              "updatedAt": "2026-12-06T07:49:44.904Z"
+              "scoreUpdatedAt": "2026-12-06T20:44:21.774Z",
+              "updatedAt": "2026-12-06T20:44:21.775Z"
             },
             {
               "id": "cms-20",
@@ -433,8 +433,8 @@
               "opponentScore": null,
               "scoreSource": null,
               "scoreSourceUrl": null,
-              "scoreUpdatedAt": "2026-12-06T07:49:45.161Z",
-              "updatedAt": "2026-12-06T07:49:45.163Z"
+              "scoreUpdatedAt": "2026-12-06T20:44:22.040Z",
+              "updatedAt": "2026-12-06T20:44:22.041Z"
             },
             {
               "id": "cms-21",
@@ -451,8 +451,8 @@
               "opponentScore": null,
               "scoreSource": null,
               "scoreSourceUrl": null,
-              "scoreUpdatedAt": "2026-12-06T07:49:45.422Z",
-              "updatedAt": "2026-12-06T07:49:45.424Z"
+              "scoreUpdatedAt": "2026-12-06T20:44:22.304Z",
+              "updatedAt": "2026-12-06T20:44:22.305Z"
             },
             {
               "id": "cms-22",
@@ -469,8 +469,8 @@
               "opponentScore": null,
               "scoreSource": null,
               "scoreSourceUrl": null,
-              "scoreUpdatedAt": "2026-12-06T07:49:45.683Z",
-              "updatedAt": "2026-12-06T07:49:45.685Z"
+              "scoreUpdatedAt": "2026-12-06T20:44:23.201Z",
+              "updatedAt": "2026-12-06T20:44:23.213Z"
             },
             {
               "id": "cms-23",
@@ -487,8 +487,8 @@
               "opponentScore": null,
               "scoreSource": null,
               "scoreSourceUrl": null,
-              "scoreUpdatedAt": "2026-12-06T07:49:45.943Z",
-              "updatedAt": "2026-12-06T07:49:45.945Z"
+              "scoreUpdatedAt": "2026-12-06T20:44:23.532Z",
+              "updatedAt": "2026-12-06T20:44:23.533Z"
             },
             {
               "id": "cms-24",
@@ -505,8 +505,8 @@
               "opponentScore": null,
               "scoreSource": null,
               "scoreSourceUrl": null,
-              "scoreUpdatedAt": "2026-12-06T07:49:46.202Z",
-              "updatedAt": "2026-12-06T07:49:46.203Z"
+              "scoreUpdatedAt": "2026-12-06T20:44:23.833Z",
+              "updatedAt": "2026-12-06T20:44:23.836Z"
             },
             {
               "id": "cms-25",
@@ -523,8 +523,8 @@
               "opponentScore": null,
               "scoreSource": null,
               "scoreSourceUrl": null,
-              "scoreUpdatedAt": "2026-12-06T07:49:47.282Z",
-              "updatedAt": "2026-12-06T07:49:47.284Z"
+              "scoreUpdatedAt": "2026-12-06T20:44:24.322Z",
+              "updatedAt": "2026-12-06T20:44:24.324Z"
             },
             {
               "id": "cms-26",
@@ -541,8 +541,8 @@
               "opponentScore": null,
               "scoreSource": null,
               "scoreSourceUrl": null,
-              "scoreUpdatedAt": "2026-12-06T07:49:47.575Z",
-              "updatedAt": "2026-12-06T07:49:47.577Z"
+              "scoreUpdatedAt": "2026-12-06T20:44:24.588Z",
+              "updatedAt": "2026-12-06T20:44:24.590Z"
             },
             {
               "id": "cms-27",
@@ -559,8 +559,8 @@
               "opponentScore": null,
               "scoreSource": null,
               "scoreSourceUrl": null,
-              "scoreUpdatedAt": "2026-12-06T07:49:47.835Z",
-              "updatedAt": "2026-12-06T07:49:47.836Z"
+              "scoreUpdatedAt": "2026-12-06T20:44:24.855Z",
+              "updatedAt": "2026-12-06T20:44:24.857Z"
             },
             {
               "id": "cms-28",
@@ -577,8 +577,8 @@
               "opponentScore": null,
               "scoreSource": null,
               "scoreSourceUrl": null,
-              "scoreUpdatedAt": "2026-12-06T07:49:48.095Z",
-              "updatedAt": "2026-12-06T07:49:48.096Z"
+              "scoreUpdatedAt": "2026-12-06T20:44:25.138Z",
+              "updatedAt": "2026-12-06T20:44:25.140Z"
             }
           ]
         },
@@ -622,8 +622,8 @@
               "opponentScore": 54,
               "scoreSource": "maxpreps",
               "scoreSourceUrl": null,
-              "scoreUpdatedAt": "2026-12-06T07:50:06.302Z",
-              "updatedAt": "2026-12-06T07:50:06.303Z"
+              "scoreUpdatedAt": "2026-12-06T20:44:43.619Z",
+              "updatedAt": "2026-12-06T20:44:43.621Z"
             },
             {
               "id": "cms-30",
@@ -640,8 +640,8 @@
               "opponentScore": 85,
               "scoreSource": "maxpreps",
               "scoreSourceUrl": null,
-              "scoreUpdatedAt": "2026-12-06T07:50:06.713Z",
-              "updatedAt": "2026-12-06T07:50:06.714Z"
+              "scoreUpdatedAt": "2026-12-06T20:44:43.909Z",
+              "updatedAt": "2026-12-06T20:44:43.911Z"
             },
             {
               "id": "cms-31",
@@ -658,8 +658,8 @@
               "opponentScore": 67,
               "scoreSource": "maxpreps",
               "scoreSourceUrl": null,
-              "scoreUpdatedAt": "2026-12-06T07:50:06.994Z",
-              "updatedAt": "2026-12-06T07:50:06.995Z"
+              "scoreUpdatedAt": "2026-12-06T20:44:44.343Z",
+              "updatedAt": "2026-12-06T20:44:44.344Z"
             },
             {
               "id": "cms-170",
@@ -676,8 +676,8 @@
               "opponentScore": 29,
               "scoreSource": "maxpreps",
               "scoreSourceUrl": null,
-              "scoreUpdatedAt": "2026-12-06T07:50:07.276Z",
-              "updatedAt": "2026-12-06T07:50:07.277Z"
+              "scoreUpdatedAt": "2026-12-06T20:44:44.629Z",
+              "updatedAt": "2026-12-06T20:44:44.631Z"
             },
             {
               "id": "cms-33",
@@ -694,8 +694,8 @@
               "opponentScore": 60,
               "scoreSource": "maxpreps",
               "scoreSourceUrl": null,
-              "scoreUpdatedAt": "2026-12-06T07:50:07.557Z",
-              "updatedAt": "2026-12-06T07:50:07.559Z"
+              "scoreUpdatedAt": "2026-12-06T20:44:44.923Z",
+              "updatedAt": "2026-12-06T20:44:44.924Z"
             },
             {
               "id": "cms-171",
@@ -730,8 +730,8 @@
               "opponentScore": 39,
               "scoreSource": "maxpreps",
               "scoreSourceUrl": null,
-              "scoreUpdatedAt": "2026-12-06T07:50:07.839Z",
-              "updatedAt": "2026-12-06T07:50:07.840Z"
+              "scoreUpdatedAt": "2026-12-06T20:44:45.209Z",
+              "updatedAt": "2026-12-06T20:44:45.210Z"
             },
             {
               "id": "cms-35",
@@ -748,8 +748,8 @@
               "opponentScore": null,
               "scoreSource": null,
               "scoreSourceUrl": null,
-              "scoreUpdatedAt": "2026-12-06T07:50:08.189Z",
-              "updatedAt": "2026-12-06T07:50:08.190Z"
+              "scoreUpdatedAt": "2026-12-06T20:44:45.494Z",
+              "updatedAt": "2026-12-06T20:44:45.496Z"
             },
             {
               "id": "cms-36",
@@ -766,8 +766,8 @@
               "opponentScore": null,
               "scoreSource": null,
               "scoreSourceUrl": null,
-              "scoreUpdatedAt": "2026-12-06T07:50:08.447Z",
-              "updatedAt": "2026-12-06T07:50:08.449Z"
+              "scoreUpdatedAt": "2026-12-06T20:44:45.758Z",
+              "updatedAt": "2026-12-06T20:44:45.760Z"
             },
             {
               "id": "cms-37",
@@ -784,8 +784,8 @@
               "opponentScore": null,
               "scoreSource": null,
               "scoreSourceUrl": null,
-              "scoreUpdatedAt": "2026-12-06T07:50:08.705Z",
-              "updatedAt": "2026-12-06T07:50:08.707Z"
+              "scoreUpdatedAt": "2026-12-06T20:44:46.021Z",
+              "updatedAt": "2026-12-06T20:44:46.022Z"
             },
             {
               "id": "cms-40",
@@ -802,8 +802,8 @@
               "opponentScore": null,
               "scoreSource": null,
               "scoreSourceUrl": null,
-              "scoreUpdatedAt": "2026-12-06T07:50:09.480Z",
-              "updatedAt": "2026-12-06T07:50:09.481Z"
+              "scoreUpdatedAt": "2026-12-06T20:44:46.822Z",
+              "updatedAt": "2026-12-06T20:44:46.823Z"
             },
             {
               "id": "cms-45",
@@ -820,8 +820,8 @@
               "opponentScore": null,
               "scoreSource": null,
               "scoreSourceUrl": null,
-              "scoreUpdatedAt": "2026-12-06T07:50:10.778Z",
-              "updatedAt": "2026-12-06T07:50:10.780Z"
+              "scoreUpdatedAt": "2026-12-06T20:44:48.126Z",
+              "updatedAt": "2026-12-06T20:44:48.127Z"
             },
             {
               "id": "cms-46",
@@ -838,8 +838,8 @@
               "opponentScore": null,
               "scoreSource": null,
               "scoreSourceUrl": null,
-              "scoreUpdatedAt": "2026-12-06T07:50:11.038Z",
-              "updatedAt": "2026-12-06T07:50:11.039Z"
+              "scoreUpdatedAt": "2026-12-06T20:44:48.387Z",
+              "updatedAt": "2026-12-06T20:44:48.388Z"
             },
             {
               "id": "cms-47",
@@ -856,8 +856,8 @@
               "opponentScore": null,
               "scoreSource": null,
               "scoreSourceUrl": null,
-              "scoreUpdatedAt": "2026-12-06T07:50:11.300Z",
-              "updatedAt": "2026-12-06T07:50:11.301Z"
+              "scoreUpdatedAt": "2026-12-06T20:44:48.647Z",
+              "updatedAt": "2026-12-06T20:44:48.648Z"
             },
             {
               "id": "cms-49",
@@ -874,8 +874,8 @@
               "opponentScore": null,
               "scoreSource": null,
               "scoreSourceUrl": null,
-              "scoreUpdatedAt": "2026-12-06T07:50:11.950Z",
-              "updatedAt": "2026-12-06T07:50:11.951Z"
+              "scoreUpdatedAt": "2026-12-06T20:44:49.244Z",
+              "updatedAt": "2026-12-06T20:44:49.246Z"
             },
             {
               "id": "cms-50",
@@ -892,8 +892,8 @@
               "opponentScore": null,
               "scoreSource": null,
               "scoreSourceUrl": null,
-              "scoreUpdatedAt": "2026-12-06T07:50:12.210Z",
-              "updatedAt": "2026-12-06T07:50:12.211Z"
+              "scoreUpdatedAt": "2026-12-06T20:44:49.505Z",
+              "updatedAt": "2026-12-06T20:44:49.506Z"
             },
             {
               "id": "cms-51",
@@ -910,8 +910,8 @@
               "opponentScore": null,
               "scoreSource": null,
               "scoreSourceUrl": null,
-              "scoreUpdatedAt": "2026-12-06T07:50:12.469Z",
-              "updatedAt": "2026-12-06T07:50:12.471Z"
+              "scoreUpdatedAt": "2026-12-06T20:44:49.768Z",
+              "updatedAt": "2026-12-06T20:44:49.769Z"
             },
             {
               "id": "cms-52",
@@ -928,8 +928,8 @@
               "opponentScore": null,
               "scoreSource": null,
               "scoreSourceUrl": null,
-              "scoreUpdatedAt": "2026-12-06T07:50:12.732Z",
-              "updatedAt": "2026-12-06T07:50:12.733Z"
+              "scoreUpdatedAt": "2026-12-06T20:44:50.030Z",
+              "updatedAt": "2026-12-06T20:44:50.032Z"
             },
             {
               "id": "cms-53",
@@ -946,8 +946,8 @@
               "opponentScore": null,
               "scoreSource": null,
               "scoreSourceUrl": null,
-              "scoreUpdatedAt": "2026-12-06T07:50:12.994Z",
-              "updatedAt": "2026-12-06T07:50:12.996Z"
+              "scoreUpdatedAt": "2026-12-06T20:44:50.292Z",
+              "updatedAt": "2026-12-06T20:44:50.293Z"
             },
             {
               "id": "cms-54",
@@ -964,8 +964,8 @@
               "opponentScore": null,
               "scoreSource": null,
               "scoreSourceUrl": null,
-              "scoreUpdatedAt": "2026-12-06T07:50:13.257Z",
-              "updatedAt": "2026-12-06T07:50:13.258Z"
+              "scoreUpdatedAt": "2026-12-06T20:44:50.552Z",
+              "updatedAt": "2026-12-06T20:44:50.553Z"
             },
             {
               "id": "cms-55",
@@ -982,8 +982,8 @@
               "opponentScore": null,
               "scoreSource": null,
               "scoreSourceUrl": null,
-              "scoreUpdatedAt": "2026-12-06T07:50:13.519Z",
-              "updatedAt": "2026-12-06T07:50:13.521Z"
+              "scoreUpdatedAt": "2026-12-06T20:44:50.813Z",
+              "updatedAt": "2026-12-06T20:44:50.815Z"
             },
             {
               "id": "cms-56",
@@ -1000,8 +1000,8 @@
               "opponentScore": null,
               "scoreSource": null,
               "scoreSourceUrl": null,
-              "scoreUpdatedAt": "2026-12-06T07:50:14.466Z",
-              "updatedAt": "2026-12-06T07:50:14.541Z"
+              "scoreUpdatedAt": "2026-12-06T20:44:51.075Z",
+              "updatedAt": "2026-12-06T20:44:51.077Z"
             }
           ]
         }
