@@ -244,7 +244,7 @@ export function Scoreboard({ entries, schools, teams, curatedScores, curatedSche
         {visible.length ? <ul className="scoreboard-games">{visible.map((entry, index) => {
           const school = schools.find((item) => item.slug === entry.team.schoolSlug);
           return <li key={entry.id} className={!filters.full && index === 3 ? "scoreboard-extra" : undefined}>
-            <Link href={`/games/${entry.id}/`} className="scoreboard-game">
+            <Link href={`/games/${entry.id}/`} className="scoreboard-game" data-view={scoreView ? "scores" : "schedule"}>
               <span className="scoreboard-game-meta">
                 {!selectedDate && <time dateTime={entry.date}>{displayDate.format(new Date(`${entry.date}T00:00:00Z`))}</time>}
                 {!filters.sport && <small>{entry.team.sportName}</small>}
@@ -253,8 +253,8 @@ export function Scoreboard({ entries, schools, teams, curatedScores, curatedSche
               <span className="scoreboard-matchup">
                 <span data-winner={scoreView && (entry.teamScore ?? 0) > (entry.opponentScore ?? 0)}><b>{school?.name ?? entry.team.schoolSlug}</b>{scoreView && <strong>{entry.teamScore}{(entry.teamScore ?? 0) > (entry.opponentScore ?? 0) && <span className="visually-hidden">, winner</span>}</strong>}</span>
                 <span data-winner={scoreView && (entry.opponentScore ?? 0) > (entry.teamScore ?? 0)}><b>{entry.opponent}</b>{scoreView && <strong>{entry.opponentScore}{(entry.opponentScore ?? 0) > (entry.teamScore ?? 0) && <span className="visually-hidden">, winner</span>}</strong>}</span>
-                {!scoreView && <span className="scoreboard-tipoff">{entry.status === "scheduled" ? entry.time || "TBD" : entry.status}</span>}
               </span>
+              {!scoreView && <span className="scoreboard-tipoff">{entry.status === "scheduled" ? entry.time || "TBD" : entry.status}</span>}
             </Link>
           </li>;
         })}</ul> : <p className="scoreboard-empty" role="status">{scoreView ? "No recent results available." : "No upcoming games available."}</p>}

@@ -461,17 +461,20 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--brand-gold); o
 .scoreboard-games li:nth-child(even) { background: var(--wash); }
 .scoreboard-games li + li { border-top: 1px solid var(--line); }
 .scoreboard-game { display: grid; grid-template-columns: minmax(62px, .65fr) minmax(0, 2fr); align-items: center; gap: 10px; min-height: 50px; padding: 6px 8px; text-decoration: none; font-size: 1.0625rem; }
+.scoreboard-game[data-view="schedule"] { grid-template-columns: minmax(58px, .65fr) minmax(0, 2fr) minmax(56px, .65fr); gap: 7px; }
 .scoreboard-game:hover { text-decoration: underline; }
 .scoreboard-game small { display: block; color: var(--muted); font-size: .75rem; }
+.scoreboard-matchup { justify-self: center; min-width: 0; }
 .scoreboard-matchup > span { display: flex; gap: 7px; align-items: baseline; overflow-wrap: anywhere; }
 .scoreboard-matchup b { font-weight: 500; }
 .scoreboard-matchup [data-winner="true"] b { font-weight: 800; }
 .scoreboard-matchup strong { flex: none; font-size: 1.125rem; font-variant-numeric: tabular-nums; }
-.scoreboard-game-meta { font-size: .8125rem; }
+.scoreboard-game-meta { font-size: .8125rem; text-align: center; }
 .scoreboard-game-meta:empty { display: none; }
 .scoreboard-game-meta:empty + .scoreboard-matchup { grid-column: 1 / -1; }
+.scoreboard-game[data-view="schedule"] .scoreboard-game-meta:empty + .scoreboard-matchup { grid-column: 1 / 3; }
 .scoreboard-status { display: block; font-size: .75rem; font-weight: 700; }
-.scoreboard-matchup .scoreboard-tipoff { margin-top: 2px; font-size: .9375rem; font-weight: 700; text-transform: capitalize; }
+.scoreboard-tipoff { font-size: .9375rem; font-weight: 700; text-align: center; text-transform: capitalize; }
 .scoreboard-empty, .scoreboard-updated, .scoreboard-school-link { color: var(--muted); font-size: .8rem; }
 .scoreboard-school-link { display: inline-block; padding-block: 6px; }
 .scoreboard-full { display: block; margin-inline-start: auto; text-decoration: underline; }
@@ -495,13 +498,17 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--brand-gold); o
 .scoreboard-standings-heading h3 { margin: 0; }
 .scoreboard-league-name { margin: 3px 0 0; }
 .scoreboard-season { margin: 4px 0 0; color: var(--muted); font-size: .875rem; }
-.scoreboard-table-wrap { overflow-x: auto; border-block: 1px solid var(--ink); }
-.scoreboard-standings { border-collapse: collapse; font-size: .9375rem; line-height: 1.25; font-variant-numeric: tabular-nums; }
+.scoreboard-table-wrap { container-type: inline-size; overflow-x: auto; border-block: 1px solid var(--ink); }
+.scoreboard-standings { min-width: 100%; border-collapse: collapse; font-size: .9375rem; line-height: 1.25; font-variant-numeric: tabular-nums; }
 .scoreboard-standings th, .scoreboard-standings td { padding: 5px 4px; border-bottom: 1px solid var(--line); }
 .scoreboard-standings thead th { background: var(--wash); font-size: .8125rem; text-align: center; }
 .scoreboard-standings thead tr:first-child th:first-child, .scoreboard-standings tbody th { text-align: left; }
 .scoreboard-standings tbody th { white-space: nowrap; }
 .scoreboard-standings tbody th a { text-underline-offset: 2px; }
-.scoreboard-standings td { padding-inline: 2px; text-align: right; white-space: nowrap; font-size: 1.025rem; }
+.scoreboard-standings td { padding-inline: 2px; text-align: right; white-space: nowrap; font-size: clamp(1.0625rem, 4.1cqi, 1.375rem); }
 .scoreboard-standings tbody td:nth-child(2), .scoreboard-standings tbody td:last-child { font-weight: 700; }
 .scoreboard-standings-notes p { margin: 6px 0 0; }
+@container (max-width: 380px) {
+  .scoreboard-standings thead th { padding-inline: 2px; }
+  .scoreboard-standings td { padding-inline: 1px; }
+}
