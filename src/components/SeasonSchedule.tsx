@@ -3,13 +3,14 @@
 import { useState } from "react";
 import { ScheduleList } from "@/components/ScheduleList";
 import type { Game, School } from "@/domain/models";
+import { leagueDisplayName } from "@/data/league-name";
 import { formatRecord, hasVerifiedFinalScore } from "@/data/team-record";
 
 export function SeasonSchedule({ schedules, school, leagues }: { schedules: Record<string, Game[]>; school: School; leagues: Record<string, string | undefined> }) {
   const seasons = Object.keys(schedules).sort((a, b) => b.localeCompare(a));
   const [season, setSeason] = useState(seasons[0] || "");
   const games = schedules[season] || [];
-  const league = leagues[season];
+  const league = leagues[season] ? leagueDisplayName(leagues[season]) : undefined;
   const finalGames = games.filter(hasVerifiedFinalScore);
   const leagueFinals = finalGames.filter((game) => game.leagueGame === true);
 

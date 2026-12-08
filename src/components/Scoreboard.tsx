@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { leagueDisplayName } from "@/data/league-name";
 import { summarizeRecord } from "@/data/team-record";
 import { useEffect, useState } from "react";
 import type { Game, Team } from "@/domain/models";
@@ -196,24 +197,24 @@ export function Scoreboard({ entries, schools, teams, curatedScores, curatedSche
         </select></label> : null}
       {filters.view === "Standings" ? <>
         {leagues.length > 1 && <label className="scoreboard-level">League<select value={league} onChange={(event) => change({ league: event.target.value })}>
-          {leagues.map((item) => <option key={item}>{item}</option>)}
+          {leagues.map((item) => <option key={item} value={item}>{leagueDisplayName(item)}</option>)}
         </select></label>}
         {!selectedSport || filters.level === "All" || !standingsRows.length
           ? <p className="scoreboard-empty" role="status">{!selectedSport ? "Choose a sport to see standings." : filters.level === "All" ? "Select Varsity to see varsity standings." : "No standings are available for this selection."}</p>
           : <>
-          <p className="scoreboard-notice">Records and streaks reflect available verified finals. Teams with equal league percentages share a position.</p>
-          {league && !standingsRows.some((row) => row.leagueRecord.percentage !== null) &&
-            <p className="scoreboard-notice" role="status">No verified league finals yet.</p>}
-          <div className="scoreboard-table-wrap" tabIndex={0} role="region" aria-label="Standings table">
-            <table className="scoreboard-standings">
-              <caption>{sports.get(selectedSport)}{league && ` · ${league}`} · {season}</caption>
+          <div className="scoreboard-standings-heading" id="scoreboard-standings-heading">
+            <h3>{sports.get(selectedSport)}</h3>
+            <p>{league && <><strong>{leagueDisplayName(league)}</strong><span aria-hidden="true"> · </span></>}<span>{season} season</span></p>
+          </div>
+          <div className="scoreboard-table-wrap" tabIndex={0} role="region" aria-labelledby="scoreboard-standings-heading">
+            <table className="scoreboard-standings" aria-labelledby="scoreboard-standings-heading">
               <colgroup span={2} />
               <colgroup span={4} />
               <colgroup span={4} />
               <colgroup span={1} />
               <thead>
-                <tr><th scope="col" rowSpan={2}>Pos</th><th scope="col" rowSpan={2}>Team</th><th scope="colgroup" colSpan={4}>League</th><th scope="colgroup" colSpan={4}>Overall</th><th scope="col" rowSpan={2}>Streak</th></tr>
-                <tr>{["league", "overall"].flatMap((group) => ["W–L", "PCT", "PF", "PA"].map((label) =>
+                <tr><th scope="col" rowSpan={2}>Pos</th><th scope="col" rowSpan={2}>Team</th><th scope="colgroup" colSpan={4}>Overall</th><th scope="colgroup" colSpan={4}>League</th><th scope="col" rowSpan={2}>Streak</th></tr>
+                <tr>{["overall", "league"].flatMap((group) => ["W–L", "PCT", "PF", "PA"].map((label) =>
                   <th key={`${group}-${label}`} scope="col">{label}</th>))}</tr>
               </thead>
               <tbody>{standingsRows.map(({ team, school, leagueRecord, overallRecord, streak }) => {
@@ -223,12 +224,17 @@ export function Scoreboard({ entries, schools, teams, curatedScores, curatedSche
                 return <tr key={team.id} data-selected={team.schoolSlug === selectedSchool?.slug}>
                   <td>{rank}</td>
                   <th scope="row">{school ? <Link href={school.href}>{school.name}</Link> : team.schoolSlug}</th>
-                  <RecordCells summary={leagueRecord} />
                   <RecordCells summary={overallRecord} />
+                  <RecordCells summary={leagueRecord} />
                   <td>{streak}</td>
                 </tr>;
               })}</tbody>
             </table>
+          </div>
+          <div className="scoreboard-standings-notes">
+          <p className="scoreboard-notice">Records and streaks reflect available verified finals. Teams with equal league percentages share a position.</p>
+          {league && !standingsRows.some((row) => row.leagueRecord.percentage !== null) &&
+            <p className="scoreboard-notice" role="status">No verified league finals yet.</p>}
           </div></>}
 
       </> : <>
