@@ -1,14 +1,9 @@
 import Link from "next/link";
 import { PublicationNavigation } from "@/components/PublicationNavigation";
+import { luminance } from "@/data/school-colors";
 import { cities, schoolLogoPath, schoolPath, schools } from "@/data/site-data";
 
-function luminance(hex: string) {
-  const channels = hex.slice(1).match(/../g)!.map((part) => {
-    const value = parseInt(part, 16) / 255;
-    return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
-  });
-  return channels[0] * 0.2126 + channels[1] * 0.7152 + channels[2] * 0.0722;
-}
+const retiredDirectoryLogos = new Set(["/images/carlsbad-athletics.webp", "/images/sage-creek-bobcats.png"]);
 
 function readableInk(background: string, ink: string) {
   const fill = luminance(background);
@@ -24,7 +19,7 @@ export function PublicationHeader() {
     .map((school) => ({
       slug: school.slug,
       name: school.name,
-      logo: schoolLogoPath(school.logo),
+      logo: retiredDirectoryLogos.has(school.logo) ? "" : schoolLogoPath(school.logo),
       city: cities[school.citySlug].name,
       initials: (school.shortName.match(/[\p{L}\p{N}]+/gu) ?? [school.slug])
         .slice(0, 4).map((word) => word[0]).join("").toUpperCase(),

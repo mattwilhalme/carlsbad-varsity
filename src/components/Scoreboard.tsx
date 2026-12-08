@@ -6,7 +6,7 @@ import { summarizeRecord } from "@/data/team-record";
 import { useEffect, useState } from "react";
 import type { Game, Team } from "@/domain/models";
 
-type SchoolOption = { slug: string; name: string; href: string };
+type SchoolOption = { slug: string; name: string; href: string; textColor: string };
 type Entry = Game & { team: Team; opponentSchoolSlug?: string };
 const views = ["Scores", "Schedule", "Standings"] as const;
 type View = typeof views[number];
@@ -220,7 +220,7 @@ export function Scoreboard({ entries, schools, teams, curatedScores, curatedSche
               </thead>
               <tbody>{standingsRows.map(({ team, school, leagueRecord, overallRecord, streak }) => (
                 <tr key={team.id} data-selected={team.schoolSlug === selectedSchool?.slug}>
-                  <th scope="row">{school ? <Link href={school.href}>{school.name}</Link> : team.schoolSlug}</th>
+                  <th scope="row">{school ? <Link href={school.href} style={{ color: school.textColor }}>{school.name}</Link> : team.schoolSlug}</th>
                   <RecordCells summary={overallRecord} />
                   <RecordCells summary={leagueRecord} />
                   <td>{streak}</td>

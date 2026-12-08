@@ -437,7 +437,9 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--brand-gold); o
   .publication-date { font-size: .78rem; }
 }
 
-.editorial-home .homepage-layout { grid-template-columns: minmax(0, 45fr) minmax(0, 55fr); }
+.editorial-home .homepage-layout { grid-template-columns: minmax(0, 55fr) minmax(0, 45fr); grid-template-areas: "coverage scoreboard"; }
+.editorial-home .homepage-news { grid-area: coverage; }
+.editorial-home .home-scoreboard { grid-area: scoreboard; }
 .home-scoreboard { min-width: 0; border-top: 4px solid var(--ink); }
 .home-scoreboard > h2, .latest-coverage-title { margin: 8px 0 10px; font: 900 clamp(1.4rem, 3vw, 2rem)/1 Georgia, serif; }
 .homepage-news { border-top: 4px solid var(--ink); }
@@ -483,7 +485,7 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--brand-gold); o
 .home-scoreboard :is(button, select, a):focus-visible { outline: 3px solid var(--brand-gold); outline-offset: -2px; }
 
 @media (max-width: 760px) {
-  .editorial-home .homepage-layout { grid-template-columns: minmax(0, 1fr); gap: 16px; padding-top: 12px; }
+  .editorial-home .homepage-layout { grid-template-columns: minmax(0, 1fr); grid-template-areas: "scoreboard" "coverage"; gap: 16px; padding-top: 12px; }
   .scoreboard-extra { display: none; }
 }
 
@@ -504,7 +506,8 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--brand-gold); o
 .scoreboard-standings thead th { background: var(--wash); font-size: .8125rem; text-align: center; }
 .scoreboard-standings thead tr:first-child th:first-child, .scoreboard-standings tbody th { text-align: left; }
 .scoreboard-standings tbody th { white-space: nowrap; }
-.scoreboard-standings tbody th a { text-underline-offset: 2px; }
+.scoreboard-standings tbody th a { text-decoration: none; }
+.scoreboard-standings tbody th a:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: 2px; }
 .scoreboard-standings td { padding-inline: 2px; text-align: right; white-space: nowrap; font-size: clamp(1.0625rem, 4.1cqi, 1.375rem); }
 .scoreboard-standings tbody td:nth-child(2), .scoreboard-standings tbody td:last-child { font-weight: 700; }
 .scoreboard-standings-notes p { margin: 6px 0 0; }
