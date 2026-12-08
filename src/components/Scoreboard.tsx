@@ -183,7 +183,7 @@ export function Scoreboard({ entries, schools, teams, curatedScores, curatedSche
         {!fixedSchool && <label>School<select value={selectedSchool?.slug ?? ""} onChange={(event) => change({ school: event.target.value, league: "", date: "" })}>
           <option value="">All schools</option>{schools.map((school) => <option key={school.slug} value={school.slug}>{school.name}</option>)}
         </select></label>}
-        <label>Sport<select value={selectedSport} onChange={(event) => change({ sport: event.target.value, league: "", date: "" })}>
+        <label>Sport<select className="scoreboard-sport-select" value={selectedSport} onChange={(event) => change({ sport: event.target.value, league: "", date: "" })}>
           <option value="">{filters.view === "Standings" ? "Latest score update" : "All sports"}</option>{[...sports].sort((a, b) => {
             const active = (slug: string) => eligibleTeams.some((team) => team.sportSlug === slug && Number(team.season.slice(0, 4)) === seasonStart && (!selectedSchool || team.schoolSlug === selectedSchool.slug));
             return Number(active(b[0])) - Number(active(a[0])) || a[1].localeCompare(b[1]);
@@ -248,13 +248,14 @@ export function Scoreboard({ entries, schools, teams, curatedScores, curatedSche
               <span className="scoreboard-game-meta">
                 {!selectedDate && <time dateTime={entry.date}>{displayDate.format(new Date(`${entry.date}T00:00:00Z`))}</time>}
                 {!filters.sport && <small>{entry.team.sportName}</small>}
-                {scoreView && <span className="scoreboard-status">{entry.overtimeScores?.length ? "Final · OT" : "Final"}</span>}
+                {scoreView && Boolean(entry.overtimeScores?.length) && <small>OT</small>}
               </span>
-              <span className="scoreboard-matchup">
-                <span data-winner={scoreView && (entry.teamScore ?? 0) > (entry.opponentScore ?? 0)}><b>{school?.name ?? entry.team.schoolSlug}</b>{scoreView && <strong>{entry.teamScore}{(entry.teamScore ?? 0) > (entry.opponentScore ?? 0) && <span className="visually-hidden">, winner</span>}</strong>}</span>
-                <span data-winner={scoreView && (entry.opponentScore ?? 0) > (entry.teamScore ?? 0)}><b>{entry.opponent}</b>{scoreView && <strong>{entry.opponentScore}{(entry.opponentScore ?? 0) > (entry.teamScore ?? 0) && <span className="visually-hidden">, winner</span>}</strong>}</span>
-              </span>
-              {!scoreView && <span className="scoreboard-tipoff">{entry.status === "scheduled" ? entry.time || "TBD" : entry.status}</span>}
+              <span className="scoreboard-team scoreboard-team--first" data-winner={scoreView && (entry.teamScore ?? 0) > (entry.opponentScore ?? 0)}>{school?.name ?? entry.team.schoolSlug}</span>
+              {scoreView && <strong className="scoreboard-points scoreboard-points--first">{entry.teamScore}{(entry.teamScore ?? 0) > (entry.opponentScore ?? 0) && <span className="visually-hidden">, winner</span>}</strong>}
+              <span className="scoreboard-team scoreboard-team--second" data-winner={scoreView && (entry.opponentScore ?? 0) > (entry.teamScore ?? 0)}>{entry.opponent}</span>
+              {scoreView
+                ? <strong className="scoreboard-points scoreboard-points--second">{entry.opponentScore}{(entry.opponentScore ?? 0) > (entry.teamScore ?? 0) && <span className="visually-hidden">, winner</span>}</strong>
+                : <span className="scoreboard-tipoff">{entry.status === "scheduled" ? entry.time || "TBD" : entry.status}</span>}
             </Link>
           </li>;
         })}</ul> : <p className="scoreboard-empty" role="status">{scoreView ? "No recent results available." : "No upcoming games available."}</p>}
