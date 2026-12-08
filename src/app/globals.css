@@ -493,11 +493,11 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--brand-gold); o
 .scoreboard-season { margin: 4px 0 0; color: var(--muted); font-size: .875rem; }
 .scoreboard-table-wrap { overflow-x: auto; border-block: 1px solid var(--ink); }
 .scoreboard-standings { border-collapse: collapse; font-size: .9375rem; line-height: 1.25; font-variant-numeric: tabular-nums; }
-.scoreboard-standings th, .scoreboard-standings td { padding: 5px 6px; border-bottom: 1px solid var(--line); }
+.scoreboard-standings th, .scoreboard-standings td { padding: 5px 4px; border-bottom: 1px solid var(--line); }
 .scoreboard-standings thead th { background: var(--wash); font-size: .8125rem; text-align: center; }
 .scoreboard-standings thead tr:first-child th:first-child, .scoreboard-standings tbody th { text-align: left; }
-.scoreboard-standings tbody th { min-width: 8ch; max-width: 12ch; }
+.scoreboard-standings tbody th { white-space: nowrap; }
 .scoreboard-standings tbody th a { text-underline-offset: 2px; }
-.scoreboard-standings td { text-align: right; white-space: nowrap; }
+.scoreboard-standings td { padding-inline: 3px; text-align: right; white-space: nowrap; }
 .scoreboard-standings tbody td:nth-child(2), .scoreboard-standings tbody td:last-child { font-weight: 700; }
 .scoreboard-standings-notes p { margin: 6px 0 0; }
