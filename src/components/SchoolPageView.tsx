@@ -2,6 +2,8 @@ import Link from "next/link";
 import { StoryImage } from "@/components/StoryImage";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { SchoolNewsWell } from "@/components/SchoolNewsWell";
+import { Scoreboard } from "@/components/Scoreboard";
+import { getScoreboardData } from "@/data/scoreboard-data";
 import { SchoolSchedule } from "@/components/SchoolSchedule";
 import { getSchoolStories } from "@/data/editorial-data";
 import { cmsScheduleGames, curatedScheduleSources } from "@/data/schedule-display-data";
@@ -51,7 +53,10 @@ export function SchoolPageView({ school }: { school: School }) {
       </section>
       <div className="page-shell school-page-grid">
         <SchoolNewsWell stories={stories} schoolSlug={school.slug} />
-        <SchoolSchedule school={school} seasons={seasons} />
+        <div className="school-scoreboard-stack">
+          <Scoreboard {...getScoreboardData(school.slug)} fixedSchool={school.slug} />
+          {seasons.length > 0 && <SchoolSchedule school={school} seasons={seasons} />}
+        </div>
       </div>
     </main>
   );

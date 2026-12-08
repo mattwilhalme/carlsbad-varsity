@@ -1,5 +1,5 @@
 import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { cities, games, schoolPath, schools } from "@/data/site-data";
+import { cities, games, schoolPath, schools, teams } from "@/data/site-data";
 import { SeasonSchedule } from "@/components/SeasonSchedule";
 import type { Game, Team } from "@/domain/models";
 import { curatedScheduleSources, hasPublishedScheduleDisplay } from "@/data/schedule-display-data";
@@ -17,7 +17,9 @@ export function TeamPage({ cmsSchedules, team }: { cmsSchedules: Record<string, 
     .filter((source) => source.destinations.includes("team-page") && source.team.schoolSlug === team.schoolSlug && source.team.sportSlug === team.sportSlug && source.team.league)
     .map(({ team }) => [team.season, team.league]));
   for (const [season, seasonGames] of Object.entries(schedules)) {
-    leagues[season] ??= seasonGames.find((game) => game.league)?.league;
+    leagues[season] ??= teams.find((entry) => entry.schoolSlug === team.schoolSlug &&
+      entry.sportSlug === team.sportSlug && entry.level === team.level && entry.season === season)?.league
+      ?? seasonGames.find((game) => game.league)?.league;
   }
   const theme = { "--team-primary": school.colors.primary, "--team-gold": school.colors.gold } as React.CSSProperties;
 

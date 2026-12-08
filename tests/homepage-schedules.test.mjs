@@ -3,13 +3,15 @@ import { readFile } from "node:fs/promises";
 import test from "node:test";
 
 const homepage = await readFile(new URL("../src/app/page.tsx", import.meta.url), "utf8");
+const data = await readFile(new URL("../src/data/scoreboard-data.ts", import.meta.url), "utf8");
 const scoreboard = await readFile(new URL("../src/components/Scoreboard.tsx", import.meta.url), "utf8");
 
 test("homepage scoreboard uses curated placements and excludes placeholder games", () => {
-  assert.match(homepage, /getCuratedHomepageGames\(\)/);
-  assert.match(homepage, /curatedSchedule=\{curatedGames\.upcoming/);
-  assert.match(homepage, /curatedScores=\{curatedGames\.results/);
-  assert.match(homepage, /game\.dataStatus !== "verified"/);
+  assert.match(homepage, /<Scoreboard \{\.\.\.scoreboard\}/);
+  assert.match(data, /getCuratedHomepageGames\(\)/);
+  assert.match(data, /curatedSchedule: curatedGames\.upcoming/);
+  assert.match(data, /curatedScores: curatedGames\.results/);
+  assert.match(data, /game\.dataStatus !== "verified"/);
   assert.match(scoreboard, /curated\.length \? curated : dated/);
 });
 

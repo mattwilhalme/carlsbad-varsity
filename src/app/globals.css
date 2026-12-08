@@ -482,3 +482,9 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--brand-gold); o
   .editorial-home .homepage-layout { grid-template-columns: minmax(0, 1fr); gap: 16px; padding-top: 12px; }
   .scoreboard-extra { display: none; }
 }
+
+.school-directory li img { object-fit: contain; }
+.school-scoreboard-stack { display: grid; gap: 24px; min-width: 0; align-content: start; }
+.school-scoreboard-stack .scoreboard-extra { display: none; }
+.scoreboard-notice { color: var(--muted); font-size: .8rem; }
+.scoreboard-full { display: flex; align-items: center; width: fit-content; }

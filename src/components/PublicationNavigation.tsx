@@ -1,9 +1,10 @@
 "use client";
 
+import { StoryImage } from "@/components/StoryImage";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
-type DirectorySchool = { slug: string; name: string; city: string; initials: string; primary: string; accent: string; ink: string; href: string };
+type DirectorySchool = { slug: string; name: string; city: string; logo: string; initials: string; primary: string; accent: string; ink: string; href: string };
 const pacific = "America/Los_Angeles";
 const longDate = new Intl.DateTimeFormat("en-US", { dateStyle: "full", timeZone: pacific });
 const shortDate = new Intl.DateTimeFormat("en-US", {
@@ -20,6 +21,7 @@ export function PublicationNavigation({ directory }: { directory: DirectorySchoo
   const [query, setQuery] = useState("");
   const dialog = useRef<HTMLDialogElement>(null);
   const menu = useRef<HTMLDetailsElement>(null);
+  const toggle = useRef<HTMLButtonElement>(null);
   const search = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -40,7 +42,7 @@ export function PublicationNavigation({ directory }: { directory: DirectorySchoo
         {date && <><span className="date-long">{longDate.format(date)}</span><span className="date-short">{shortDate.format(date)}</span></>}
       </time>
       <nav className="publication-nav" aria-label="Publication">
-        <button className="schools-toggle" type="button" aria-haspopup="dialog" aria-controls="school-directory" onClick={() => {
+        <button ref={toggle} className="schools-toggle" type="button" aria-haspopup="dialog" aria-controls="school-directory" onClick={() => {
           menu.current?.removeAttribute("open");
           dialog.current?.showModal();
           search.current?.focus();
@@ -60,7 +62,14 @@ export function PublicationNavigation({ directory }: { directory: DirectorySchoo
           </div>
         </details>
       </nav>
-      <dialog className="school-directory" id="school-directory" aria-labelledby="school-directory-title" ref={dialog} onClose={() => setQuery("")}>
+      <dialog className="school-directory" id="school-directory" aria-labelledby="school-directory-title" ref={dialog}
+        onKeyDown={(event) => {
+          if (event.key === "Escape") {
+            event.preventDefault();
+            event.currentTarget.close();
+          }
+        }}
+        onClose={() => { setQuery(""); toggle.current?.focus(); }}>
         <div className="directory-title">
           <h2 id="school-directory-title">Find your school</h2>
           <button type="button" aria-label="Close school directory" onClick={() => dialog.current?.close()}>×</button>
@@ -71,10 +80,10 @@ export function PublicationNavigation({ directory }: { directory: DirectorySchoo
         {results.length ? <ul>{results.map((school) => (
           <li key={school.slug}>
             <Link href={school.href} onClick={() => dialog.current?.close()}>
-              <span className="directory-initials" aria-hidden="true"
+              {school.logo ? <StoryImage src={school.logo} alt="" width={34} height={34} sizes="34px" /> : <span className="directory-initials" aria-hidden="true"
                 style={{ backgroundColor: school.primary, borderColor: school.accent, color: school.ink }}>
                 {school.initials}
-              </span>
+              </span>}
               <span><strong>{school.name}</strong><small>{school.city}</small></span>
               <span aria-hidden="true">›</span>
             </Link>

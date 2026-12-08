@@ -20,11 +20,27 @@ function readFilters(): Filters {
   const view = views.find((item) => item.toLowerCase() === params.get("view")) ?? defaults.view;
   const date = params.get("date") ?? "";
   return {
-    view, date: /^\d{4}-\d{2}-\d{2}$/.test(date) && Number.isFinite(Date.parse(date)) ? date : "",
+    view, date: /^\d{4}-\d{2}-\d{2}$/.test(date) && Number.isFinite(Date.parse(date)) && new Date(date).toISOString().slice(0, 10) === date ? date : "",
     school: params.get("school") ?? "", sport: params.get("sport") ?? "",
     level: params.get("level") === "all" ? "All" : "Varsity",
     full: params.get("full") === "1", league: params.get("league") ?? "",
   };
+}
+
+function filterSearch(filters: Filters, params = new URLSearchParams(), fixedSchool?: string) {
+  for (const key of ["view", "school", "sport", "level", "date", "full", "league"] as const) {
+    const value = filters[key];
+    if ((key === "school" && fixedSchool) || value === defaults[key]) params.delete(key);
+    else if (typeof value === "boolean") params.set(key, "1");
+    else params.set(key, key === "view" || key === "level" ? value.toLowerCase() : value);
+  }
+  return params.toString();
+}
+
+function timeOrder(time?: string) {
+  const match = time?.match(/^(\d{1,2}):(\d{2})\s*(AM|PM)$/i);
+  if (!match) return 24 * 60;
+  return (Number(match[1]) % 12 + (match[3].toUpperCase() === "PM" ? 12 : 0)) * 60 + Number(match[2]);
 }
 
 function finalScore(game: Game) {
@@ -41,8 +57,8 @@ function uniqueMatchups(entries: Entry[]) {
   ));
 }
 
-export function Scoreboard({ entries, schools, teams, curatedScores, curatedSchedule, initialToday }: {
-  entries: Entry[]; schools: SchoolOption[]; teams: Team[]; curatedScores: string[]; curatedSchedule: string[]; initialToday: string;
+export function Scoreboard({ entries, schools, teams, curatedScores, curatedSchedule, initialToday, fixedSchool }: {
+  entries: Entry[]; schools: SchoolOption[]; teams: Team[]; curatedScores: string[]; curatedSchedule: string[]; initialToday: string; fixedSchool?: string;
 }) {
   const [filters, setFilters] = useState(defaults);
   const [today, setToday] = useState(initialToday);
@@ -59,19 +75,14 @@ export function Scoreboard({ entries, schools, teams, curatedScores, curatedSche
   function change(patch: Partial<Filters>) {
     const next = { ...filters, ...patch };
     const url = new URL(window.location.href);
-    for (const key of ["view", "school", "sport", "level", "date", "full", "league"] as const) {
-      const value = next[key];
-      if (value === defaults[key]) url.searchParams.delete(key);
-      else if (typeof value === "boolean") url.searchParams.set(key, "1");
-      else url.searchParams.set(key, key === "view" || key === "level" ? value.toLowerCase() : value);
-    }
+    url.search = filterSearch(next, url.searchParams, fixedSchool);
     window.history.pushState(null, "", url);
     setFilters(next);
   }
 
   const month = Number(today.slice(5, 7));
   const seasonStart = Number(today.slice(0, 4)) - (month >= 7 ? 0 : 1);
-  const selectedSchool = schools.find((school) => school.slug === filters.school);
+  const selectedSchool = schools.find((school) => school.slug === (fixedSchool || filters.school));
   const eligibleTeams = teams.filter((team) => filters.level === "All" || team.level === "Varsity");
   const sports = new Map(eligibleTeams
     .filter((team) => !selectedSchool || team.schoolSlug === selectedSchool.slug)
@@ -87,15 +98,16 @@ export function Scoreboard({ entries, schools, teams, curatedScores, curatedSche
     entry.team.schoolSlug === selectedSchool.slug || entry.opponentSchoolSlug === selectedSchool.slug);
   const scoreView = filters.view === "Scores";
   const sorted = matchingGames
-    .filter((entry) => scoreView ? finalScore(entry) && (Boolean(filters.sport) || Number(entry.team.season.slice(0, 4)) === seasonStart) : entry.status !== "final" && (!today || entry.date >= today || Boolean(filters.date)))
-    .sort((a, b) => (scoreView ? b.date.localeCompare(a.date) : a.date.localeCompare(b.date)) || (a.time ?? "").localeCompare(b.time ?? ""));
+    .filter((entry) => scoreView ? finalScore(entry) : entry.status !== "final")
+    .sort((a, b) => (scoreView ? b.date.localeCompare(a.date) : a.date.localeCompare(b.date)) || timeOrder(a.time) - timeOrder(b.time));
   const curatedIds = scoreView ? curatedScores : curatedSchedule;
   const curated = !selectedSchool && !filters.sport && !filters.date && filters.level === "Varsity" && !filters.full
     ? sorted.filter((entry) => curatedIds.includes(entry.id)) : [];
   const dates = [...new Set(sorted.map((entry) => entry.date))].sort();
-  const defaultDate = scoreView ? dates.at(-1) : dates[0];
+  const defaultDate = scoreView ? dates.at(-1) : dates.find((date) => date >= today) ?? dates.at(-1);
   const selectedDate = filters.date || "";
-  const dated = selectedDate ? sorted.filter((entry) => entry.date === selectedDate) : sorted;
+  const dated = selectedDate ? sorted.filter((entry) => entry.date === selectedDate) :
+    scoreView ? sorted : sorted.filter((entry) => entry.date >= today);
   const rows = uniqueMatchups(curated.length ? curated : dated);
   const visible = filters.full ? rows : rows.slice(0, 4);
   const dateAnchor = selectedDate || defaultDate;
@@ -107,7 +119,7 @@ export function Scoreboard({ entries, schools, teams, curatedScores, curatedSche
   const leagues = [...new Set(relevantTeams.filter((team) => team.season === season).flatMap((team) => team.league ? [team.league] : []))].sort();
   const league = leagues.includes(filters.league) ? filters.league : leagues[0];
   const leagueTeams = standingsTeams.filter((team) => team.league === league && team.season === season);
-  const standingsGames = uniqueMatchups(eligibleGames.filter((entry) => entry.team.season === season && finalScore(entry)));
+  const standingsGames = eligibleGames.filter((entry) => entry.team.season === season && finalScore(entry));
   const latest = (filters.view === "Standings" ? standingsGames : rows)
     .flatMap((entry) => [entry.updatedAt, entry.scoreUpdatedAt]).filter((value): value is string => Boolean(value && Number.isFinite(Date.parse(value))))
     .sort().at(-1);
@@ -120,14 +132,17 @@ export function Scoreboard({ entries, schools, teams, curatedScores, curatedSche
           onClick={() => change({ view, date: "", full: false })}>{view}</button>)}
       </div>
       <div className="scoreboard-filters">
-        <label>School<select value={selectedSchool?.slug ?? ""} onChange={(event) => change({ school: event.target.value, league: "", date: "" })}>
+        {!fixedSchool && <label>School<select value={selectedSchool?.slug ?? ""} onChange={(event) => change({ school: event.target.value, league: "", date: "" })}>
           <option value="">All schools</option>{schools.map((school) => <option key={school.slug} value={school.slug}>{school.name}</option>)}
-        </select></label>
+        </select></label>}
         <label>Sport<select value={filters.sport} onChange={(event) => change({ sport: event.target.value, league: "", date: "" })}>
-          <option value="">All sports</option>{[...sports].sort((a, b) => a[1].localeCompare(b[1])).map(([slug, name]) => <option key={slug} value={slug}>{name}</option>)}
+          <option value="">All sports</option>{[...sports].sort((a, b) => {
+            const active = (slug: string) => eligibleTeams.some((team) => team.sportSlug === slug && Number(team.season.slice(0, 4)) === seasonStart && (!selectedSchool || team.schoolSlug === selectedSchool.slug));
+            return Number(active(b[0])) - Number(active(a[0])) || a[1].localeCompare(b[1]);
+          }).map(([slug, name]) => <option key={slug} value={slug}>{name}</option>)}
         </select></label>
       </div>
-      {selectedSchool && <Link className="scoreboard-school-link" href={selectedSchool.href}>{selectedSchool.name} page ›</Link>}
+      {selectedSchool && !fixedSchool && <Link className="scoreboard-school-link" href={selectedSchool.href}>{selectedSchool.name} page ›</Link>}
       {eligibleTeams.length !== teams.length || filters.level === "All" ? <label className="scoreboard-level">Level
         <select value={filters.level} onChange={(event) => change({ level: event.target.value === "All" ? "All" : "Varsity", league: "", date: "" })}>
           <option>Varsity</option><option>All</option>
@@ -136,28 +151,29 @@ export function Scoreboard({ entries, schools, teams, curatedScores, curatedSche
         {leagues.length > 1 && <label className="scoreboard-level">League<select value={league} onChange={(event) => change({ league: event.target.value })}>
           {leagues.map((item) => <option key={item}>{item}</option>)}
         </select></label>}
-        {!filters.sport || !league || !standingsGames.some((entry) => entry.leagueGame && leagueTeams.some((team) => team.id === entry.team.id))
-          ? <p className="scoreboard-empty">{filters.sport ? "No league results are available yet." : "Choose a sport to see standings."}</p>
-          : <table className="scoreboard-standings">
+        {!filters.sport || filters.level === "All" || !league || !standingsGames.some((entry) => entry.leagueGame && leagueTeams.some((team) => team.id === entry.team.id))
+          ? <p className="scoreboard-empty" role="status">{!filters.sport ? "Choose a sport to see standings." : filters.level === "All" ? "Select Varsity to see varsity standings." : "No league results are available yet."}</p>
+          : <>
+          <p className="scoreboard-notice">Records reflect verified results available for covered teams. The league’s full membership and rankings may differ.</p>
+          <table className="scoreboard-standings">
             <caption>{league} · {season}</caption>
             <thead><tr><th scope="col">Team</th><th scope="col">League</th><th scope="col">Overall</th></tr></thead>
             <tbody>{leagueTeams.map((team) => {
               const school = schools.find((item) => item.slug === team.schoolSlug);
-              const related = standingsGames.filter((game) => game.team.id === team.id ||
-                (game.opponentSchoolSlug === team.schoolSlug && game.team.level === team.level));
+              const related = standingsGames.filter((game) => game.team.id === team.id);
               function record(items: Entry[]) {
-                const outcomes = items.map((game) => ((game.teamScore ?? 0) - (game.opponentScore ?? 0)) * (game.team.id === team.id ? 1 : -1));
+                const outcomes = items.map((game) => ((game.teamScore ?? 0) - (game.opponentScore ?? 0)));
                 const ties = outcomes.filter((result) => result === 0).length;
                 return `${outcomes.filter((result) => result > 0).length}–${outcomes.filter((result) => result < 0).length}${ties ? `–${ties}` : ""}`;
               }
-              const leagueGames = related.filter((game) => game.leagueGame && game.team.league === league);
+              const leagueGames = related.filter((game) => game.leagueGame === true && game.team.league === league);
               return <tr key={team.id} data-selected={team.schoolSlug === selectedSchool?.slug}>
                 <th scope="row">{school ? <Link href={school.href}>{school.name}</Link> : team.schoolSlug}</th>
                 <td>{leagueGames.length ? record(leagueGames) : "—"}</td>
                 <td>{related.length ? record(related) : "—"}</td>
               </tr>;
             })}</tbody>
-          </table>}
+          </table></>}
       </> : <>
         <div className="scoreboard-dates">
           <button type="button" aria-label="Previous game date" disabled={!previous} onClick={() => previous && change({ date: previous })}>‹</button>
@@ -176,14 +192,20 @@ export function Scoreboard({ entries, schools, teams, curatedScores, curatedSche
                 <span data-winner={scoreView && (entry.teamScore ?? 0) > (entry.opponentScore ?? 0)}>{scoreView && school?.logo && <StoryImage src={school.logo} alt="" width={20} height={20} sizes="20px" />}<b>{school?.name ?? entry.team.schoolSlug}</b>{scoreView && <strong>{entry.teamScore}{(entry.teamScore ?? 0) > (entry.opponentScore ?? 0) && <span className="visually-hidden">, winner</span>}</strong>}</span>
                 <span data-winner={scoreView && (entry.opponentScore ?? 0) > (entry.teamScore ?? 0)}>{scoreView && opponent?.logo && <StoryImage src={opponent.logo} alt="" width={20} height={20} sizes="20px" />}<b>{entry.opponent}</b>{scoreView && <strong>{entry.opponentScore}{(entry.opponentScore ?? 0) > (entry.teamScore ?? 0) && <span className="visually-hidden">, winner</span>}</strong>}</span>
               </span>
-              <span className="scoreboard-status">{scoreView ? "Final" : entry.status === "scheduled" ? entry.time || "TBD" : entry.status}
+              <span className="scoreboard-status">{scoreView ? entry.overtimeScores?.length ? "Final · OT" : "Final" : entry.status === "scheduled" ? entry.time || "TBD" : entry.status}
                 {!scoreView && <small>{entry.homeAway}</small>}</span>
             </Link>
           </li>;
-        })}</ul> : <p className="scoreboard-empty">{scoreView ? "No recent results available." : "No upcoming games available."}</p>}
-        {(visible.length > 0 || filters.full) && <button type="button" className="scoreboard-full" onClick={() => change({ full: !filters.full })}>
+        })}</ul> : <p className="scoreboard-empty" role="status">{scoreView ? "No recent results available." : "No upcoming games available."}</p>}
+        {(visible.length > 0 || filters.full) && <a className="scoreboard-full"
+          href={`?${filterSearch({ ...filters, full: !filters.full }, undefined, fixedSchool)}`}
+          onClick={(event) => {
+            if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+            event.preventDefault();
+            change({ full: !filters.full });
+          }}>
           {filters.full ? "Show fewer" : scoreView ? "All results ›" : "All games ›"}
-        </button>}
+        </a>}
       </>}
       {latest && <p className="scoreboard-updated">Last updated <time dateTime={latest}>{displayUpdated.format(new Date(latest))} PT</time></p>}
     </section>

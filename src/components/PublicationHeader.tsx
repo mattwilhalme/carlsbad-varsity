@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { PublicationNavigation } from "@/components/PublicationNavigation";
-import { cities, schoolPath, schools } from "@/data/site-data";
+import { cities, schoolLogoPath, schoolPath, schools } from "@/data/site-data";
 
 function luminance(hex: string) {
   const channels = hex.slice(1).match(/../g)!.map((part) => {
@@ -24,6 +24,7 @@ export function PublicationHeader() {
     .map((school) => ({
       slug: school.slug,
       name: school.name,
+      logo: schoolLogoPath(school.logo),
       city: cities[school.citySlug].name,
       initials: (school.shortName.match(/[\p{L}\p{N}]+/gu) ?? [school.slug])
         .slice(0, 4).map((word) => word[0]).join("").toUpperCase(),
