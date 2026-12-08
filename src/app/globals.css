@@ -467,7 +467,6 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--brand-gold); o
 .scoreboard-matchup b { font-weight: 500; }
 .scoreboard-matchup [data-winner="true"] b { font-weight: 800; }
 .scoreboard-matchup strong { margin-left: auto; }
-.scoreboard-matchup img { object-fit: contain; flex: none; }
 .scoreboard-status { text-align: right; font-size: .73rem; }
 .scoreboard-empty, .scoreboard-updated, .scoreboard-school-link { color: var(--muted); font-size: .8rem; }
 .scoreboard-school-link { display: inline-block; padding-block: 6px; }
@@ -488,3 +487,8 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--brand-gold); o
 .school-scoreboard-stack .scoreboard-extra { display: none; }
 .scoreboard-notice { color: var(--muted); font-size: .8rem; }
 .scoreboard-full { display: flex; align-items: center; width: fit-content; }
+
+.scoreboard-table-wrap { overflow-x: auto; }
+.scoreboard-standings { min-width: 32rem; font-variant-numeric: tabular-nums; }
+.scoreboard-standings td { text-align: right; }
+.scoreboard-standings thead th { text-align: center; }

@@ -1,11 +1,11 @@
-import { schoolLogoPath, schoolPath, schools } from "@/data/site-data";
+import { schoolPath, schools } from "@/data/site-data";
 import { allScheduleGames, allScheduleTeams } from "@/data/public-schedule-data";
 import { getCuratedHomepageGames } from "@/data/schedule-display-data";
 
 export function getScoreboardData(schoolSlug?: string) {
   const curatedGames = getCuratedHomepageGames();
   const options = Object.values(schools).sort((a, b) => a.name.localeCompare(b.name))
-    .map((school) => ({ slug: school.slug, name: school.shortName, href: schoolPath(school.slug), logo: schoolLogoPath(school.logo) }));
+    .map((school) => ({ slug: school.slug, name: school.shortName, href: schoolPath(school.slug) }));
   const teamById = new Map(allScheduleTeams.map((team) => [team.id, team]));
   const entries = allScheduleGames.flatMap((game) => {
     const team = teamById.get(game.teamId);
