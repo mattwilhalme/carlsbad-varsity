@@ -204,35 +204,32 @@ export function Scoreboard({ entries, schools, teams, curatedScores, curatedSche
           : <>
           <div className="scoreboard-standings-heading" id="scoreboard-standings-heading">
             <h3>{sports.get(selectedSport)}</h3>
-            <p>{league && <><strong>{leagueDisplayName(league)}</strong><span aria-hidden="true"> · </span></>}<span>{season} season</span></p>
+            {league && <p className="scoreboard-league-name">{leagueDisplayName(league)}</p>}
+            <p className="scoreboard-season">{season} season</p>
           </div>
           <div className="scoreboard-table-wrap" tabIndex={0} role="region" aria-labelledby="scoreboard-standings-heading">
             <table className="scoreboard-standings" aria-labelledby="scoreboard-standings-heading">
-              <colgroup span={2} />
+              <colgroup span={1} />
               <colgroup span={4} />
               <colgroup span={4} />
               <colgroup span={1} />
               <thead>
-                <tr><th scope="col" rowSpan={2}>Pos</th><th scope="col" rowSpan={2}>Team</th><th scope="colgroup" colSpan={4}>Overall</th><th scope="colgroup" colSpan={4}>League</th><th scope="col" rowSpan={2}>Streak</th></tr>
+                <tr><th scope="col" rowSpan={2}>Team</th><th scope="colgroup" colSpan={4}>Overall</th><th scope="colgroup" colSpan={4}>League</th><th scope="col" rowSpan={2}>Streak</th></tr>
                 <tr>{["overall", "league"].flatMap((group) => ["W–L", "PCT", "PF", "PA"].map((label) =>
                   <th key={`${group}-${label}`} scope="col">{label}</th>))}</tr>
               </thead>
-              <tbody>{standingsRows.map(({ team, school, leagueRecord, overallRecord, streak }) => {
-                const percentage = (league ? leagueRecord : overallRecord).percentage;
-                const rank = percentage === null ? "—" : 1 + standingsRows.findIndex((row) =>
-                  (league ? row.leagueRecord : row.overallRecord).percentage === percentage);
-                return <tr key={team.id} data-selected={team.schoolSlug === selectedSchool?.slug}>
-                  <td>{rank}</td>
+              <tbody>{standingsRows.map(({ team, school, leagueRecord, overallRecord, streak }) => (
+                <tr key={team.id} data-selected={team.schoolSlug === selectedSchool?.slug}>
                   <th scope="row">{school ? <Link href={school.href}>{school.name}</Link> : team.schoolSlug}</th>
                   <RecordCells summary={overallRecord} />
                   <RecordCells summary={leagueRecord} />
                   <td>{streak}</td>
-                </tr>;
-              })}</tbody>
+                </tr>
+              ))}</tbody>
             </table>
           </div>
           <div className="scoreboard-standings-notes">
-          <p className="scoreboard-notice">Records and streaks reflect available verified finals. Teams with equal league percentages share a position.</p>
+          <p className="scoreboard-notice">Records and streaks reflect available verified finals.</p>
           {league && !standingsRows.some((row) => row.leagueRecord.percentage !== null) &&
             <p className="scoreboard-notice" role="status">No verified league finals yet.</p>}
           </div></>}

@@ -487,16 +487,17 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--brand-gold); o
 .scoreboard-full { display: flex; align-items: center; width: fit-content; }
 
 .scoreboard-standings-heading { margin: 14px 0 8px; }
-.scoreboard-standings-heading h3 { margin: 0; font: 800 1.3rem/1.15 Georgia, serif; }
-.scoreboard-standings-heading p { margin: 4px 0 0; font-size: .875rem; }
-.scoreboard-standings-heading p span { color: var(--muted); }
+.scoreboard-standings-heading h3, .scoreboard-league-name, .scoreboard-standings tbody th { font: 800 1.3rem/1.15 Georgia, serif; }
+.scoreboard-standings-heading h3 { margin: 0; }
+.scoreboard-league-name { margin: 3px 0 0; }
+.scoreboard-season { margin: 4px 0 0; color: var(--muted); font-size: .875rem; }
 .scoreboard-table-wrap { overflow-x: auto; border-block: 1px solid var(--ink); }
 .scoreboard-standings { border-collapse: collapse; font-size: .9375rem; line-height: 1.25; font-variant-numeric: tabular-nums; }
 .scoreboard-standings th, .scoreboard-standings td { padding: 5px 6px; border-bottom: 1px solid var(--line); }
 .scoreboard-standings thead th { background: var(--wash); font-size: .8125rem; text-align: center; }
-.scoreboard-standings thead tr:first-child th:nth-child(2), .scoreboard-standings tbody th { text-align: left; }
-.scoreboard-standings tbody th { min-width: 9ch; max-width: 13ch; }
+.scoreboard-standings thead tr:first-child th:first-child, .scoreboard-standings tbody th { text-align: left; }
+.scoreboard-standings tbody th { min-width: 8ch; max-width: 12ch; }
 .scoreboard-standings tbody th a { text-underline-offset: 2px; }
 .scoreboard-standings td { text-align: right; white-space: nowrap; }
-.scoreboard-standings tbody td:nth-child(3), .scoreboard-standings tbody td:last-child { font-weight: 700; }
+.scoreboard-standings tbody td:nth-child(2), .scoreboard-standings tbody td:last-child { font-weight: 700; }
 .scoreboard-standings-notes p { margin: 6px 0 0; }
