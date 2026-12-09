@@ -526,3 +526,18 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--brand-gold); o
 @container (max-width: 380px) {
   .scoreboard-standings tbody th { font-size: 1.1rem; }
 }
+
+/* Keep team names and numbers consistent across all three Scoreboard views. */
+.home-scoreboard { --scoreboard-name-font: 800 1.3rem/1.15 Georgia, serif; --scoreboard-number-size: clamp(1.0625rem, 4.1cqi, 1.375rem); }
+.home-scoreboard > h2.visually-hidden { margin: 0; }
+.scoreboard-tabs { margin-top: 8px; }
+.scoreboard-games { container-type: inline-size; }
+.scoreboard-team { display: flex; align-items: center; justify-content: center; gap: 5px; font: var(--scoreboard-name-font); }
+.scoreboard-team .directory-initials { flex: none; width: 24px; height: 24px; font: 800 .58rem/1 Arial, sans-serif; }
+.scoreboard-points, .scoreboard-tipoff { font-size: var(--scoreboard-number-size); font-weight: 700; }
+.scoreboard-standings tbody th { font: var(--scoreboard-name-font); }
+.scoreboard-standings td { font-size: var(--scoreboard-number-size); }
+.scoreboard-standings thead th, .scoreboard-season { font-size: .9375rem; font-weight: 800; }
+@container (max-width: 380px) {
+  .scoreboard-team, .scoreboard-standings tbody th { font-size: 1.1rem; }
+}
