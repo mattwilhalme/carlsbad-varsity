@@ -1,7 +1,7 @@
 {
   "articles": {
     "version": "north-county-varsity.articles.v1",
-    "generatedAt": "2026-12-09T16:51:48.868Z",
+    "generatedAt": "2026-12-09T17:47:29.664Z",
     "articles": [
       {
         "id": "30",
@@ -122,7 +122,7 @@
   },
   "homepage": {
     "version": "north-county-varsity.homepage.v1",
-    "generatedAt": "2026-12-09T16:51:48.968Z",
+    "generatedAt": "2026-12-09T17:47:30.284Z",
     "homepage": {
       "id": "1",
       "title": "North County Varsity",
@@ -148,7 +148,7 @@
   },
   "scheduleDisplay": {
     "version": "north-county-varsity.schedule-display.v2",
-    "generatedAt": "2026-12-09T16:51:49.770Z",
+    "generatedAt": "2026-12-09T17:47:30.168Z",
     "display": {
       "id": "1",
       "title": "North County Varsity Schedule Display",
@@ -740,7 +740,7 @@
               "timeTBD": false,
               "eventTitle": null,
               "leagueGame": false,
-              "opponent": "Tri City Christian",
+              "opponent": "Tri-City Christian",
               "site": "home",
               "venue": null,
               "status": "scheduled",
@@ -748,8 +748,8 @@
               "opponentScore": null,
               "scoreSource": null,
               "scoreSourceUrl": null,
-              "scoreUpdatedAt": "2026-12-09T11:44:13.069Z",
-              "updatedAt": "2026-12-09T11:44:13.070Z"
+              "scoreUpdatedAt": "2026-12-09T17:46:13.072Z",
+              "updatedAt": "2026-12-09T17:46:13.074Z"
             },
             {
               "id": "cms-37",
@@ -1657,7 +1657,7 @@
             "timeTBD": false,
             "eventTitle": null,
             "leagueGame": false,
-            "opponent": "Tri City Christian",
+            "opponent": "Tri-City Christian",
             "site": "home",
             "venue": null,
             "status": "scheduled",
@@ -1665,8 +1665,8 @@
             "opponentScore": null,
             "scoreSource": null,
             "scoreSourceUrl": null,
-            "scoreUpdatedAt": "2026-12-09T11:44:13.069Z",
-            "updatedAt": "2026-12-09T11:44:13.070Z"
+            "scoreUpdatedAt": "2026-12-09T17:46:13.072Z",
+            "updatedAt": "2026-12-09T17:46:13.074Z"
           },
           {
             "id": "cms-37",
@@ -1955,16 +1955,16 @@
             "timeTBD": true,
             "eventTitle": "MISSION BAY TOURNAMENT",
             "leagueGame": false,
-            "opponent": "TBD",
+            "opponent": "Tri-City Christian",
             "site": "neutral",
             "venue": null,
-            "status": "scheduled",
-            "teamScore": null,
-            "opponentScore": null,
-            "scoreSource": null,
+            "status": "final",
+            "teamScore": 69,
+            "opponentScore": 40,
+            "scoreSource": "maxpreps",
             "scoreSourceUrl": null,
-            "scoreUpdatedAt": "2026-12-09T16:50:18.730Z",
-            "updatedAt": "2026-12-09T16:50:18.733Z"
+            "scoreUpdatedAt": "2026-12-09T17:36:30.593Z",
+            "updatedAt": "2026-12-09T17:36:30.596Z"
           },
           {
             "id": "cms-174",
@@ -1973,16 +1973,16 @@
             "timeTBD": true,
             "eventTitle": "MISSION BAY TOURNAMENT",
             "leagueGame": false,
-            "opponent": "TBD",
+            "opponent": "Bonita Vista",
             "site": "neutral",
             "venue": null,
-            "status": "scheduled",
-            "teamScore": null,
-            "opponentScore": null,
-            "scoreSource": null,
+            "status": "final",
+            "teamScore": 99,
+            "opponentScore": 62,
+            "scoreSource": "maxpreps",
             "scoreSourceUrl": null,
-            "scoreUpdatedAt": "2026-12-09T16:50:18.931Z",
-            "updatedAt": "2026-12-09T16:50:18.933Z"
+            "scoreUpdatedAt": "2026-12-09T17:35:28.891Z",
+            "updatedAt": "2026-12-09T17:35:28.893Z"
           },
           {
             "id": "cms-175",
@@ -1994,13 +1994,13 @@
             "opponent": "Victory Christian",
             "site": "neutral",
             "venue": "Montgomery High School",
-            "status": "scheduled",
-            "teamScore": null,
-            "opponentScore": null,
-            "scoreSource": null,
+            "status": "final",
+            "teamScore": 55,
+            "opponentScore": 84,
+            "scoreSource": "maxpreps",
             "scoreSourceUrl": null,
-            "scoreUpdatedAt": "2026-12-09T16:50:18.977Z",
-            "updatedAt": "2026-12-09T16:50:18.978Z"
+            "scoreUpdatedAt": "2026-12-09T17:34:55.998Z",
+            "updatedAt": "2026-12-09T17:34:56.000Z"
           },
           {
             "id": "cms-176",
@@ -2012,13 +2012,13 @@
             "opponent": "San Marcos",
             "site": "neutral",
             "venue": "Montgomery High School",
-            "status": "scheduled",
-            "teamScore": null,
-            "opponentScore": null,
-            "scoreSource": null,
+            "status": "final",
+            "teamScore": 58,
+            "opponentScore": 73,
+            "scoreSource": "maxpreps",
             "scoreSourceUrl": null,
-            "scoreUpdatedAt": "2026-12-09T16:50:19.023Z",
-            "updatedAt": "2026-12-09T16:50:19.025Z"
+            "scoreUpdatedAt": "2026-12-09T17:34:18.975Z",
+            "updatedAt": "2026-12-09T17:34:18.977Z"
           },
           {
             "id": "cms-177",
@@ -2030,13 +2030,13 @@
             "opponent": "Tesoro",
             "site": "neutral",
             "venue": "Mission Viejo HS",
-            "status": "scheduled",
-            "teamScore": null,
-            "opponentScore": null,
-            "scoreSource": null,
+            "status": "final",
+            "teamScore": 83,
+            "opponentScore": 59,
+            "scoreSource": "maxpreps",
             "scoreSourceUrl": null,
-            "scoreUpdatedAt": "2026-12-09T16:50:19.068Z",
-            "updatedAt": "2026-12-09T16:50:19.071Z"
+            "scoreUpdatedAt": "2026-12-09T17:33:52.285Z",
+            "updatedAt": "2026-12-09T17:33:52.289Z"
           },
           {
             "id": "cms-178",
@@ -2048,13 +2048,13 @@
             "opponent": "San Clemente",
             "site": "neutral",
             "venue": "Mission Viejo HS",
-            "status": "scheduled",
-            "teamScore": null,
-            "opponentScore": null,
-            "scoreSource": null,
+            "status": "final",
+            "teamScore": 58,
+            "opponentScore": 67,
+            "scoreSource": "maxpreps",
             "scoreSourceUrl": null,
-            "scoreUpdatedAt": "2026-12-09T16:50:19.114Z",
-            "updatedAt": "2026-12-09T16:50:19.115Z"
+            "scoreUpdatedAt": "2026-12-09T17:33:23.824Z",
+            "updatedAt": "2026-12-09T17:33:23.826Z"
           },
           {
             "id": "cms-179",
@@ -2066,13 +2066,13 @@
             "opponent": "San Marcos",
             "site": "neutral",
             "venue": "San Marcos",
-            "status": "scheduled",
-            "teamScore": null,
-            "opponentScore": null,
-            "scoreSource": null,
+            "status": "final",
+            "teamScore": 51,
+            "opponentScore": 63,
+            "scoreSource": "maxpreps",
             "scoreSourceUrl": null,
-            "scoreUpdatedAt": "2026-12-09T16:50:19.159Z",
-            "updatedAt": "2026-12-09T16:50:19.165Z"
+            "scoreUpdatedAt": "2026-12-09T17:32:53.173Z",
+            "updatedAt": "2026-12-09T17:32:53.177Z"
           },
           {
             "id": "cms-180",
@@ -2084,13 +2084,13 @@
             "opponent": "Santa Fe Christian",
             "site": "home",
             "venue": "La Costa Canyon HS",
-            "status": "scheduled",
-            "teamScore": null,
-            "opponentScore": null,
-            "scoreSource": null,
+            "status": "final",
+            "teamScore": 77,
+            "opponentScore": 39,
+            "scoreSource": "maxpreps",
             "scoreSourceUrl": null,
-            "scoreUpdatedAt": "2026-12-09T16:50:19.208Z",
-            "updatedAt": "2026-12-09T16:50:19.210Z"
+            "scoreUpdatedAt": "2026-12-09T17:32:26.108Z",
+            "updatedAt": "2026-12-09T17:32:26.113Z"
           },
           {
             "id": "cms-181",
@@ -2179,8 +2179,8 @@
             "opponentScore": null,
             "scoreSource": null,
             "scoreSourceUrl": null,
-            "scoreUpdatedAt": "2026-12-09T16:50:19.437Z",
-            "updatedAt": "2026-12-09T16:50:19.438Z"
+            "scoreUpdatedAt": "2026-12-09T17:39:02.938Z",
+            "updatedAt": "2026-12-09T17:39:02.940Z"
           },
           {
             "id": "cms-186",
