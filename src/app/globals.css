@@ -441,7 +441,7 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--brand-gold); o
 .editorial-home .homepage-news { grid-area: coverage; }
 .editorial-home .home-scoreboard { grid-area: scoreboard; }
 .home-scoreboard { min-width: 0; border-top: 4px solid var(--ink); }
-.home-scoreboard > h2, .latest-coverage-title { margin: 8px 0 10px; font: 900 clamp(1.4rem, 3vw, 2rem)/1 Georgia, serif; }
+.home-scoreboard > h2 { margin: 8px 0 10px; font: 900 clamp(1.4rem, 3vw, 2rem)/1 Georgia, serif; }
 .homepage-news { border-top: 4px solid var(--ink); }
 .editorial-home .lead-story { display: flex; flex-direction: column; gap: 10px; }
 .editorial-home .lead-story-image { order: -1; width: 100%; }
@@ -496,8 +496,8 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--brand-gold); o
 .scoreboard-full { display: flex; align-items: center; width: fit-content; }
 
 .scoreboard-standings-heading { margin: 14px 0 8px; }
-.scoreboard-standings-heading h3, .scoreboard-league-name, .scoreboard-standings tbody th { font: 800 1.3rem/1.15 Georgia, serif; }
-.scoreboard-standings-heading h3 { margin: 0; }
+.scoreboard-standings-heading :is(h2, h3), .scoreboard-league-name, .scoreboard-standings tbody th { font: 800 1.3rem/1.15 Georgia, serif; }
+.scoreboard-standings-heading :is(h2, h3) { margin: 0; }
 .scoreboard-league-name { margin: 3px 0 0; }
 .scoreboard-season { margin: 4px 0 0; color: var(--muted); font-size: .875rem; font-weight: 700; }
 .scoreboard-table-wrap { container-type: inline-size; overflow-x: auto; border-block: 1px solid var(--ink); }
@@ -514,4 +514,15 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--brand-gold); o
 @container (max-width: 380px) {
   .scoreboard-standings thead th { padding-inline: 2px; }
   .scoreboard-standings td { padding-inline: 1px; }
+}
+
+.editorial-home .homepage-news { padding-top: 10px; }
+.standings-page { padding-block: 28px 72px; }
+.standings-page .scoreboard-filters { max-width: 34rem; }
+.standings-page h1 { margin: 8px 0 12px; font: 900 clamp(1.75rem, 4vw, 2.5rem)/1 Georgia, serif; }
+.standings-school { display: inline-flex; align-items: center; gap: 6px; }
+.standings-school .directory-initials { flex: none; width: 26px; height: 26px; font: 800 .625rem/1 Arial, sans-serif; }
+.scoreboard-standings thead th { white-space: nowrap; }
+@container (max-width: 380px) {
+  .scoreboard-standings tbody th { font-size: 1.1rem; }
 }

@@ -10,7 +10,7 @@ export default function Home() {
     <div className="page-shell homepage-layout">
       <Scoreboard {...scoreboard} />
       <section className="homepage-news" aria-labelledby="top-stories-heading">
-        <h1 id="top-stories-heading" className="latest-coverage-title">Latest Coverage</h1>
+        <h1 id="top-stories-heading" className="visually-hidden">North County Varsity Coverage</h1>
         {leadStory ? <><article className={`lead-story${leadStory.image ? "" : " lead-story--text-only"}`}>
           <div className="lead-story-copy">{leadStory.kicker ? <p className="story-label">{leadStory.kicker}</p> : null}<h2><Link href={articlePath(leadStory)}>{leadStory.headline}</Link></h2><p className="story-dek">{leadStory.dek}</p>{leadStory.readDowns?.length ? <div className="read-down">{leadStory.readDowns.map((item) => <Link href={item.href} key={item.href}>{item.label}</Link>)}</div> : null}</div>
           {leadStory.image ? <Link className="lead-story-image" href={articlePath(leadStory)} aria-label={`Read ${leadStory.headline}`}><StoryImage src={leadStory.image.src} alt={leadStory.image.alt} width={leadStory.image.width} height={leadStory.image.height} priority sizes="(max-width: 800px) 100vw, 54vw" /></Link> : null}

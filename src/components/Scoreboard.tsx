@@ -1,12 +1,14 @@
 "use client";
 
 import Link from "next/link";
+import { SchoolBadge } from "@/components/SchoolBadge";
+import type { SchoolBadgeData } from "@/data/school-colors";
 import { leagueDisplayName } from "@/data/league-name";
 import { summarizeRecord } from "@/data/team-record";
 import { useEffect, useState } from "react";
 import type { Game, Team } from "@/domain/models";
 
-type SchoolOption = { slug: string; name: string; href: string; textColor: string };
+type SchoolOption = { slug: string; name: string; href: string; textColor: string; badge: SchoolBadgeData };
 type Entry = Game & { team: Team; opponentSchoolSlug?: string };
 const views = ["Scores", "Schedule", "Standings"] as const;
 type View = typeof views[number];
@@ -63,10 +65,14 @@ function uniqueMatchups(entries: Entry[]) {
   ));
 }
 
-function RecordCells({ summary }: { summary: ReturnType<typeof summarizeRecord> }) {
-  return <>{(summary.percentage === null ? ["—", "—", "—", "—"] : [
-    summary.record, summary.percentage.toFixed(3), summary.pointsFor, summary.pointsAgainst,
-  ]).map((value, index) => <td key={index}>{value}</td>)}</>;
+function RecordCells({ summary, expanded = false }: { summary: ReturnType<typeof summarizeRecord>; expanded?: boolean }) {
+  const missing = summary.percentage === null;
+  return <>
+    <td>{missing ? "—" : summary.record}</td>
+    {expanded && <td>{missing ? "—" : summary.percentage?.toFixed(3)}</td>}
+    <td>{missing ? "—" : summary.pointsFor}</td>
+    <td>{missing ? "—" : summary.pointsAgainst}</td>
+  </>;
 }
 
 function currentStreak(games: Entry[]) {
@@ -82,20 +88,24 @@ function currentStreak(games: Entry[]) {
   return `${breakAt < 0 ? ordered.length : breakAt}${result > 0 ? "W" : result < 0 ? "L" : "T"}`;
 }
 
-export function Scoreboard({ entries, schools, teams, curatedScores, curatedSchedule, initialToday, fixedSchool }: {
-  entries: Entry[]; schools: SchoolOption[]; teams: Team[]; curatedScores: string[]; curatedSchedule: string[]; initialToday: string; fixedSchool?: string;
+export function Scoreboard({ entries, schools, teams, curatedScores, curatedSchedule, initialToday, fixedSchool, expanded = false }: {
+  entries: Entry[]; schools: SchoolOption[]; teams: Team[]; curatedScores: string[]; curatedSchedule: string[]; initialToday: string; fixedSchool?: string; expanded?: boolean;
 }) {
-  const [filters, setFilters] = useState(defaults);
+  const SportHeading = expanded ? "h2" : "h3";
+  const [filters, setFilters] = useState<Filters>(() => expanded ? { ...defaults, view: "Standings" } : defaults);
   const [today, setToday] = useState(initialToday);
   useEffect(() => {
-    const update = () => setFilters(readFilters());
+    const update = () => {
+      const restored = readFilters();
+      setFilters(expanded ? { ...restored, view: "Standings" } : restored);
+    };
     const tick = () => setToday(pacificDate.format(new Date()));
     update();
     tick();
     window.addEventListener("popstate", update);
     const timer = window.setInterval(tick, 30_000);
     return () => { window.removeEventListener("popstate", update); window.clearInterval(timer); };
-  }, []);
+  }, [expanded]);
 
   function change(patch: Partial<Filters>) {
     const next = { ...filters, ...patch };
@@ -129,14 +139,16 @@ export function Scoreboard({ entries, schools, teams, curatedScores, curatedSche
   const matchingGames = schoolGames.filter((entry) => !selectedSport || entry.team.sportSlug === selectedSport);
   const scoreView = filters.view === "Scores";
   const sorted = matchingGames
-    .filter((entry) => scoreView ? finalScore(entry) : entry.status !== "final")
+    .filter((entry) => scoreView
+      ? finalScore(entry) && (!filters.full || Number(entry.team.season.slice(0, 4)) === seasonStart)
+      : entry.status !== "final")
     .sort((a, b) => (scoreView ? b.date.localeCompare(a.date) : a.date.localeCompare(b.date)) || timeOrder(a.time) - timeOrder(b.time));
   const curatedIds = scoreView ? curatedScores : curatedSchedule;
   const curated = !selectedSchool && !filters.sport && !filters.date && filters.level === "Varsity" && !filters.full
     ? sorted.filter((entry) => curatedIds.includes(entry.id)) : [];
   const dates = [...new Set(sorted.map((entry) => entry.date))].sort();
   const defaultDate = scoreView ? dates.at(-1) : dates.find((date) => date >= today) ?? dates.at(-1);
-  const selectedDate = filters.date || "";
+  const selectedDate = scoreView && filters.full && !dates.includes(filters.date) ? "" : filters.date;
   const dated = selectedDate ? sorted.filter((entry) => entry.date === selectedDate) :
     scoreView ? sorted : sorted.filter((entry) => entry.date >= today);
   const rows = uniqueMatchups(curated.length ? curated : dated);
@@ -174,11 +186,11 @@ export function Scoreboard({ entries, schools, teams, curatedScores, curatedSche
 
   return (
     <section className="home-scoreboard" aria-labelledby="home-scoreboard-title">
-      <h2 id="home-scoreboard-title">Scoreboard</h2>
-      <div className="scoreboard-tabs" role="group" aria-label="Scoreboard view">
+      {expanded ? <h1 id="home-scoreboard-title">Standings</h1> : <h2 id="home-scoreboard-title">Scoreboard</h2>}
+      {!expanded && <div className="scoreboard-tabs" role="group" aria-label="Scoreboard view">
         {views.map((view) => <button type="button" key={view} aria-pressed={filters.view === view}
           onClick={() => change({ view, date: "", full: false })}>{view}</button>)}
-      </div>
+      </div>}
       <div className="scoreboard-filters">
         {!fixedSchool && <label>School<select value={selectedSchool?.slug ?? ""} onChange={(event) => change({ school: event.target.value, league: "", date: "" })}>
           <option value="">All schools</option>{schools.map((school) => <option key={school.slug} value={school.slug}>{school.name}</option>)}
@@ -203,37 +215,38 @@ export function Scoreboard({ entries, schools, teams, curatedScores, curatedSche
           ? <p className="scoreboard-empty" role="status">{!selectedSport ? "Choose a sport to see standings." : filters.level === "All" ? "Select Varsity to see varsity standings." : "No standings are available for this selection."}</p>
           : <>
           <div className="scoreboard-standings-heading" id="scoreboard-standings-heading">
-            <h3>{sports.get(selectedSport)}</h3>
+            <SportHeading>{sports.get(selectedSport)}</SportHeading>
             {league && <p className="scoreboard-league-name">{leagueDisplayName(league)}</p>}
             <p className="scoreboard-season">{season} season</p>
           </div>
           <div className="scoreboard-table-wrap" tabIndex={0} role="region" aria-labelledby="scoreboard-standings-heading">
             <table className="scoreboard-standings" aria-labelledby="scoreboard-standings-heading">
               <colgroup span={1} />
-              <colgroup span={4} />
-              <colgroup span={4} />
-              <colgroup span={1} />
+              <colgroup span={expanded ? 4 : 3} />
+              {expanded && <><colgroup span={4} /><colgroup span={1} /></>}
               <thead>
-                <tr><th scope="col" rowSpan={2}>Team</th><th scope="colgroup" colSpan={4}>Overall</th><th scope="colgroup" colSpan={4}>League</th><th scope="col" rowSpan={2}>Streak</th></tr>
-                <tr>{["overall", "league"].flatMap((group) => ["W–L", "PCT", "PF", "PA"].map((label) =>
-                  <th key={`${group}-${label}`} scope="col">{label}</th>))}</tr>
+                <tr><th scope="col" rowSpan={2}>Team</th><th scope="colgroup" colSpan={expanded ? 4 : 3}>Overall</th>{expanded && <><th scope="colgroup" colSpan={4}>League</th><th scope="col" rowSpan={2}>Streak</th></>}</tr>
+                <tr>{(expanded ? ["overall", "league"] : ["overall"]).flatMap((group) =>
+                  (expanded ? ["W–L", "PCT", "PF", "PA"] : ["W–L", "PF", "PA"]).map((label) =>
+                    <th key={`${group}-${label}`} scope="col">{label}</th>))}</tr>
               </thead>
               <tbody>{standingsRows.map(({ team, school, leagueRecord, overallRecord, streak }) => (
                 <tr key={team.id} data-selected={team.schoolSlug === selectedSchool?.slug}>
-                  <th scope="row">{school ? <Link href={school.href} style={{ color: school.textColor }}>{school.name}</Link> : team.schoolSlug}</th>
-                  <RecordCells summary={overallRecord} />
-                  <RecordCells summary={leagueRecord} />
-                  <td>{streak}</td>
+                  <th scope="row">{school ? <Link href={school.href} className="standings-school" style={{ color: school.textColor }}><SchoolBadge {...school.badge} /><span>{school.name}</span></Link> : team.schoolSlug}</th>
+                  <RecordCells summary={overallRecord} expanded={expanded} />
+                  {expanded && <><RecordCells summary={leagueRecord} expanded /><td>{streak}</td></>}
                 </tr>
               ))}</tbody>
             </table>
           </div>
           <div className="scoreboard-standings-notes">
-          <p className="scoreboard-notice">Records and streaks reflect available verified finals.</p>
-          {league && !standingsRows.some((row) => row.leagueRecord.percentage !== null) &&
+          <p className="scoreboard-notice">{expanded ? "Records and streaks" : "Records"} reflect available verified finals.</p>
+          {expanded && league && !standingsRows.some((row) => row.leagueRecord.percentage !== null) &&
             <p className="scoreboard-notice" role="status">No verified league finals yet.</p>}
           </div></>}
-
+        {!expanded && <Link className="scoreboard-full" href={`/standings/?${filterSearch({
+          ...defaults, view: "Standings", school: selectedSchool?.slug ?? "", sport: selectedSport, league: league ?? "",
+        })}`}>Expand standings ›</Link>}
       </> : <>
         <div className="scoreboard-dates">
           <button type="button" aria-label="Previous game date" disabled={!previous} onClick={() => previous && change({ date: previous })}>‹</button>
@@ -258,7 +271,7 @@ export function Scoreboard({ entries, schools, teams, curatedScores, curatedSche
                 : <span className="scoreboard-tipoff">{entry.status === "scheduled" ? entry.time || "TBD" : entry.status}</span>}
             </Link>
           </li>;
-        })}</ul> : <p className="scoreboard-empty" role="status">{scoreView ? "No recent results available." : "No upcoming games available."}</p>}
+        })}</ul> : <p className="scoreboard-empty" role="status">{scoreView ? filters.full ? "No results available for the active season." : "No recent results available." : "No upcoming games available."}</p>}
         {(visible.length > 0 || filters.full) && <a className="scoreboard-full"
           href={`?${filterSearch({ ...filters, full: !filters.full }, undefined, fixedSchool)}`}
           onClick={(event) => {

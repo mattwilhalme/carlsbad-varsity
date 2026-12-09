@@ -17,3 +17,15 @@ export function schoolTextColor(primary: string) {
   }
   return color;
 }
+
+export type SchoolBadgeData = { initials: string; primary: string; accent: string; ink: string };
+
+export function getSchoolBadge(school: import("@/domain/models").School): SchoolBadgeData {
+  const { primary, gold: accent, ink } = school.colors;
+  const fill = luminance(primary);
+  const text = luminance(ink);
+  const contrast = (Math.max(fill, text) + 0.05) / (Math.min(fill, text) + 0.05);
+  const initials = (school.shortName.match(/[\p{L}\p{N}]+/gu) ?? [school.slug])
+    .slice(0, 4).map((word) => word[0]).join("").toUpperCase();
+  return { initials, primary, accent, ink: contrast >= 4.5 ? ink : fill > 0.179 ? "#000000" : "#ffffff" };
+}
