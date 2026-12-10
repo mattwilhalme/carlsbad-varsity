@@ -1,7 +1,7 @@
 {
   "articles": {
     "version": "north-county-varsity.articles.v1",
-    "generatedAt": "2026-12-10T00:36:36.854Z",
+    "generatedAt": "2026-12-10T01:18:18.364Z",
     "articles": [
       {
         "id": "30",
@@ -122,7 +122,7 @@
   },
   "homepage": {
     "version": "north-county-varsity.homepage.v1",
-    "generatedAt": "2026-12-10T00:36:36.979Z",
+    "generatedAt": "2026-12-10T01:18:18.459Z",
     "homepage": {
       "id": "1",
       "title": "North County Varsity",
@@ -148,7 +148,7 @@
   },
   "scheduleDisplay": {
     "version": "north-county-varsity.schedule-display.v2",
-    "generatedAt": "2026-12-10T00:36:38.646Z",
+    "generatedAt": "2026-12-10T01:18:20.172Z",
     "display": {
       "id": "1",
       "title": "North County Varsity Schedule Display",
@@ -3489,6 +3489,15 @@
             "updatedAt": "2026-12-10T00:29:55.155Z"
           }
         ]
+      },
+      {
+        "schoolSlug": "torrey-pines",
+        "sportSlug": "boys-basketball",
+        "sportName": "Boys’ Basketball",
+        "level": "Varsity",
+        "season": "2026–27",
+        "league": "Coastal",
+        "games": []
       },
       {
         "schoolSlug": "torrey-pines",
