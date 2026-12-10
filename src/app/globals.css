@@ -216,10 +216,12 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--brand-gold); o
 .period-table th, .period-table td { padding: 11px 14px; border: 1px solid var(--line); text-align: left; }
 .period-table thead th { color: white; background: #111; font-size: .68rem; letter-spacing: .05em; text-transform: uppercase; }
 .coverage-list { display: grid; gap: 12px; }
-.coverage-card { display: grid; gap: 8px; padding: 18px; border: 1px solid var(--line); text-decoration: none; }
-.coverage-card:hover { border-color: #111; }
-.coverage-card span, .coverage-card small { color: var(--muted); font-size: .7rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
-.coverage-card strong { font: 900 1.3rem/1.1 Georgia, serif; }
+.more-coverage { margin-top: 28px; }
+.more-coverage h2 { margin: 14px 0; font: 900 clamp(1.5rem, 3vw, 2rem)/1.15 Georgia, serif; }
+.coverage-card { display: grid; gap: 8px; padding: 18px; border: 1px solid var(--line); }
+.coverage-card p, .coverage-card h3 { margin: 0; overflow-wrap: anywhere; }
+.coverage-card h3 { font: 900 1.3rem/1.15 Georgia, serif; }
+.coverage-card a:hover { text-decoration: underline; }
 .game-actions { display: flex; flex-wrap: wrap; gap: 10px 24px; padding-top: 22px; border-top: 3px solid #111; }
 .game-actions a { font-size: .75rem; font-weight: 900; letter-spacing: .05em; text-underline-offset: 4px; text-transform: uppercase; }
 .not-found { min-height: 60vh; padding-block: 100px; }

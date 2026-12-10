@@ -40,6 +40,14 @@ export const secondaryStories = leadStory
   ? homepageStories.filter((story) => story.slug !== leadStory.slug)
   : [];
 
+const outsideCoverage = publicContentSnapshot.articles.outsideCoverage ?? [];
+
+export function getOutsideCoverage(schoolSlug?: SchoolSlug) {
+  return outsideCoverage
+    .filter((entry) => !schoolSlug || entry.schoolSlugs.includes(schoolSlug))
+    .map((entry) => ({ ...entry, approvalStatus: "approved" as const }));
+}
+
 export function getEditorialStory(slug: string) { return publishedStories.find((story) => story.slug === slug); }
 export function getSchoolStories(schoolSlug: SchoolSlug) {
   return publishedStories.filter((story) => !story.schoolSlugs?.length || story.schoolSlugs.includes(schoolSlug));

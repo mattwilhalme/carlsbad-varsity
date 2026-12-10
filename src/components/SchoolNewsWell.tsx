@@ -1,9 +1,10 @@
 import { SchoolArticleLink } from "@/components/SchoolArticleLink";
 import { StoryImage } from "@/components/StoryImage";
-import { articlePath } from "@/data/editorial-data";
-import type { EditorialStory } from "@/domain/models";
+import { MoreCoverage } from "@/components/MoreCoverage";
+import { articlePath, getOutsideCoverage } from "@/data/editorial-data";
+import type { EditorialStory, SchoolSlug } from "@/domain/models";
 
-export function SchoolNewsWell({ stories, schoolSlug, showImages }: { stories: EditorialStory[]; schoolSlug: string; showImages: boolean }) {
+export function SchoolNewsWell({ stories, schoolSlug, showImages }: { stories: EditorialStory[]; schoolSlug: SchoolSlug; showImages: boolean }) {
   const [featured, ...moreStories] = stories;
 
   return (
@@ -33,6 +34,7 @@ export function SchoolNewsWell({ stories, schoolSlug, showImages }: { stories: E
           ))}</div> : null}
         </>
       ) : <div className="empty-state compact"><h3>Coverage coming soon</h3><p>Stories about this school will appear here.</p></div>}
+      <MoreCoverage entries={getOutsideCoverage(schoolSlug)} />
     </section>
   );
 }

@@ -39,7 +39,17 @@ export interface PublicArticleV1 {
 
 export type PublicMediaV1 = PublicArticleV1["leadImage"];
 
+export interface PublicOutsideCoverageV1 {
+  id: string;
+  url: string;
+  publisher: string;
+  headline: string;
+  summary: string;
+  schoolSlugs: string[];
+}
+
 export interface PublicArticlesSnapshotV1 {
+  outsideCoverage?: PublicOutsideCoverageV1[];
   version: "north-county-varsity.articles.v1";
   generatedAt: string;
   articles: PublicArticleV1[];

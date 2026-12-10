@@ -44,6 +44,7 @@ export interface RelatedCoverage {
   id: string;
   publisher: string;
   headline: string;
+  summary?: string;
   publishedAt?: string;
   url: string;
   imageUrl?: string;

@@ -27,6 +27,23 @@ function rejectPrivateFields(value, allowed, label) {
 
 export function validateSnapshot(value) {
   if (!value || value.version !== CONTRACT_VERSION || !Array.isArray(value.articles)) throw new Error("Unsupported CMS article contract");
+  if (value.outsideCoverage !== undefined) {
+    if (!Array.isArray(value.outsideCoverage)) throw new Error("Invalid outside coverage list");
+    const keys = new Set(["id", "url", "publisher", "headline", "summary", "schoolSlugs"]);
+    const urls = new Set();
+    for (const entry of value.outsideCoverage) {
+      if (!entry || typeof entry !== "object") throw new Error("Invalid outside coverage record");
+      rejectPrivateFields(entry, keys, "outside coverage");
+      const url = typeof entry.url === "string" && URL.canParse(entry.url) ? new URL(entry.url) : null;
+      if (url?.protocol !== "https:" || url.username || url.password || urls.has(url.href)
+        || !["id", "publisher", "headline"].every((key) => typeof entry[key] === "string" && entry[key].trim())
+        || typeof entry.summary !== "string" || !Array.isArray(entry.schoolSlugs) || !entry.schoolSlugs.length
+        || !entry.schoolSlugs.every((slug) => typeof slug === "string" && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug))) {
+        throw new Error("Invalid outside coverage record");
+      }
+      urls.add(url.href);
+    }
+  }
   const ids = new Set();
   const slugs = new Set();
   for (const article of value.articles) {

@@ -27,6 +27,18 @@ test("accepts the versioned article snapshot", () => {
   assert.equal(validateSnapshot({ version: CONTRACT_VERSION, generatedAt: new Date().toISOString(), articles: [article] }).articles[0].slug, "published-story");
 });
 
+test("validates outside coverage independently of CMS articles", () => {
+  const entry = {
+    id: "7", url: "https://example.org/story", publisher: "Local Sports",
+    headline: "Game recap", summary: "Publisher excerpt", schoolSlugs: ["carlsbad"],
+  };
+  const snapshot = { ...articlesResponse([]), outsideCoverage: [entry] };
+  assert.deepEqual(validateSnapshot(snapshot).outsideCoverage, [entry]);
+  for (const invalid of [{ url: "javascript:alert(1)" }, { schoolSlugs: [] }, { published: false }]) {
+    assert.throws(() => validateSnapshot({ ...snapshot, outsideCoverage: [{ ...entry, ...invalid }] }), /outside coverage/);
+  }
+});
+
 test("rejects duplicate stable IDs or slugs", () => {
   assert.throws(() => validateSnapshot({ version: CONTRACT_VERSION, articles: [article, { ...article }] }), /Duplicate public article/);
 });
