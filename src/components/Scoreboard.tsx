@@ -175,9 +175,8 @@ export function Scoreboard({ entries, schools, teams, curatedScores, curatedSche
       };
     })
     .sort((a, b) => {
-      const first = league ? a.leagueRecord : a.overallRecord;
-      const second = league ? b.leagueRecord : b.overallRecord;
-      return (second.percentage ?? -1) - (first.percentage ?? -1) ||
+      return (b.leagueRecord.percentage ?? -1) - (a.leagueRecord.percentage ?? -1) ||
+        (b.overallRecord.percentage ?? -1) - (a.overallRecord.percentage ?? -1) ||
         (a.school?.name ?? a.team.schoolSlug).localeCompare(b.school?.name ?? b.team.schoolSlug);
     }) : [];
   const latest = (filters.view === "Standings" ? standingsGames : rows)
