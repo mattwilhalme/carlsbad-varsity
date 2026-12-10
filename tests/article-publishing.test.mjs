@@ -31,10 +31,11 @@ test("validates outside coverage independently of CMS articles", () => {
   const entry = {
     id: "7", url: "https://example.org/story", publisher: "Local Sports",
     headline: "Game recap", summary: "Publisher excerpt", schoolSlugs: ["carlsbad"],
+    publishedAt: "2026-11-30T22:10:13.000Z",
   };
   const snapshot = { ...articlesResponse([]), outsideCoverage: [entry] };
   assert.deepEqual(validateSnapshot(snapshot).outsideCoverage, [entry]);
-  for (const invalid of [{ url: "javascript:alert(1)" }, { schoolSlugs: [] }, { published: false }]) {
+  for (const invalid of [{ url: "javascript:alert(1)" }, { schoolSlugs: [] }, { published: false }, { publishedAt: "unknown" }]) {
     assert.throws(() => validateSnapshot({ ...snapshot, outsideCoverage: [{ ...entry, ...invalid }] }), /outside coverage/);
   }
 });

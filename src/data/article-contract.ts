@@ -45,6 +45,8 @@ export interface PublicOutsideCoverageV1 {
   publisher: string;
   headline: string;
   summary: string;
+  publishedAt?: string;
+  updatedAt?: string;
   schoolSlugs: string[];
 }
 

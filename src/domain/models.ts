@@ -46,6 +46,7 @@ export interface RelatedCoverage {
   headline: string;
   summary?: string;
   publishedAt?: string;
+  updatedAt?: string;
   url: string;
   imageUrl?: string;
   approvalStatus: "draft" | "approved";

@@ -29,7 +29,7 @@ export function validateSnapshot(value) {
   if (!value || value.version !== CONTRACT_VERSION || !Array.isArray(value.articles)) throw new Error("Unsupported CMS article contract");
   if (value.outsideCoverage !== undefined) {
     if (!Array.isArray(value.outsideCoverage)) throw new Error("Invalid outside coverage list");
-    const keys = new Set(["id", "url", "publisher", "headline", "summary", "schoolSlugs"]);
+    const keys = new Set(["id", "url", "publisher", "headline", "summary", "publishedAt", "updatedAt", "schoolSlugs"]);
     const urls = new Set();
     for (const entry of value.outsideCoverage) {
       if (!entry || typeof entry !== "object") throw new Error("Invalid outside coverage record");
@@ -40,6 +40,12 @@ export function validateSnapshot(value) {
         || typeof entry.summary !== "string" || !Array.isArray(entry.schoolSlugs) || !entry.schoolSlugs.length
         || !entry.schoolSlugs.every((slug) => typeof slug === "string" && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug))) {
         throw new Error("Invalid outside coverage record");
+      }
+      for (const key of ["publishedAt", "updatedAt"]) {
+        const date = entry[key];
+        if (date !== undefined && (typeof date !== "string" || !Number.isFinite(Date.parse(date)))) {
+          throw new Error("Invalid outside coverage date");
+        }
       }
       urls.add(url.href);
     }
