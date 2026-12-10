@@ -1,7 +1,7 @@
 {
   "articles": {
     "version": "north-county-varsity.articles.v1",
-    "generatedAt": "2026-12-10T17:37:08.484Z",
+    "generatedAt": "2026-12-10T18:10:11.966Z",
     "articles": [
       {
         "id": "30",
@@ -122,7 +122,7 @@
   },
   "homepage": {
     "version": "north-county-varsity.homepage.v1",
-    "generatedAt": "2026-12-10T17:37:08.371Z",
+    "generatedAt": "2026-12-10T18:10:12.143Z",
     "homepage": {
       "id": "1",
       "title": "North County Varsity",
@@ -148,7 +148,7 @@
   },
   "scheduleDisplay": {
     "version": "north-county-varsity.schedule-display.v2",
-    "generatedAt": "2026-12-10T17:37:08.937Z",
+    "generatedAt": "2026-12-10T18:10:14.029Z",
     "display": {
       "id": "1",
       "title": "North County Varsity Schedule Display",
@@ -3623,24 +3623,6 @@
             "scoreSourceUrl": null,
             "scoreUpdatedAt": "2026-12-10T02:01:00.669Z",
             "updatedAt": "2026-12-10T02:01:00.674Z"
-          },
-          {
-            "id": "cms-234",
-            "date": "2026-12-12",
-            "startsAt": null,
-            "timeTBD": true,
-            "eventTitle": "Game @ San Marcos High School",
-            "leagueGame": false,
-            "opponent": "TBA",
-            "site": "home",
-            "venue": null,
-            "status": "scheduled",
-            "teamScore": null,
-            "opponentScore": null,
-            "scoreSource": null,
-            "scoreSourceUrl": null,
-            "scoreUpdatedAt": "2026-12-10T02:01:00.720Z",
-            "updatedAt": "2026-12-10T02:01:00.726Z"
           },
           {
             "id": "cms-235",
