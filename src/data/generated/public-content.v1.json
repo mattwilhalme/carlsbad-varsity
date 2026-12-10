@@ -1,8 +1,19 @@
 {
   "articles": {
     "version": "north-county-varsity.articles.v1",
-    "generatedAt": "2026-12-10T18:47:27.148Z",
-    "outsideCoverage": [],
+    "generatedAt": "2026-12-10T18:55:03.940Z",
+    "outsideCoverage": [
+      {
+        "id": "1",
+        "url": "https://thecoastnews.com/carlsbad-alum-jake-hall-scores-40-as-lobos-top-unbeaten-utah-state/",
+        "publisher": "The Coast News Group",
+        "headline": "Carlsbad alum Jake Hall scores 40 as Lobos top unbeaten Utah State | The Coast News Group",
+        "summary": "Former Carlsbad standout Jake Hall leads NCAA Division I in scoring at 28.7 points per game after dropping a career-high last week.",
+        "schoolSlugs": [
+          "carlsbad"
+        ]
+      }
+    ],
     "articles": [
       {
         "id": "30",
@@ -123,7 +134,7 @@
   },
   "homepage": {
     "version": "north-county-varsity.homepage.v1",
-    "generatedAt": "2026-12-10T18:47:27.010Z",
+    "generatedAt": "2026-12-10T18:55:04.059Z",
     "homepage": {
       "id": "1",
       "title": "North County Varsity",
@@ -149,7 +160,7 @@
   },
   "scheduleDisplay": {
     "version": "north-county-varsity.schedule-display.v2",
-    "generatedAt": "2026-12-10T18:47:29.217Z",
+    "generatedAt": "2026-12-10T18:55:05.113Z",
     "display": {
       "id": "1",
       "title": "North County Varsity Schedule Display",
