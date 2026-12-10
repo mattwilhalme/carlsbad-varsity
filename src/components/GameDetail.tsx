@@ -61,13 +61,14 @@ export function GameDetail({ game }: { game: Game }) {
 
         <div className="game-information">
           <section className="game-section section-rule" aria-labelledby="game-info-heading">
-            <p className="kicker">Game information</p>
-            <h2 id="game-info-heading">{game.homeAway} game</h2>
+            <h2 className="kicker game-info-label" id="game-info-heading">Game information</h2>
             <dl className="game-facts">
+              <div><dt>Site</dt><dd>{game.homeAway} Game</dd></div>
               <div><dt>Sport</dt><dd>{team.sportName}</dd></div>
               <div><dt>Level</dt><dd>{team.level}</dd></div>
               <div><dt>Date</dt><dd>{date}</dd></div>
               <div><dt>Time</dt><dd>{game.time || "TBD"}</dd></div>
+              {game.location?.trim() && <div><dt>Venue</dt><dd>{game.location}</dd></div>}
             </dl>
           </section>
 

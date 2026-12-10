@@ -187,6 +187,7 @@ export function Scoreboard({ entries, schools, teams, curatedScores, curatedSche
   return (
     <section className="home-scoreboard" aria-labelledby="home-scoreboard-title">
       {expanded ? <h1 id="home-scoreboard-title">Standings</h1> : <h2 id="home-scoreboard-title" className="visually-hidden">Scoreboard</h2>}
+      <div className="scoreboard-controls">
       {!expanded && <div className="scoreboard-tabs" role="group" aria-label="Scoreboard view">
         {views.map((view) => <button type="button" key={view} aria-pressed={filters.view === view}
           onClick={() => change({ view, date: "", full: false })}>{view}</button>)}
@@ -202,6 +203,7 @@ export function Scoreboard({ entries, schools, teams, curatedScores, curatedSche
           }).map(([slug, name]) => <option key={slug} value={slug}>{name}</option>)}
         </select></label>
       </div>
+      </div>
       {selectedSchool && !fixedSchool && <Link className="scoreboard-school-link" href={selectedSchool.href}>{selectedSchool.name} page ›</Link>}
       {eligibleTeams.length !== teams.length || filters.level === "All" ? <label className="scoreboard-level">Level
         <select value={filters.level} onChange={(event) => change({ level: event.target.value === "All" ? "All" : "Varsity", league: "", date: "" })}>
@@ -215,8 +217,10 @@ export function Scoreboard({ entries, schools, teams, curatedScores, curatedSche
           ? <p className="scoreboard-empty" role="status">{!selectedSport ? "Choose a sport to see standings." : filters.level === "All" ? "Select Varsity to see varsity standings." : "No standings are available for this selection."}</p>
           : <>
           <div className="scoreboard-standings-heading" id="scoreboard-standings-heading">
-            <SportHeading>{sports.get(selectedSport)}</SportHeading>
-            {league && <p className="scoreboard-league-name">{leagueDisplayName(league)}</p>}
+            <div className="scoreboard-standings-title-line">
+              <SportHeading>{sports.get(selectedSport)}</SportHeading>
+              {league && <p className="scoreboard-league-name">{leagueDisplayName(league)}</p>}
+            </div>
             <p className="scoreboard-season">{season} season</p>
           </div>
           <div className="scoreboard-table-wrap" tabIndex={0} role="region" aria-labelledby="scoreboard-standings-heading">

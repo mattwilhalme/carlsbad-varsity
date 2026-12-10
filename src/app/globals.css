@@ -541,3 +541,14 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--brand-gold); o
 @container (max-width: 380px) {
   .scoreboard-team, .scoreboard-standings tbody th { font-size: 1.1rem; }
 }
+
+.scoreboard-controls { margin-top: 8px; padding: 6px; border: 1px solid var(--line); background: var(--wash); }
+.scoreboard-controls .scoreboard-tabs { margin-top: 0; }
+.scoreboard-controls .scoreboard-filters:first-child { margin-top: 0; }
+.standings-page .scoreboard-controls { max-width: 35rem; }
+.scoreboard-standings-title-line { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.scoreboard-standings-title-line .scoreboard-league-name { margin: 0; text-align: right; }
+@media (max-width: 460px) {
+  .scoreboard-standings-title-line :is(h2, h3, .scoreboard-league-name) { font-size: clamp(.9375rem, 4.2vw, 1.125rem); }
+}
+.game-section .game-info-label { margin: 0; font: inherit; color: var(--muted); font-size: .75rem; font-weight: 900; letter-spacing: .07em; text-transform: uppercase; }

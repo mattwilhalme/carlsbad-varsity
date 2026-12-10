@@ -22,9 +22,10 @@ test("scoreboard uses scored finals and renders empty states", () => {
   assert.match(scoreboard, /data-winner/);
 });
 
-test("game pages use plain-language outcomes and omit venue and score-source facts", async () => {
+test("game pages use plain-language outcomes and show site and an available venue, and omit score-source facts", async () => {
   const detail = await readFile(new URL("../src/components/GameDetail.tsx", import.meta.url), "utf8");
   assert.match(detail, /game\.result === "W" \? "win"/);
-  assert.doesNotMatch(detail, /<dt>Venue<\/dt>/);
+  assert.match(detail, /<dt>Site<\/dt>/);
+  assert.match(detail, /game\.location\?\.trim\(\) && <div><dt>Venue<\/dt>/);
   assert.doesNotMatch(detail, /<dt>Score source<\/dt>/);
 });
