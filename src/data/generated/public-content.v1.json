@@ -1,7 +1,7 @@
 {
   "articles": {
     "version": "north-county-varsity.articles.v1",
-    "generatedAt": "2026-12-10T17:02:35.259Z",
+    "generatedAt": "2026-12-10T17:18:05.586Z",
     "articles": [
       {
         "id": "30",
@@ -122,7 +122,7 @@
   },
   "homepage": {
     "version": "north-county-varsity.homepage.v1",
-    "generatedAt": "2026-12-10T17:02:35.962Z",
+    "generatedAt": "2026-12-10T17:18:05.447Z",
     "homepage": {
       "id": "1",
       "title": "North County Varsity",
@@ -148,7 +148,7 @@
   },
   "scheduleDisplay": {
     "version": "north-county-varsity.schedule-display.v2",
-    "generatedAt": "2026-12-10T17:02:37.112Z",
+    "generatedAt": "2026-12-10T17:18:06.364Z",
     "display": {
       "id": "1",
       "title": "North County Varsity Schedule Display",
@@ -237,24 +237,6 @@
               "scoreSourceUrl": null,
               "scoreUpdatedAt": "2026-12-10T16:53:26.824Z",
               "updatedAt": "2026-12-10T16:53:26.827Z"
-            },
-            {
-              "id": "cms-256",
-              "date": "2026-11-25",
-              "startsAt": null,
-              "timeTBD": true,
-              "eventTitle": null,
-              "leagueGame": false,
-              "opponent": "San Marcos",
-              "site": "away",
-              "venue": null,
-              "status": "final",
-              "teamScore": 73,
-              "opponentScore": 52,
-              "scoreSource": "maxpreps",
-              "scoreSourceUrl": null,
-              "scoreUpdatedAt": "2026-12-10T16:55:39.115Z",
-              "updatedAt": "2026-12-10T16:55:39.119Z"
             },
             {
               "id": "cms-169",
@@ -2287,24 +2269,6 @@
             "scoreSourceUrl": null,
             "scoreUpdatedAt": "2026-11-27T19:36:13.857Z",
             "updatedAt": "2026-11-27T19:36:13.861Z"
-          },
-          {
-            "id": "cms-256",
-            "date": "2026-11-25",
-            "startsAt": null,
-            "timeTBD": true,
-            "eventTitle": null,
-            "leagueGame": false,
-            "opponent": "San Marcos",
-            "site": "away",
-            "venue": null,
-            "status": "final",
-            "teamScore": 73,
-            "opponentScore": 52,
-            "scoreSource": "maxpreps",
-            "scoreSourceUrl": null,
-            "scoreUpdatedAt": "2026-12-10T16:55:39.115Z",
-            "updatedAt": "2026-12-10T16:55:39.119Z"
           },
           {
             "id": "cms-257",
