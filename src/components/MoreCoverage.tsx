@@ -1,4 +1,7 @@
+import Link from "next/link";
 import type { RelatedCoverage } from "@/domain/models";
+
+const coveragePath = "/more-coverage/";
 
 const sourceDate = new Intl.DateTimeFormat("en-US", {
   month: "short", day: "numeric", year: "numeric", timeZone: "America/Los_Angeles",
@@ -16,22 +19,33 @@ function CoverageDate({ publishedAt, updatedAt }: Pick<RelatedCoverage, "publish
   return <> · {hasUpdate && "Updated "}<time dateTime={value}>{sourceDate.format(day)}</time></>;
 }
 
-export function MoreCoverage({ entries }: { entries?: RelatedCoverage[] }) {
+export function MoreCoverage({ entries, variant = "related" }: {
+  entries?: RelatedCoverage[];
+  variant?: "preview" | "full" | "related";
+}) {
   const approved = entries?.filter((entry) => entry.approvalStatus === "approved") ?? [];
-  if (!approved.length) return null;
+  const full = variant === "full";
+  const preview = variant === "preview";
+  if (!approved.length && !full) return null;
+
+  const visible = preview ? approved.slice(0, 3) : approved;
+  const CardHeading = full ? "h2" : "h3";
 
   return (
     <section className="more-coverage section-rule" aria-labelledby="coverage-heading">
-      <h2 id="coverage-heading">More Coverage</h2>
-      <div className="coverage-list">
-        {approved.map((entry) => (
+      {full ? <h1 id="coverage-heading">More Coverage</h1> : (
+        <h2 id="coverage-heading">{preview ? <Link href={coveragePath}>More Coverage</Link> : "More Coverage"}</h2>
+      )}
+      {visible.length ? <div className="coverage-list">
+        {visible.map((entry) => (
           <article className="coverage-card" key={entry.id}>
             <p className="story-label">From {entry.publisher}<CoverageDate publishedAt={entry.publishedAt} updatedAt={entry.updatedAt} /></p>
-            <h3><a href={entry.url}>{entry.headline}</a></h3>
+            <CardHeading><a href={entry.url}>{entry.headline}</a></CardHeading>
             {entry.summary && <p className="story-dek">{entry.summary}</p>}
           </article>
         ))}
-      </div>
+      </div> : <p>No outside coverage has been published yet.</p>}
+      {preview && <Link className="scoreboard-full" href={coveragePath} aria-label="More outside coverage">More <span aria-hidden="true">›</span></Link>}
     </section>
   );
 }

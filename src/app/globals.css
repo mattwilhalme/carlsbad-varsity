@@ -217,10 +217,14 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--brand-gold); o
 .period-table thead th { color: white; background: #111; font-size: .68rem; letter-spacing: .05em; text-transform: uppercase; }
 .coverage-list { display: grid; gap: 12px; }
 .more-coverage { margin-top: 28px; }
-.more-coverage h2 { margin: 14px 0; font: 900 clamp(1.5rem, 3vw, 2rem)/1.15 Georgia, serif; }
+.coverage-page { padding-block: 28px 72px; }
+.coverage-page .more-coverage { margin-top: 0; }
+.coverage-page h1 { margin: 8px 0 18px; font: 900 clamp(1.75rem, 4vw, 2.5rem)/1 Georgia, serif; }
+.more-coverage > h2 a:hover { text-decoration: underline; }
+.more-coverage > h2 { margin: 14px 0; font: 900 clamp(1.5rem, 3vw, 2rem)/1.15 Georgia, serif; }
 .coverage-card { display: grid; gap: 8px; padding: 18px; border: 1px solid var(--line); }
-.coverage-card p, .coverage-card h3 { margin: 0; overflow-wrap: anywhere; }
-.coverage-card h3 { font: 900 1.3rem/1.15 Georgia, serif; }
+.coverage-card p, .coverage-card h2, .coverage-card h3 { margin: 0; overflow-wrap: anywhere; }
+.coverage-card h2, .coverage-card h3 { font: 900 1.3rem/1.15 Georgia, serif; }
 .coverage-card a:hover { text-decoration: underline; }
 .game-actions { display: flex; flex-wrap: wrap; gap: 10px 24px; padding-top: 22px; border-top: 3px solid #111; }
 .game-actions a { font-size: .75rem; font-weight: 900; letter-spacing: .05em; text-underline-offset: 4px; text-transform: uppercase; }
