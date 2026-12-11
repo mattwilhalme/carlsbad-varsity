@@ -34,7 +34,7 @@ export function SchoolNewsWell({ stories, schoolSlug, showImages }: { stories: E
           ))}</div> : null}
         </>
       ) : <div className="empty-state compact"><h3>Coverage coming soon</h3><p>Stories about this school will appear here.</p></div>}
-      <MoreCoverage variant="preview" entries={getOutsideCoverage(schoolSlug)} />
+      <MoreCoverage variant="preview" schoolSlug={schoolSlug} entries={getOutsideCoverage(schoolSlug)} />
     </section>
   );
 }

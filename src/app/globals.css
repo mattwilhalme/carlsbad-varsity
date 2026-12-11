@@ -558,3 +558,7 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--brand-gold); o
   .scoreboard-standings-title-line :is(h2, h3, .scoreboard-league-name) { font-size: clamp(.9375rem, 4.2vw, 1.125rem); }
 }
 .game-section .game-info-label { margin: 0; font: inherit; color: var(--muted); font-size: .75rem; font-weight: 900; letter-spacing: .07em; text-transform: uppercase; }
+
+.coverage-school-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
+.coverage-school-tabs a { display: flex; align-items: center; min-height: 42px; padding-inline: 12px; border: 1px solid var(--line); background: var(--wash); color: var(--ink); font-weight: 800; }
+.coverage-school-tabs a[aria-current="page"] { border-color: var(--ink); background: var(--ink); color: white; }
