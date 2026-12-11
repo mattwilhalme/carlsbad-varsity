@@ -1,7 +1,7 @@
 {
   "articles": {
     "version": "north-county-varsity.articles.v1",
-    "generatedAt": "2026-12-11T18:45:43.046Z",
+    "generatedAt": "2026-12-11T18:57:24.040Z",
     "outsideCoverage": [
       {
         "id": "2",
@@ -147,7 +147,7 @@
   },
   "homepage": {
     "version": "north-county-varsity.homepage.v1",
-    "generatedAt": "2026-12-11T18:45:42.742Z",
+    "generatedAt": "2026-12-11T18:57:24.181Z",
     "homepage": {
       "id": "1",
       "title": "North County Varsity",
@@ -173,7 +173,7 @@
   },
   "scheduleDisplay": {
     "version": "north-county-varsity.schedule-display.v2",
-    "generatedAt": "2026-12-11T18:45:44.942Z",
+    "generatedAt": "2026-12-11T18:57:26.028Z",
     "display": {
       "id": "1",
       "title": "North County Varsity Schedule Display",
@@ -1632,13 +1632,13 @@
               "opponent": "Elsinore",
               "site": "home",
               "venue": "La Costa Canyon HS",
-              "status": "scheduled",
-              "teamScore": null,
-              "opponentScore": null,
-              "scoreSource": null,
+              "status": "final",
+              "teamScore": 100,
+              "opponentScore": 62,
+              "scoreSource": "maxpreps",
               "scoreSourceUrl": null,
-              "scoreUpdatedAt": "2026-12-09T16:50:19.257Z",
-              "updatedAt": "2026-12-09T16:50:19.259Z"
+              "scoreUpdatedAt": "2026-12-11T18:56:20.640Z",
+              "updatedAt": "2026-12-11T18:56:20.646Z"
             },
             {
               "id": "cms-183",
@@ -3432,13 +3432,13 @@
             "opponent": "Elsinore",
             "site": "home",
             "venue": "La Costa Canyon HS",
-            "status": "scheduled",
-            "teamScore": null,
-            "opponentScore": null,
-            "scoreSource": null,
+            "status": "final",
+            "teamScore": 100,
+            "opponentScore": 62,
+            "scoreSource": "maxpreps",
             "scoreSourceUrl": null,
-            "scoreUpdatedAt": "2026-12-09T16:50:19.257Z",
-            "updatedAt": "2026-12-09T16:50:19.259Z"
+            "scoreUpdatedAt": "2026-12-11T18:56:20.640Z",
+            "updatedAt": "2026-12-11T18:56:20.646Z"
           },
           {
             "id": "cms-183",
