@@ -40,7 +40,14 @@ export const secondaryStories = leadStory
   ? homepageStories.filter((story) => story.slug !== leadStory.slug)
   : [];
 
-const outsideCoverage = publicContentSnapshot.articles.outsideCoverage ?? [];
+function coverageTimestamp(entry: { publishedAt?: string; updatedAt?: string }) {
+  const published = Date.parse(entry.publishedAt ?? "");
+  const updated = Date.parse(entry.updatedAt ?? "");
+  return Math.max(Number.isFinite(published) ? published : -Infinity, Number.isFinite(updated) ? updated : -Infinity);
+}
+
+const outsideCoverage = [...(publicContentSnapshot.articles.outsideCoverage ?? [])]
+  .sort((a, b) => coverageTimestamp(b) - coverageTimestamp(a));
 
 export function getOutsideCoverage(schoolSlug?: SchoolSlug) {
   return outsideCoverage

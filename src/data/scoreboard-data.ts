@@ -17,7 +17,7 @@ export function getScoreboardData(schoolSlug?: string) {
     return [{ ...game, team, opponentSchoolSlug: opponents.length === 1 ? opponents[0].slug : undefined }];
   });
   return {
-    initialToday: new Intl.DateTimeFormat("en-CA", { dateStyle: "short", timeZone: "America/Los_Angeles" }).format(new Date()),
+    initialNow: Date.now(),
     entries: schoolSlug ? entries.filter((entry) => entry.team.schoolSlug === schoolSlug ||
       entry.opponentSchoolSlug === schoolSlug || entry.team.league) : entries,
     teams: allScheduleTeams,

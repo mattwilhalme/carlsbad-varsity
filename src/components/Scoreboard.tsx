@@ -4,6 +4,7 @@ import Link from "next/link";
 import { SchoolBadge } from "@/components/SchoolBadge";
 import type { SchoolBadgeData } from "@/data/school-colors";
 import { leagueDisplayName } from "@/data/league-name";
+import { defaultScoreboardView, hasScheduledGamesToday } from "@/data/scoreboard-default";
 import { summarizeRecord } from "@/data/team-record";
 import { useEffect, useState } from "react";
 import type { Game, Team } from "@/domain/models";
@@ -12,8 +13,8 @@ type SchoolOption = { slug: string; name: string; href: string; textColor: strin
 type Entry = Game & { team: Team; opponentSchoolSlug?: string };
 const views = ["Scores", "Schedule", "Standings"] as const;
 type View = typeof views[number];
-type Filters = { view: View; school: string; sport: string; level: "Varsity" | "All"; date: string; full: boolean; league: string };
-const defaults: Filters = { view: "Scores", school: "", sport: "", level: "Varsity", date: "", full: false, league: "" };
+type Filters = { view: View | null; school: string; sport: string; level: "Varsity" | "All"; date: string; full: boolean; league: string };
+const defaults: Filters = { view: null, school: "", sport: "", level: "Varsity", date: "", full: false, league: "" };
 const pacificDate = new Intl.DateTimeFormat("en-CA", { dateStyle: "short", timeZone: "America/Los_Angeles" });
 const displayDate = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
 const displayUpdated = new Intl.DateTimeFormat("en-US", { dateStyle: "medium", timeStyle: "short", timeZone: "America/Los_Angeles" });
@@ -33,7 +34,7 @@ function readFilters(): Filters {
 function filterSearch(filters: Filters, params = new URLSearchParams(), fixedSchool?: string) {
   for (const key of ["view", "school", "sport", "level", "date", "full", "league"] as const) {
     const value = filters[key];
-    if ((key === "school" && fixedSchool) || value === defaults[key]) params.delete(key);
+    if ((key === "school" && fixedSchool) || value === defaults[key] || value === null) params.delete(key);
     else if (typeof value === "boolean") params.set(key, "1");
     else params.set(key, key === "view" || key === "level" ? value.toLowerCase() : value);
   }
@@ -88,18 +89,19 @@ function currentStreak(games: Entry[]) {
   return `${breakAt < 0 ? ordered.length : breakAt}${result > 0 ? "W" : result < 0 ? "L" : "T"}`;
 }
 
-export function Scoreboard({ entries, schools, teams, curatedScores, curatedSchedule, initialToday, fixedSchool, expanded = false }: {
-  entries: Entry[]; schools: SchoolOption[]; teams: Team[]; curatedScores: string[]; curatedSchedule: string[]; initialToday: string; fixedSchool?: string; expanded?: boolean;
+export function Scoreboard({ entries, schools, teams, curatedScores, curatedSchedule, initialNow, fixedSchool, expanded = false }: {
+  entries: Entry[]; schools: SchoolOption[]; teams: Team[]; curatedScores: string[]; curatedSchedule: string[]; initialNow: number; fixedSchool?: string; expanded?: boolean;
 }) {
   const SportHeading = expanded ? "h2" : "h3";
   const [filters, setFilters] = useState<Filters>(() => expanded ? { ...defaults, view: "Standings" } : defaults);
-  const [today, setToday] = useState(initialToday);
+  const [now, setNow] = useState(initialNow);
+  const today = pacificDate.format(now);
   useEffect(() => {
     const update = () => {
       const restored = readFilters();
       setFilters(expanded ? { ...restored, view: "Standings" } : restored);
     };
-    const tick = () => setToday(pacificDate.format(new Date()));
+    const tick = () => setNow(Date.now());
     update();
     tick();
     window.addEventListener("popstate", update);
@@ -130,25 +132,29 @@ export function Scoreboard({ entries, schools, teams, curatedScores, curatedSche
     (filters.level === "All" || entry.team.level === "Varsity"));
   const schoolGames = availableGames.filter((entry) => !selectedSchool ||
     entry.team.schoolSlug === selectedSchool.slug || entry.opponentSchoolSlug === selectedSchool.slug);
-  const latestSport = filters.view === "Standings" && !sports.has(filters.sport)
+  const defaultGames = filters.sport && sports.has(filters.sport)
+    ? schoolGames.filter((game) => game.team.sportSlug === filters.sport) : schoolGames;
+  const view = filters.view ?? defaultScoreboardView(defaultGames, today, now);
+  const latestSport = view === "Standings" && !sports.has(filters.sport)
     ? schoolGames.filter((entry) => finalScore(entry) && sports.has(entry.team.sportSlug))
       .sort((a, b) => scoreUpdateTime(b) - scoreUpdateTime(a) || b.date.localeCompare(a.date))[0]?.team.sportSlug
     : undefined;
   const selectedSport = sports.has(filters.sport) ? filters.sport : latestSport ?? "";
   const eligibleGames = availableGames.filter((entry) => !selectedSport || entry.team.sportSlug === selectedSport);
   const matchingGames = schoolGames.filter((entry) => !selectedSport || entry.team.sportSlug === selectedSport);
-  const scoreView = filters.view === "Scores";
+  const scoreView = view === "Scores";
+  const showToday = view === "Schedule" && !filters.full && !filters.date && hasScheduledGamesToday(matchingGames, today);
   const sorted = matchingGames
     .filter((entry) => scoreView
       ? finalScore(entry) && (!filters.full || Number(entry.team.season.slice(0, 4)) === seasonStart)
       : entry.status !== "final")
     .sort((a, b) => (scoreView ? b.date.localeCompare(a.date) : a.date.localeCompare(b.date)) || timeOrder(a.time) - timeOrder(b.time));
   const curatedIds = scoreView ? curatedScores : curatedSchedule;
-  const curated = !selectedSchool && !filters.sport && !filters.date && filters.level === "Varsity" && !filters.full
+  const curated = !showToday && !selectedSchool && !filters.sport && !filters.date && filters.level === "Varsity" && !filters.full
     ? sorted.filter((entry) => curatedIds.includes(entry.id)) : [];
   const dates = [...new Set(sorted.map((entry) => entry.date))].sort();
   const defaultDate = scoreView ? dates.at(-1) : dates.find((date) => date >= today) ?? dates.at(-1);
-  const selectedDate = scoreView && filters.full && !dates.includes(filters.date) ? "" : filters.date;
+  const selectedDate = showToday ? today : scoreView && filters.full && !dates.includes(filters.date) ? "" : filters.date;
   const dated = selectedDate ? sorted.filter((entry) => entry.date === selectedDate) :
     scoreView ? sorted : sorted.filter((entry) => entry.date >= today);
   const rows = uniqueMatchups(curated.length ? curated : dated);
@@ -162,7 +168,7 @@ export function Scoreboard({ entries, schools, teams, curatedScores, curatedSche
   const leagues = [...new Set(relevantTeams.filter((team) => team.season === season).flatMap((team) => team.league ? [team.league] : []))].sort();
   const league = leagues.includes(filters.league) ? filters.league : leagues[0];
   const standingsGames = eligibleGames.filter((entry) => entry.team.season === season && finalScore(entry));
-  const standingsRows = filters.view === "Standings" ? standingsTeams
+  const standingsRows = view === "Standings" ? standingsTeams
     .filter((team) => team.season === season && (!league || team.league === league))
     .map((team) => {
       const school = schools.find((item) => item.slug === team.schoolSlug);
@@ -179,7 +185,7 @@ export function Scoreboard({ entries, schools, teams, curatedScores, curatedSche
         (b.overallRecord.percentage ?? -1) - (a.overallRecord.percentage ?? -1) ||
         (a.school?.name ?? a.team.schoolSlug).localeCompare(b.school?.name ?? b.team.schoolSlug);
     }) : [];
-  const latest = (filters.view === "Standings" ? standingsGames : rows)
+  const latest = (view === "Standings" ? standingsGames : rows)
     .flatMap((entry) => [entry.updatedAt, entry.scoreUpdatedAt]).filter((value): value is string => Boolean(value && Number.isFinite(Date.parse(value))))
     .sort().at(-1);
 
@@ -188,15 +194,15 @@ export function Scoreboard({ entries, schools, teams, curatedScores, curatedSche
       {expanded ? <h1 id="home-scoreboard-title">Standings</h1> : <h2 id="home-scoreboard-title" className="visually-hidden">Scoreboard</h2>}
       <div className="scoreboard-controls">
       {!expanded && <div className="scoreboard-tabs" role="group" aria-label="Scoreboard view">
-        {views.map((view) => <button type="button" key={view} aria-pressed={filters.view === view}
-          onClick={() => change({ view, date: "", full: false })}>{view}</button>)}
+        {views.map((tab) => <button type="button" key={tab} aria-pressed={view === tab}
+          onClick={() => change({ view: tab, date: "", full: false })}>{tab}</button>)}
       </div>}
       <div className="scoreboard-filters">
         {!fixedSchool && <label>School<select value={selectedSchool?.slug ?? ""} onChange={(event) => change({ school: event.target.value, league: "", date: "" })}>
           <option value="">All schools</option>{schools.map((school) => <option key={school.slug} value={school.slug}>{school.name}</option>)}
         </select></label>}
         <label>Sport<select className="scoreboard-sport-select" value={selectedSport} onChange={(event) => change({ sport: event.target.value, league: "", date: "" })}>
-          <option value="">{filters.view === "Standings" ? "Latest score update" : "All sports"}</option>{[...sports].sort((a, b) => {
+          <option value="">{view === "Standings" ? "Latest score update" : "All sports"}</option>{[...sports].sort((a, b) => {
             const active = (slug: string) => eligibleTeams.some((team) => team.sportSlug === slug && Number(team.season.slice(0, 4)) === seasonStart && (!selectedSchool || team.schoolSlug === selectedSchool.slug));
             return Number(active(b[0])) - Number(active(a[0])) || a[1].localeCompare(b[1]);
           }).map(([slug, name]) => <option key={slug} value={slug}>{name}</option>)}
@@ -208,7 +214,7 @@ export function Scoreboard({ entries, schools, teams, curatedScores, curatedSche
         <select value={filters.level} onChange={(event) => change({ level: event.target.value === "All" ? "All" : "Varsity", league: "", date: "" })}>
           <option>Varsity</option><option>All</option>
         </select></label> : null}
-      {filters.view === "Standings" ? <>
+      {view === "Standings" ? <>
         {leagues.length > 1 && <label className="scoreboard-level">League<select value={league} onChange={(event) => change({ league: event.target.value })}>
           {leagues.map((item) => <option key={item} value={item}>{leagueDisplayName(item)}</option>)}
         </select></label>}
@@ -252,10 +258,10 @@ export function Scoreboard({ entries, schools, teams, curatedScores, curatedSche
         })}`}>Expand standings ›</Link>}
       </> : <>
         <div className="scoreboard-dates">
-          <button type="button" aria-label="Previous game date" disabled={!previous} onClick={() => previous && change({ date: previous })}>‹</button>
+          <button type="button" aria-label="Previous game date" disabled={!previous} onClick={() => previous && change({ view, date: previous })}>‹</button>
           <span aria-live="polite">{selectedDate ? displayDate.format(new Date(`${selectedDate}T00:00:00Z`)) : scoreView ? "Recent results" : "Upcoming games"}</span>
-          <button type="button" aria-label="Next game date" disabled={!next} onClick={() => next && change({ date: next })}>›</button>
-          {selectedDate && <button type="button" className="scoreboard-reset" onClick={() => change({ date: "" })}>Reset date</button>}
+          <button type="button" aria-label="Next game date" disabled={!next} onClick={() => next && change({ view, date: next })}>›</button>
+          {filters.date && selectedDate && <button type="button" className="scoreboard-reset" onClick={() => change({ date: "" })}>Reset date</button>}
         </div>
         {visible.length ? <ul className="scoreboard-games">{visible.map((entry, index) => {
           const school = schools.find((item) => item.slug === entry.team.schoolSlug);
@@ -277,11 +283,11 @@ export function Scoreboard({ entries, schools, teams, curatedScores, curatedSche
           </li>;
         })}</ul> : <p className="scoreboard-empty" role="status">{scoreView ? filters.full ? "No results available for the active season." : "No recent results available." : "No upcoming games available."}</p>}
         {(visible.length > 0 || filters.full) && <a className="scoreboard-full"
-          href={`?${filterSearch({ ...filters, full: !filters.full }, undefined, fixedSchool)}`}
+          href={`?${filterSearch({ ...filters, view, full: !filters.full }, undefined, fixedSchool)}`}
           onClick={(event) => {
             if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
             event.preventDefault();
-            change({ full: !filters.full });
+            change({ view, full: !filters.full });
           }}>
           {filters.full ? "Show fewer" : scoreView ? "All results ›" : "All games ›"}
         </a>}
