@@ -1,7 +1,7 @@
 {
   "articles": {
     "version": "north-county-varsity.articles.v1",
-    "generatedAt": "2026-12-12T11:53:09.798Z",
+    "generatedAt": "2026-12-12T17:37:02.594Z",
     "outsideCoverage": [
       {
         "id": "2",
@@ -147,7 +147,7 @@
   },
   "homepage": {
     "version": "north-county-varsity.homepage.v1",
-    "generatedAt": "2026-12-12T11:53:09.894Z",
+    "generatedAt": "2026-12-12T17:37:02.636Z",
     "homepage": {
       "id": "1",
       "title": "North County Varsity",
@@ -173,7 +173,7 @@
   },
   "scheduleDisplay": {
     "version": "north-county-varsity.schedule-display.v2",
-    "generatedAt": "2026-12-12T11:53:10.797Z",
+    "generatedAt": "2026-12-12T17:37:04.557Z",
     "display": {
       "id": "1",
       "title": "North County Varsity Schedule Display",
@@ -363,13 +363,13 @@
               "opponent": "Oceanside",
               "site": "home",
               "venue": null,
-              "status": "scheduled",
-              "teamScore": null,
-              "opponentScore": null,
-              "scoreSource": null,
-              "scoreSourceUrl": null,
-              "scoreUpdatedAt": "2026-12-12T09:46:47.278Z",
-              "updatedAt": "2026-12-12T09:46:47.280Z"
+              "status": "final",
+              "teamScore": 80,
+              "opponentScore": 51,
+              "scoreSource": "maxpreps",
+              "scoreSourceUrl": "https://www.maxpreps.com/ca/oceanside/oceanside-pirates/basketball/schedule/",
+              "scoreUpdatedAt": "2026-12-12T17:32:38.816Z",
+              "updatedAt": "2026-12-12T17:32:38.895Z"
             },
             {
               "id": "cms-12",
@@ -1173,13 +1173,13 @@
               "opponent": "Elsinore",
               "site": "away",
               "venue": null,
-              "status": "scheduled",
-              "teamScore": null,
-              "opponentScore": null,
-              "scoreSource": null,
-              "scoreSourceUrl": null,
-              "scoreUpdatedAt": "2026-12-10T00:29:54.076Z",
-              "updatedAt": "2026-12-10T00:29:54.077Z"
+              "status": "final",
+              "teamScore": 38,
+              "opponentScore": 68,
+              "scoreSource": "maxpreps",
+              "scoreSourceUrl": "https://www.maxpreps.com/m/news/ekUN9i3dZ0uG0cXFf61VDA/basketball-recap-elsinore-piles-up-the-points-against-rancho-buena-vista.htm",
+              "scoreUpdatedAt": "2026-12-12T17:32:49.795Z",
+              "updatedAt": "2026-12-12T17:32:49.796Z"
             },
             {
               "id": "cms-207",
@@ -1965,13 +1965,13 @@
               "opponent": "Rancho Bernardo",
               "site": "home",
               "venue": null,
-              "status": "scheduled",
-              "teamScore": null,
-              "opponentScore": null,
-              "scoreSource": null,
-              "scoreSourceUrl": null,
-              "scoreUpdatedAt": "2026-12-10T02:01:00.669Z",
-              "updatedAt": "2026-12-10T02:01:00.674Z"
+              "status": "final",
+              "teamScore": 55,
+              "opponentScore": 50,
+              "scoreSource": "maxpreps",
+              "scoreSourceUrl": "https://www.maxpreps.com/ca/san-diego/torrey-pines-falcons/basketball/schedule/",
+              "scoreUpdatedAt": "2026-12-12T17:32:51.042Z",
+              "updatedAt": "2026-12-12T17:32:51.044Z"
             },
             {
               "id": "cms-235",
@@ -2548,13 +2548,13 @@
             "opponent": "Oceanside",
             "site": "home",
             "venue": null,
-            "status": "scheduled",
-            "teamScore": null,
-            "opponentScore": null,
-            "scoreSource": null,
-            "scoreSourceUrl": null,
-            "scoreUpdatedAt": "2026-12-12T09:46:47.278Z",
-            "updatedAt": "2026-12-12T09:46:47.280Z"
+            "status": "final",
+            "teamScore": 80,
+            "opponentScore": 51,
+            "scoreSource": "maxpreps",
+            "scoreSourceUrl": "https://www.maxpreps.com/ca/oceanside/oceanside-pirates/basketball/schedule/",
+            "scoreUpdatedAt": "2026-12-12T17:32:38.816Z",
+            "updatedAt": "2026-12-12T17:32:38.895Z"
           },
           {
             "id": "cms-12",
@@ -3748,13 +3748,13 @@
             "opponent": "Elsinore",
             "site": "away",
             "venue": null,
-            "status": "scheduled",
-            "teamScore": null,
-            "opponentScore": null,
-            "scoreSource": null,
-            "scoreSourceUrl": null,
-            "scoreUpdatedAt": "2026-12-10T00:29:54.076Z",
-            "updatedAt": "2026-12-10T00:29:54.077Z"
+            "status": "final",
+            "teamScore": 38,
+            "opponentScore": 68,
+            "scoreSource": "maxpreps",
+            "scoreSourceUrl": "https://www.maxpreps.com/m/news/ekUN9i3dZ0uG0cXFf61VDA/basketball-recap-elsinore-piles-up-the-points-against-rancho-buena-vista.htm",
+            "scoreUpdatedAt": "2026-12-12T17:32:49.795Z",
+            "updatedAt": "2026-12-12T17:32:49.796Z"
           },
           {
             "id": "cms-207",
@@ -4154,13 +4154,13 @@
             "opponent": "Rancho Bernardo",
             "site": "home",
             "venue": null,
-            "status": "scheduled",
-            "teamScore": null,
-            "opponentScore": null,
-            "scoreSource": null,
-            "scoreSourceUrl": null,
-            "scoreUpdatedAt": "2026-12-10T02:01:00.669Z",
-            "updatedAt": "2026-12-10T02:01:00.674Z"
+            "status": "final",
+            "teamScore": 55,
+            "opponentScore": 50,
+            "scoreSource": "maxpreps",
+            "scoreSourceUrl": "https://www.maxpreps.com/ca/san-diego/torrey-pines-falcons/basketball/schedule/",
+            "scoreUpdatedAt": "2026-12-12T17:32:51.042Z",
+            "updatedAt": "2026-12-12T17:32:51.044Z"
           },
           {
             "id": "cms-235",
