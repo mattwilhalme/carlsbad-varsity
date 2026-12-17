@@ -1,7 +1,7 @@
 {
   "articles": {
     "version": "north-county-varsity.articles.v1",
-    "generatedAt": "2026-12-17T16:31:59.292Z",
+    "generatedAt": "2026-12-17T20:48:05.915Z",
     "outsideCoverage": [
       {
         "id": "2",
@@ -147,7 +147,7 @@
   },
   "homepage": {
     "version": "north-county-varsity.homepage.v1",
-    "generatedAt": "2026-12-17T16:31:59.691Z",
+    "generatedAt": "2026-12-17T20:48:05.920Z",
     "homepage": {
       "id": "1",
       "title": "North County Varsity",
@@ -173,7 +173,7 @@
   },
   "scheduleDisplay": {
     "version": "north-county-varsity.schedule-display.v2",
-    "generatedAt": "2026-12-17T16:32:02.987Z",
+    "generatedAt": "2026-12-17T20:48:07.893Z",
     "display": {
       "id": "1",
       "title": "North County Varsity Schedule Display",
@@ -2037,13 +2037,13 @@
               "opponent": "Pacific Ridge",
               "site": "home",
               "venue": null,
-              "status": "scheduled",
-              "teamScore": null,
-              "opponentScore": null,
-              "scoreSource": null,
+              "status": "final",
+              "teamScore": 54,
+              "opponentScore": 59,
+              "scoreSource": "maxpreps",
               "scoreSourceUrl": null,
-              "scoreUpdatedAt": "2026-12-10T02:01:00.771Z",
-              "updatedAt": "2026-12-10T02:01:00.773Z"
+              "scoreUpdatedAt": "2026-12-17T16:34:14.275Z",
+              "updatedAt": "2026-12-17T16:34:14.281Z"
             },
             {
               "id": "cms-236",
@@ -4262,13 +4262,13 @@
             "opponent": "Pacific Ridge",
             "site": "home",
             "venue": null,
-            "status": "scheduled",
-            "teamScore": null,
-            "opponentScore": null,
-            "scoreSource": null,
+            "status": "final",
+            "teamScore": 54,
+            "opponentScore": 59,
+            "scoreSource": "maxpreps",
             "scoreSourceUrl": null,
-            "scoreUpdatedAt": "2026-12-10T02:01:00.771Z",
-            "updatedAt": "2026-12-10T02:01:00.773Z"
+            "scoreUpdatedAt": "2026-12-17T16:34:14.275Z",
+            "updatedAt": "2026-12-17T16:34:14.281Z"
           },
           {
             "id": "cms-236",
