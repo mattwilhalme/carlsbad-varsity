@@ -1,7 +1,7 @@
 {
   "articles": {
     "version": "north-county-varsity.articles.v1",
-    "generatedAt": "2026-12-19T17:36:18.189Z",
+    "generatedAt": "2026-12-19T17:43:26.968Z",
     "outsideCoverage": [
       {
         "id": "2",
@@ -147,7 +147,7 @@
   },
   "homepage": {
     "version": "north-county-varsity.homepage.v1",
-    "generatedAt": "2026-12-19T17:36:18.087Z",
+    "generatedAt": "2026-12-19T17:43:27.009Z",
     "homepage": {
       "id": "1",
       "title": "North County Varsity",
@@ -173,7 +173,7 @@
   },
   "scheduleDisplay": {
     "version": "north-county-varsity.schedule-display.v2",
-    "generatedAt": "2026-12-19T17:36:18.780Z",
+    "generatedAt": "2026-12-19T17:43:28.143Z",
     "display": {
       "id": "1",
       "title": "North County Varsity Schedule Display",
@@ -1121,11 +1121,11 @@
               "venue": null,
               "status": "final",
               "teamScore": 52,
-              "opponentScore": 67,
+              "opponentScore": 69,
               "scoreSource": "maxpreps",
-              "scoreSourceUrl": null,
-              "scoreUpdatedAt": "2026-12-10T00:35:20.982Z",
-              "updatedAt": "2026-12-10T00:35:20.983Z"
+              "scoreSourceUrl": "https://www.maxpreps.com/ca/vista/rancho-buena-vista-longhorns/basketball/schedule/",
+              "scoreUpdatedAt": "2026-12-19T17:41:53.663Z",
+              "updatedAt": "2026-12-19T17:41:53.665Z"
             },
             {
               "id": "cms-202",
@@ -1633,12 +1633,12 @@
               "site": "home",
               "venue": "La Costa Canyon HS",
               "status": "final",
-              "teamScore": 100,
+              "teamScore": 102,
               "opponentScore": 62,
               "scoreSource": "maxpreps",
-              "scoreSourceUrl": null,
-              "scoreUpdatedAt": "2026-12-11T18:56:20.640Z",
-              "updatedAt": "2026-12-11T18:56:20.646Z"
+              "scoreSourceUrl": "https://www.maxpreps.com/ca/carlsbad/la-costa-canyon-mavericks/basketball/schedule/",
+              "scoreUpdatedAt": "2026-12-19T17:41:42.454Z",
+              "updatedAt": "2026-12-19T17:41:42.465Z"
             },
             {
               "id": "cms-182",
@@ -3487,12 +3487,12 @@
             "site": "home",
             "venue": "La Costa Canyon HS",
             "status": "final",
-            "teamScore": 100,
+            "teamScore": 102,
             "opponentScore": 62,
             "scoreSource": "maxpreps",
-            "scoreSourceUrl": null,
-            "scoreUpdatedAt": "2026-12-11T18:56:20.640Z",
-            "updatedAt": "2026-12-11T18:56:20.646Z"
+            "scoreSourceUrl": "https://www.maxpreps.com/ca/carlsbad/la-costa-canyon-mavericks/basketball/schedule/",
+            "scoreUpdatedAt": "2026-12-19T17:41:42.454Z",
+            "updatedAt": "2026-12-19T17:41:42.465Z"
           },
           {
             "id": "cms-182",
@@ -3750,11 +3750,11 @@
             "venue": null,
             "status": "final",
             "teamScore": 52,
-            "opponentScore": 67,
+            "opponentScore": 69,
             "scoreSource": "maxpreps",
-            "scoreSourceUrl": null,
-            "scoreUpdatedAt": "2026-12-10T00:35:20.982Z",
-            "updatedAt": "2026-12-10T00:35:20.983Z"
+            "scoreSourceUrl": "https://www.maxpreps.com/ca/vista/rancho-buena-vista-longhorns/basketball/schedule/",
+            "scoreUpdatedAt": "2026-12-19T17:41:53.663Z",
+            "updatedAt": "2026-12-19T17:41:53.665Z"
           },
           {
             "id": "cms-202",
