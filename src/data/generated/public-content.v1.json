@@ -1,7 +1,7 @@
 {
   "articles": {
     "version": "north-county-varsity.articles.v1",
-    "generatedAt": "2026-12-19T13:11:49.415Z",
+    "generatedAt": "2026-12-19T17:29:27.686Z",
     "outsideCoverage": [
       {
         "id": "2",
@@ -147,7 +147,7 @@
   },
   "homepage": {
     "version": "north-county-varsity.homepage.v1",
-    "generatedAt": "2026-12-19T13:11:49.636Z",
+    "generatedAt": "2026-12-19T17:29:27.787Z",
     "homepage": {
       "id": "1",
       "title": "North County Varsity",
@@ -173,7 +173,7 @@
   },
   "scheduleDisplay": {
     "version": "north-county-varsity.schedule-display.v2",
-    "generatedAt": "2026-12-19T13:11:51.692Z",
+    "generatedAt": "2026-12-19T17:29:29.853Z",
     "display": {
       "id": "1",
       "title": "North County Varsity Schedule Display",
@@ -399,13 +399,13 @@
               "opponent": "Steele Canyon",
               "site": "away",
               "venue": null,
-              "status": "scheduled",
-              "teamScore": null,
-              "opponentScore": null,
-              "scoreSource": null,
+              "status": "final",
+              "teamScore": 65,
+              "opponentScore": 55,
+              "scoreSource": "maxpreps",
               "scoreSourceUrl": null,
-              "scoreUpdatedAt": "2026-12-19T12:31:06.236Z",
-              "updatedAt": "2026-12-19T12:31:06.238Z"
+              "scoreUpdatedAt": "2026-12-19T17:27:37.021Z",
+              "updatedAt": "2026-12-19T17:27:37.024Z"
             },
             {
               "id": "cms-14",
@@ -1236,42 +1236,6 @@
               "updatedAt": "2026-12-16T22:05:56.120Z"
             },
             {
-              "id": "cms-208",
-              "date": "2026-12-17",
-              "startsAt": "2026-12-18T03:00:00.000Z",
-              "timeTBD": false,
-              "eventTitle": null,
-              "leagueGame": false,
-              "opponent": "Linfield Christian",
-              "site": "home",
-              "venue": null,
-              "status": "scheduled",
-              "teamScore": null,
-              "opponentScore": null,
-              "scoreSource": null,
-              "scoreSourceUrl": null,
-              "scoreUpdatedAt": "2026-12-10T00:29:54.253Z",
-              "updatedAt": "2026-12-10T00:29:54.255Z"
-            },
-            {
-              "id": "cms-209",
-              "date": "2026-12-19",
-              "startsAt": "2026-12-19T18:30:00.000Z",
-              "timeTBD": false,
-              "eventTitle": "Tournament",
-              "leagueGame": false,
-              "opponent": "Canyon Hills",
-              "site": "away",
-              "venue": null,
-              "status": "scheduled",
-              "teamScore": null,
-              "opponentScore": null,
-              "scoreSource": null,
-              "scoreSourceUrl": null,
-              "scoreUpdatedAt": "2026-12-10T00:29:54.300Z",
-              "updatedAt": "2026-12-10T00:29:54.302Z"
-            },
-            {
               "id": "cms-212",
               "date": "2026-12-26",
               "startsAt": "2026-12-26T19:05:00.000Z",
@@ -2073,13 +2037,13 @@
               "opponent": "Mt. Carmel",
               "site": "away",
               "venue": null,
-              "status": "scheduled",
-              "teamScore": null,
-              "opponentScore": null,
-              "scoreSource": null,
+              "status": "final",
+              "teamScore": 86,
+              "opponentScore": 53,
+              "scoreSource": "maxpreps",
               "scoreSourceUrl": null,
-              "scoreUpdatedAt": "2026-12-10T02:01:00.820Z",
-              "updatedAt": "2026-12-10T02:01:00.824Z"
+              "scoreUpdatedAt": "2026-12-19T17:28:06.336Z",
+              "updatedAt": "2026-12-19T17:28:06.339Z"
             },
             {
               "id": "cms-237",
@@ -2656,13 +2620,13 @@
             "opponent": "Steele Canyon",
             "site": "away",
             "venue": null,
-            "status": "scheduled",
-            "teamScore": null,
-            "opponentScore": null,
-            "scoreSource": null,
+            "status": "final",
+            "teamScore": 65,
+            "opponentScore": 55,
+            "scoreSource": "maxpreps",
             "scoreSourceUrl": null,
-            "scoreUpdatedAt": "2026-12-19T12:31:06.236Z",
-            "updatedAt": "2026-12-19T12:31:06.238Z"
+            "scoreUpdatedAt": "2026-12-19T17:27:37.021Z",
+            "updatedAt": "2026-12-19T17:27:37.024Z"
           },
           {
             "id": "cms-14",
@@ -3901,42 +3865,6 @@
             "updatedAt": "2026-12-16T22:05:56.120Z"
           },
           {
-            "id": "cms-208",
-            "date": "2026-12-17",
-            "startsAt": "2026-12-18T03:00:00.000Z",
-            "timeTBD": false,
-            "eventTitle": null,
-            "leagueGame": false,
-            "opponent": "Linfield Christian",
-            "site": "home",
-            "venue": null,
-            "status": "scheduled",
-            "teamScore": null,
-            "opponentScore": null,
-            "scoreSource": null,
-            "scoreSourceUrl": null,
-            "scoreUpdatedAt": "2026-12-10T00:29:54.253Z",
-            "updatedAt": "2026-12-10T00:29:54.255Z"
-          },
-          {
-            "id": "cms-209",
-            "date": "2026-12-19",
-            "startsAt": "2026-12-19T18:30:00.000Z",
-            "timeTBD": false,
-            "eventTitle": "Tournament",
-            "leagueGame": false,
-            "opponent": "Canyon Hills",
-            "site": "away",
-            "venue": null,
-            "status": "scheduled",
-            "teamScore": null,
-            "opponentScore": null,
-            "scoreSource": null,
-            "scoreSourceUrl": null,
-            "scoreUpdatedAt": "2026-12-10T00:29:54.300Z",
-            "updatedAt": "2026-12-10T00:29:54.302Z"
-          },
-          {
             "id": "cms-212",
             "date": "2026-12-26",
             "startsAt": "2026-12-26T19:05:00.000Z",
@@ -4316,13 +4244,13 @@
             "opponent": "Mt. Carmel",
             "site": "away",
             "venue": null,
-            "status": "scheduled",
-            "teamScore": null,
-            "opponentScore": null,
-            "scoreSource": null,
+            "status": "final",
+            "teamScore": 86,
+            "opponentScore": 53,
+            "scoreSource": "maxpreps",
             "scoreSourceUrl": null,
-            "scoreUpdatedAt": "2026-12-10T02:01:00.820Z",
-            "updatedAt": "2026-12-10T02:01:00.824Z"
+            "scoreUpdatedAt": "2026-12-19T17:28:06.336Z",
+            "updatedAt": "2026-12-19T17:28:06.339Z"
           },
           {
             "id": "cms-237",
