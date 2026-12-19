@@ -1,7 +1,7 @@
 {
   "articles": {
     "version": "north-county-varsity.articles.v1",
-    "generatedAt": "2026-12-19T17:29:27.686Z",
+    "generatedAt": "2026-12-19T17:36:18.189Z",
     "outsideCoverage": [
       {
         "id": "2",
@@ -147,7 +147,7 @@
   },
   "homepage": {
     "version": "north-county-varsity.homepage.v1",
-    "generatedAt": "2026-12-19T17:29:27.787Z",
+    "generatedAt": "2026-12-19T17:36:18.087Z",
     "homepage": {
       "id": "1",
       "title": "North County Varsity",
@@ -173,7 +173,7 @@
   },
   "scheduleDisplay": {
     "version": "north-county-varsity.schedule-display.v2",
-    "generatedAt": "2026-12-19T17:29:29.853Z",
+    "generatedAt": "2026-12-19T17:36:18.780Z",
     "display": {
       "id": "1",
       "title": "North County Varsity Schedule Display",
@@ -400,12 +400,12 @@
               "site": "away",
               "venue": null,
               "status": "final",
-              "teamScore": 65,
-              "opponentScore": 55,
+              "teamScore": 55,
+              "opponentScore": 65,
               "scoreSource": "maxpreps",
               "scoreSourceUrl": null,
-              "scoreUpdatedAt": "2026-12-19T17:27:37.021Z",
-              "updatedAt": "2026-12-19T17:27:37.024Z"
+              "scoreUpdatedAt": "2026-12-19T17:34:55.818Z",
+              "updatedAt": "2026-12-19T17:34:55.820Z"
             },
             {
               "id": "cms-14",
@@ -2621,12 +2621,12 @@
             "site": "away",
             "venue": null,
             "status": "final",
-            "teamScore": 65,
-            "opponentScore": 55,
+            "teamScore": 55,
+            "opponentScore": 65,
             "scoreSource": "maxpreps",
             "scoreSourceUrl": null,
-            "scoreUpdatedAt": "2026-12-19T17:27:37.021Z",
-            "updatedAt": "2026-12-19T17:27:37.024Z"
+            "scoreUpdatedAt": "2026-12-19T17:34:55.818Z",
+            "updatedAt": "2026-12-19T17:34:55.820Z"
           },
           {
             "id": "cms-14",
