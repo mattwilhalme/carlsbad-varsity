@@ -1,8 +1,32 @@
 {
   "articles": {
     "version": "north-county-varsity.articles.v1",
-    "generatedAt": "2026-12-19T17:43:26.968Z",
+    "generatedAt": "2026-12-19T17:51:36.869Z",
     "outsideCoverage": [
+      {
+        "id": "4",
+        "url": "https://thecoastnews.com/rolf-leads-new-look-lancers-in-open-division-title-pursuit/",
+        "publisher": "The Coast News Group",
+        "headline": "Rolf leads new-look Lancers in Open Division title pursuit | The Coast News Group",
+        "summary": "With a young roster and a defense ahead of schedule, Carlsbad boys basketball coach Clark Allard is set on another Open Division title.",
+        "publishedAt": "2026-12-17T21:16:56.000Z",
+        "updatedAt": "2026-12-17T21:26:46.000Z",
+        "schoolSlugs": [
+          "carlsbad"
+        ]
+      },
+      {
+        "id": "3",
+        "url": "https://thecoastnews.com/la-costa-canyons-brady-berlucchi-reaches-1000-career-points/",
+        "publisher": "The Coast News Group",
+        "headline": "La Costa Canyon's Brady Berlucchi reaches 1,000 career points | The Coast News Group",
+        "summary": "La Costa Canyon senior Brady Berlucchi joined the Mavericks’ 1,000-point club without even knowing he was on the verge of the milestone.",
+        "publishedAt": "2026-12-17T20:54:19.000Z",
+        "updatedAt": "2026-12-17T21:27:43.000Z",
+        "schoolSlugs": [
+          "la-costa-canyon"
+        ]
+      },
       {
         "id": "2",
         "url": "https://www.sandiegouniontribune.com/2026/11/28/sage-creek-boys-rally-without-no-3-runner-wins-state-cross-country-championship/",
@@ -147,7 +171,7 @@
   },
   "homepage": {
     "version": "north-county-varsity.homepage.v1",
-    "generatedAt": "2026-12-19T17:43:27.009Z",
+    "generatedAt": "2026-12-19T17:51:36.809Z",
     "homepage": {
       "id": "1",
       "title": "North County Varsity",
@@ -173,7 +197,7 @@
   },
   "scheduleDisplay": {
     "version": "north-county-varsity.schedule-display.v2",
-    "generatedAt": "2026-12-19T17:43:28.143Z",
+    "generatedAt": "2026-12-19T17:51:38.712Z",
     "display": {
       "id": "1",
       "title": "North County Varsity Schedule Display",
