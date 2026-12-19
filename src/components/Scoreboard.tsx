@@ -121,23 +121,35 @@ export function Scoreboard({ entries, schools, teams, curatedScores, curatedSche
   const seasonStart = Number(today.slice(0, 4)) - (month >= 7 ? 0 : 1);
   const selectedSchool = schools.find((school) => school.slug === (fixedSchool || filters.school));
   const eligibleTeams = teams.filter((team) => filters.level === "All" || team.level === "Varsity");
-  const sports = new Map(eligibleTeams
+  const schoolSports = new Map(eligibleTeams
     .filter((team) => !selectedSchool || team.schoolSlug === selectedSchool.slug)
     .map((team) => [team.sportSlug, team.sportName]));
-  if (filters.sport && !sports.has(filters.sport)) {
+  if (filters.sport && !schoolSports.has(filters.sport)) {
     const sport = eligibleTeams.find((team) => team.sportSlug === filters.sport);
-    if (sport) sports.set(sport.sportSlug, sport.sportName);
+    if (sport) schoolSports.set(sport.sportSlug, sport.sportName);
   }
   const availableGames = entries.filter((entry) => entry.dataStatus === "verified" &&
     (filters.level === "All" || entry.team.level === "Varsity"));
   const schoolGames = availableGames.filter((entry) => !selectedSchool ||
     entry.team.schoolSlug === selectedSchool.slug || entry.opponentSchoolSlug === selectedSchool.slug);
-  const defaultGames = filters.sport && sports.has(filters.sport)
+  const defaultGames = filters.sport && schoolSports.has(filters.sport)
     ? schoolGames.filter((game) => game.team.sportSlug === filters.sport) : schoolGames;
   const view = filters.view ?? defaultScoreboardView(defaultGames, today, now);
+  const leagueTeams = teams.filter((team) => team.level === "Varsity" && team.league);
+  const leagues = [...new Set(leagueTeams.flatMap((team) => team.league ? [team.league] : []))].sort();
+  const latestLeague = availableGames.filter((entry) => finalScore(entry) && entry.team.level === "Varsity" && entry.team.league &&
+    (!filters.sport || entry.team.sportSlug === filters.sport) &&
+    (!selectedSchool || entry.team.schoolSlug === selectedSchool.slug))
+    .sort((a, b) => scoreUpdateTime(b) - scoreUpdateTime(a) || b.date.localeCompare(a.date))[0]?.team.league;
+  const schoolLeague = selectedSchool && leagueTeams.filter((team) => team.schoolSlug === selectedSchool.slug &&
+    (!filters.sport || team.sportSlug === filters.sport)).sort((a, b) => b.season.localeCompare(a.season))[0]?.league;
+  const league = leagues.includes(filters.league) ? filters.league : schoolLeague || latestLeague || leagues[0];
+  const leagueSportTeams = leagueTeams.filter((team) => team.league === league);
+  const sports = view === "Standings" ? new Map(leagueSportTeams.map((team) => [team.sportSlug, team.sportName])) : schoolSports;
   const latestSport = view === "Standings" && !sports.has(filters.sport)
-    ? schoolGames.filter((entry) => finalScore(entry) && sports.has(entry.team.sportSlug))
-      .sort((a, b) => scoreUpdateTime(b) - scoreUpdateTime(a) || b.date.localeCompare(a.date))[0]?.team.sportSlug
+    ? availableGames.filter((entry) => finalScore(entry) && entry.team.level === "Varsity" && entry.team.league === league && sports.has(entry.team.sportSlug))
+      .sort((a, b) => scoreUpdateTime(b) - scoreUpdateTime(a) || b.date.localeCompare(a.date))[0]?.team.sportSlug ??
+      [...leagueSportTeams].sort((a, b) => b.season.localeCompare(a.season))[0]?.sportSlug
     : undefined;
   const selectedSport = sports.has(filters.sport) ? filters.sport : latestSport ?? "";
   const eligibleGames = availableGames.filter((entry) => !selectedSport || entry.team.sportSlug === selectedSport);
@@ -162,14 +174,11 @@ export function Scoreboard({ entries, schools, teams, curatedScores, curatedSche
   const dateAnchor = selectedDate || defaultDate;
   const previous = dateAnchor && dates.findLast((date) => date < dateAnchor);
   const next = dateAnchor && dates.find((date) => date > dateAnchor);
-  const standingsTeams = eligibleTeams.filter((team) => team.sportSlug === selectedSport);
-  const relevantTeams = selectedSchool ? standingsTeams.filter((team) => team.schoolSlug === selectedSchool.slug) : standingsTeams;
-  const season = relevantTeams.map((team) => team.season).sort().at(-1);
-  const leagues = [...new Set(relevantTeams.filter((team) => team.season === season).flatMap((team) => team.league ? [team.league] : []))].sort();
-  const league = leagues.includes(filters.league) ? filters.league : leagues[0];
-  const standingsGames = eligibleGames.filter((entry) => entry.team.season === season && finalScore(entry));
+  const standingsTeams = leagueSportTeams.filter((team) => team.sportSlug === selectedSport);
+  const season = standingsTeams.map((team) => team.season).sort().at(-1);
+  const standingsGames = eligibleGames.filter((entry) => entry.team.league === league && entry.team.level === "Varsity" && entry.team.season === season && finalScore(entry));
   const standingsRows = view === "Standings" ? standingsTeams
-    .filter((team) => team.season === season && (!league || team.league === league))
+    .filter((team) => team.season === season)
     .map((team) => {
       const school = schools.find((item) => item.slug === team.schoolSlug);
       const related = standingsGames.filter((game) => game.team.id === team.id);
@@ -198,28 +207,27 @@ export function Scoreboard({ entries, schools, teams, curatedScores, curatedSche
           onClick={() => change({ view: tab, date: "", full: false })}>{tab}</button>)}
       </div>}
       <div className="scoreboard-filters">
-        {!fixedSchool && <label>School<select value={selectedSchool?.slug ?? ""} onChange={(event) => change({ school: event.target.value, league: "", date: "" })}>
+        {view === "Standings" ? <label>League<select value={league ?? ""} onChange={(event) => change({ view: "Standings", league: event.target.value, school: "", date: "" })}>
+          {!leagues.length && <option value="">No leagues available</option>}{leagues.map((item) => <option key={item} value={item}>{leagueDisplayName(item)}</option>)}
+        </select></label> : !fixedSchool && <label>School<select value={selectedSchool?.slug ?? ""} onChange={(event) => change({ school: event.target.value, league: "", date: "" })}>
           <option value="">All schools</option>{schools.map((school) => <option key={school.slug} value={school.slug}>{school.name}</option>)}
         </select></label>}
-        <label>Sport<select className="scoreboard-sport-select" value={selectedSport} onChange={(event) => change({ sport: event.target.value, league: "", date: "" })}>
-          <option value="">{view === "Standings" ? "Latest score update" : "All sports"}</option>{[...sports].sort((a, b) => {
-            const active = (slug: string) => eligibleTeams.some((team) => team.sportSlug === slug && Number(team.season.slice(0, 4)) === seasonStart && (!selectedSchool || team.schoolSlug === selectedSchool.slug));
+        <label>Sport<select className="scoreboard-sport-select" value={selectedSport} onChange={(event) => change({ sport: event.target.value, league: view === "Standings" ? league ?? "" : "", date: "" })}>
+          {view !== "Standings" ? <option value="">All sports</option> : !sports.size && <option value="">No sports available</option>}{[...sports].sort((a, b) => {
+            const active = (slug: string) => eligibleTeams.some((team) => team.sportSlug === slug && Number(team.season.slice(0, 4)) === seasonStart && (view === "Standings" ? team.league === league : !selectedSchool || team.schoolSlug === selectedSchool.slug));
             return Number(active(b[0])) - Number(active(a[0])) || a[1].localeCompare(b[1]);
           }).map(([slug, name]) => <option key={slug} value={slug}>{name}</option>)}
         </select></label>
       </div>
       </div>
-      {selectedSchool && !fixedSchool && <Link className="scoreboard-school-link" href={selectedSchool.href}>{selectedSchool.name} page ›</Link>}
-      {eligibleTeams.length !== teams.length || filters.level === "All" ? <label className="scoreboard-level">Level
+      {view !== "Standings" && selectedSchool && !fixedSchool && <Link className="scoreboard-school-link" href={selectedSchool.href}>{selectedSchool.name} page ›</Link>}
+      {view !== "Standings" && (eligibleTeams.length !== teams.length || filters.level === "All") ? <label className="scoreboard-level">Level
         <select value={filters.level} onChange={(event) => change({ level: event.target.value === "All" ? "All" : "Varsity", league: "", date: "" })}>
           <option>Varsity</option><option>All</option>
         </select></label> : null}
       {view === "Standings" ? <>
-        {leagues.length > 1 && <label className="scoreboard-level">League<select value={league} onChange={(event) => change({ league: event.target.value })}>
-          {leagues.map((item) => <option key={item} value={item}>{leagueDisplayName(item)}</option>)}
-        </select></label>}
-        {!selectedSport || filters.level === "All" || !standingsRows.length
-          ? <p className="scoreboard-empty" role="status">{!selectedSport ? "Choose a sport to see standings." : filters.level === "All" ? "Select Varsity to see varsity standings." : "No standings are available for this selection."}</p>
+        {!selectedSport || !standingsRows.length
+          ? <p className="scoreboard-empty" role="status">{!selectedSport ? "Choose a sport to see standings." : "No standings are available for this selection."}</p>
           : <>
           <div className="scoreboard-standings-heading" id="scoreboard-standings-heading">
             <div className="scoreboard-standings-title-line">
@@ -254,7 +262,7 @@ export function Scoreboard({ entries, schools, teams, curatedScores, curatedSche
             <p className="scoreboard-notice" role="status">No verified league finals yet.</p>}
           </div></>}
         {!expanded && <Link className="scoreboard-full" href={`/standings/?${filterSearch({
-          ...defaults, view: "Standings", school: selectedSchool?.slug ?? "", sport: selectedSport, league: league ?? "",
+          ...defaults, view: "Standings", sport: selectedSport, league: league ?? "",
         })}`}>Expand standings ›</Link>}
       </> : <>
         <div className="scoreboard-dates">
