@@ -1,7 +1,7 @@
 {
   "articles": {
     "version": "north-county-varsity.articles.v1",
-    "generatedAt": "2026-12-20T10:47:48.355Z",
+    "generatedAt": "2026-12-20T17:06:44.839Z",
     "outsideCoverage": [
       {
         "id": "4",
@@ -171,7 +171,7 @@
   },
   "homepage": {
     "version": "north-county-varsity.homepage.v1",
-    "generatedAt": "2026-12-20T10:47:49.256Z",
+    "generatedAt": "2026-12-20T17:06:45.316Z",
     "homepage": {
       "id": "1",
       "title": "North County Varsity",
@@ -197,7 +197,7 @@
   },
   "scheduleDisplay": {
     "version": "north-county-varsity.schedule-display.v2",
-    "generatedAt": "2026-12-20T10:47:52.576Z",
+    "generatedAt": "2026-12-20T17:06:48.044Z",
     "display": {
       "id": "1",
       "title": "North County Varsity Schedule Display",
@@ -828,13 +828,13 @@
               "opponent": "Poway",
               "site": "away",
               "venue": "Mira Mesa High School, 10510 Reagan Rd, San Diego, California, 92126",
-              "status": "scheduled",
-              "teamScore": null,
-              "opponentScore": null,
-              "scoreSource": null,
+              "status": "final",
+              "teamScore": 62,
+              "opponentScore": 34,
+              "scoreSource": "maxpreps",
               "scoreSourceUrl": null,
-              "scoreUpdatedAt": "2026-12-20T05:18:11.724Z",
-              "updatedAt": "2026-12-20T05:18:11.726Z"
+              "scoreUpdatedAt": "2026-12-20T17:03:55.492Z",
+              "updatedAt": "2026-12-20T17:03:55.496Z"
             },
             {
               "id": "cms-40",
@@ -1692,13 +1692,13 @@
               "opponent": "Santa Fe Christian",
               "site": "away",
               "venue": "Santa Fe Christian",
-              "status": "scheduled",
-              "teamScore": null,
-              "opponentScore": null,
-              "scoreSource": null,
+              "status": "final",
+              "teamScore": 85,
+              "opponentScore": 55,
+              "scoreSource": "maxpreps",
               "scoreSourceUrl": null,
-              "scoreUpdatedAt": "2026-12-09T16:50:19.347Z",
-              "updatedAt": "2026-12-09T16:50:19.348Z"
+              "scoreUpdatedAt": "2026-12-20T17:05:49.289Z",
+              "updatedAt": "2026-12-20T17:05:49.292Z"
             },
             {
               "id": "cms-189",
@@ -3105,13 +3105,13 @@
               "opponent": "Grossmont",
               "site": "home",
               "venue": null,
-              "status": "scheduled",
-              "teamScore": null,
-              "opponentScore": null,
-              "scoreSource": null,
+              "status": "final",
+              "teamScore": 49,
+              "opponentScore": 59,
+              "scoreSource": "maxpreps",
               "scoreSourceUrl": null,
-              "scoreUpdatedAt": "2026-12-19T19:40:23.785Z",
-              "updatedAt": "2026-12-19T19:40:23.786Z"
+              "scoreUpdatedAt": "2026-12-20T17:04:52.297Z",
+              "updatedAt": "2026-12-20T17:04:52.299Z"
             },
             {
               "id": "cms-383",
@@ -3615,16 +3615,16 @@
               "timeTBD": false,
               "eventTitle": null,
               "leagueGame": false,
-              "opponent": "Fallbrook",
+              "opponent": "San Juan Hills",
               "site": "away",
               "venue": null,
-              "status": "scheduled",
-              "teamScore": null,
-              "opponentScore": null,
-              "scoreSource": null,
+              "status": "final",
+              "teamScore": 30,
+              "opponentScore": 52,
+              "scoreSource": "maxpreps",
               "scoreSourceUrl": null,
-              "scoreUpdatedAt": "2026-12-19T19:33:28.005Z",
-              "updatedAt": "2026-12-19T19:33:28.007Z"
+              "scoreUpdatedAt": "2026-12-20T17:02:11.200Z",
+              "updatedAt": "2026-12-20T17:02:11.206Z"
             },
             {
               "id": "cms-303",
@@ -6086,13 +6086,13 @@
             "opponent": "Poway",
             "site": "away",
             "venue": "Mira Mesa High School, 10510 Reagan Rd, San Diego, California, 92126",
-            "status": "scheduled",
-            "teamScore": null,
-            "opponentScore": null,
-            "scoreSource": null,
+            "status": "final",
+            "teamScore": 62,
+            "opponentScore": 34,
+            "scoreSource": "maxpreps",
             "scoreSourceUrl": null,
-            "scoreUpdatedAt": "2026-12-20T05:18:11.724Z",
-            "updatedAt": "2026-12-20T05:18:11.726Z"
+            "scoreUpdatedAt": "2026-12-20T17:03:55.492Z",
+            "updatedAt": "2026-12-20T17:03:55.496Z"
           },
           {
             "id": "cms-40",
@@ -6546,13 +6546,13 @@
             "opponent": "Santa Fe Christian",
             "site": "away",
             "venue": "Santa Fe Christian",
-            "status": "scheduled",
-            "teamScore": null,
-            "opponentScore": null,
-            "scoreSource": null,
+            "status": "final",
+            "teamScore": 85,
+            "opponentScore": 55,
+            "scoreSource": "maxpreps",
             "scoreSourceUrl": null,
-            "scoreUpdatedAt": "2026-12-09T16:50:19.347Z",
-            "updatedAt": "2026-12-09T16:50:19.348Z"
+            "scoreUpdatedAt": "2026-12-20T17:05:49.289Z",
+            "updatedAt": "2026-12-20T17:05:49.292Z"
           },
           {
             "id": "cms-189",
@@ -8356,16 +8356,16 @@
             "timeTBD": false,
             "eventTitle": null,
             "leagueGame": false,
-            "opponent": "Fallbrook",
+            "opponent": "San Juan Hills",
             "site": "away",
             "venue": null,
-            "status": "scheduled",
-            "teamScore": null,
-            "opponentScore": null,
-            "scoreSource": null,
+            "status": "final",
+            "teamScore": 30,
+            "opponentScore": 52,
+            "scoreSource": "maxpreps",
             "scoreSourceUrl": null,
-            "scoreUpdatedAt": "2026-12-19T19:33:28.005Z",
-            "updatedAt": "2026-12-19T19:33:28.007Z"
+            "scoreUpdatedAt": "2026-12-20T17:02:11.200Z",
+            "updatedAt": "2026-12-20T17:02:11.206Z"
           },
           {
             "id": "cms-303",
@@ -10145,13 +10145,13 @@
             "opponent": "Grossmont",
             "site": "home",
             "venue": null,
-            "status": "scheduled",
-            "teamScore": null,
-            "opponentScore": null,
-            "scoreSource": null,
+            "status": "final",
+            "teamScore": 49,
+            "opponentScore": 59,
+            "scoreSource": "maxpreps",
             "scoreSourceUrl": null,
-            "scoreUpdatedAt": "2026-12-19T19:40:23.785Z",
-            "updatedAt": "2026-12-19T19:40:23.786Z"
+            "scoreUpdatedAt": "2026-12-20T17:04:52.297Z",
+            "updatedAt": "2026-12-20T17:04:52.299Z"
           },
           {
             "id": "cms-383",
