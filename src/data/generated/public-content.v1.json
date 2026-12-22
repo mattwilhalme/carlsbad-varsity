@@ -1,7 +1,7 @@
 {
   "articles": {
     "version": "north-county-varsity.articles.v1",
-    "generatedAt": "2026-12-22T16:42:38.706Z",
+    "generatedAt": "2026-12-22T18:32:59.643Z",
     "outsideCoverage": [
       {
         "id": "4",
@@ -171,7 +171,7 @@
   },
   "homepage": {
     "version": "north-county-varsity.homepage.v1",
-    "generatedAt": "2026-12-22T16:42:39.525Z",
+    "generatedAt": "2026-12-22T18:32:59.743Z",
     "homepage": {
       "id": "1",
       "title": "North County Varsity",
@@ -197,7 +197,7 @@
   },
   "scheduleDisplay": {
     "version": "north-county-varsity.schedule-display.v2",
-    "generatedAt": "2026-12-22T16:42:42.309Z",
+    "generatedAt": "2026-12-22T18:33:01.953Z",
     "display": {
       "id": "1",
       "title": "North County Varsity Schedule Display",
@@ -863,14 +863,14 @@
               "leagueGame": false,
               "opponent": "Douglas",
               "site": "home",
-              "venue": null,
+              "venue": "Carlsbad High School",
               "status": "scheduled",
               "teamScore": null,
               "opponentScore": null,
               "scoreSource": null,
               "scoreSourceUrl": null,
-              "scoreUpdatedAt": "2026-12-22T14:22:08.108Z",
-              "updatedAt": "2026-12-22T14:22:08.110Z"
+              "scoreUpdatedAt": "2026-12-22T18:22:50.105Z",
+              "updatedAt": "2026-12-22T18:22:50.108Z"
             },
             {
               "id": "cms-45",
@@ -1268,14 +1268,14 @@
               "leagueGame": false,
               "opponent": "Troy",
               "site": "home",
-              "venue": null,
+              "venue": "El Camino High School",
               "status": "scheduled",
               "teamScore": null,
               "opponentScore": null,
               "scoreSource": null,
               "scoreSourceUrl": null,
-              "scoreUpdatedAt": "2026-12-10T00:29:54.491Z",
-              "updatedAt": "2026-12-10T00:29:54.492Z"
+              "scoreUpdatedAt": "2026-12-22T18:22:35.792Z",
+              "updatedAt": "2026-12-22T18:22:35.795Z"
             },
             {
               "id": "cms-216",
@@ -1701,6 +1701,42 @@
               "updatedAt": "2026-12-20T17:05:49.292Z"
             },
             {
+              "id": "cms-184",
+              "date": "2026-12-23",
+              "startsAt": "2026-12-24T02:30:00.000Z",
+              "timeTBD": false,
+              "eventTitle": "TORREY PINES CLASSIC SHOWCASE",
+              "leagueGame": false,
+              "opponent": "St. Augustine",
+              "site": "neutral",
+              "venue": "Torrey Pines High School",
+              "status": "scheduled",
+              "teamScore": null,
+              "opponentScore": null,
+              "scoreSource": null,
+              "scoreSourceUrl": null,
+              "scoreUpdatedAt": "2026-12-22T18:21:36.019Z",
+              "updatedAt": "2026-12-22T18:21:36.022Z"
+            },
+            {
+              "id": "cms-185",
+              "date": "2026-12-26",
+              "startsAt": "2026-12-26T17:30:00.000Z",
+              "timeTBD": false,
+              "eventTitle": "TORREY PINES CLASSIC",
+              "leagueGame": false,
+              "opponent": "Verbum Dei Jesuit",
+              "site": "neutral",
+              "venue": "Torrey Pines High School",
+              "status": "scheduled",
+              "teamScore": null,
+              "opponentScore": null,
+              "scoreSource": null,
+              "scoreSourceUrl": null,
+              "scoreUpdatedAt": "2026-12-22T18:21:56.480Z",
+              "updatedAt": "2026-12-22T18:21:56.484Z"
+            },
+            {
               "id": "cms-189",
               "date": "2027-01-09",
               "startsAt": "2027-01-10T02:00:00.000Z",
@@ -2078,14 +2114,14 @@
               "leagueGame": false,
               "opponent": "Francis Parker",
               "site": "home",
-              "venue": null,
+              "venue": "Torrey Pines High School",
               "status": "scheduled",
               "teamScore": null,
               "opponentScore": null,
               "scoreSource": null,
               "scoreSourceUrl": null,
-              "scoreUpdatedAt": "2026-12-10T02:01:00.875Z",
-              "updatedAt": "2026-12-10T02:01:00.878Z"
+              "scoreUpdatedAt": "2026-12-22T18:22:18.880Z",
+              "updatedAt": "2026-12-22T18:22:18.884Z"
             },
             {
               "id": "cms-238",
@@ -2096,14 +2132,14 @@
               "leagueGame": false,
               "opponent": "Eastside Catholic",
               "site": "home",
-              "venue": null,
+              "venue": "Torrey Pines High School",
               "status": "scheduled",
               "teamScore": null,
               "opponentScore": null,
               "scoreSource": null,
               "scoreSourceUrl": null,
-              "scoreUpdatedAt": "2026-12-10T02:01:00.922Z",
-              "updatedAt": "2026-12-10T02:01:00.924Z"
+              "scoreUpdatedAt": "2026-12-22T18:22:28.230Z",
+              "updatedAt": "2026-12-22T18:22:28.243Z"
             },
             {
               "id": "cms-239",
@@ -3635,14 +3671,14 @@
               "leagueGame": false,
               "opponent": "Classical Academy",
               "site": "home",
-              "venue": null,
+              "venue": "El Camino High School",
               "status": "scheduled",
               "teamScore": null,
               "opponentScore": null,
               "scoreSource": null,
               "scoreSourceUrl": null,
-              "scoreUpdatedAt": "2026-12-19T18:30:22.953Z",
-              "updatedAt": "2026-12-19T18:30:22.954Z"
+              "scoreUpdatedAt": "2026-12-22T18:22:42.572Z",
+              "updatedAt": "2026-12-22T18:22:42.574Z"
             },
             {
               "id": "cms-307",
@@ -4041,13 +4077,13 @@
               "opponent": "Calexico",
               "site": "home",
               "venue": null,
-              "status": "scheduled",
-              "teamScore": null,
-              "opponentScore": null,
-              "scoreSource": null,
-              "scoreSourceUrl": null,
-              "scoreUpdatedAt": "2026-12-19T19:07:41.111Z",
-              "updatedAt": "2026-12-19T19:07:41.111Z"
+              "status": "final",
+              "teamScore": 61,
+              "opponentScore": 50,
+              "scoreSource": "maxpreps",
+              "scoreSourceUrl": "https://www.maxpreps.com/ca/basketball/game/calexico-vs-oceanside/12-19-2026/?c=a8617a43-4629-4fd5-b077-23268b2a8cf7",
+              "scoreUpdatedAt": "2026-12-22T18:20:30.745Z",
+              "updatedAt": "2026-12-22T18:20:30.752Z"
             },
             {
               "id": "cms-328",
@@ -6337,14 +6373,14 @@
             "leagueGame": false,
             "opponent": "Douglas",
             "site": "home",
-            "venue": null,
+            "venue": "Carlsbad High School",
             "status": "scheduled",
             "teamScore": null,
             "opponentScore": null,
             "scoreSource": null,
             "scoreSourceUrl": null,
-            "scoreUpdatedAt": "2026-12-22T14:22:08.108Z",
-            "updatedAt": "2026-12-22T14:22:08.110Z"
+            "scoreUpdatedAt": "2026-12-22T18:22:50.105Z",
+            "updatedAt": "2026-12-22T18:22:50.108Z"
           }
         ]
       },
@@ -6553,6 +6589,42 @@
             "scoreSourceUrl": null,
             "scoreUpdatedAt": "2026-12-20T17:05:49.289Z",
             "updatedAt": "2026-12-20T17:05:49.292Z"
+          },
+          {
+            "id": "cms-184",
+            "date": "2026-12-23",
+            "startsAt": "2026-12-24T02:30:00.000Z",
+            "timeTBD": false,
+            "eventTitle": "TORREY PINES CLASSIC SHOWCASE",
+            "leagueGame": false,
+            "opponent": "St. Augustine",
+            "site": "neutral",
+            "venue": "Torrey Pines High School",
+            "status": "scheduled",
+            "teamScore": null,
+            "opponentScore": null,
+            "scoreSource": null,
+            "scoreSourceUrl": null,
+            "scoreUpdatedAt": "2026-12-22T18:21:36.019Z",
+            "updatedAt": "2026-12-22T18:21:36.022Z"
+          },
+          {
+            "id": "cms-185",
+            "date": "2026-12-26",
+            "startsAt": "2026-12-26T17:30:00.000Z",
+            "timeTBD": false,
+            "eventTitle": "TORREY PINES CLASSIC",
+            "leagueGame": false,
+            "opponent": "Verbum Dei Jesuit",
+            "site": "neutral",
+            "venue": "Torrey Pines High School",
+            "status": "scheduled",
+            "teamScore": null,
+            "opponentScore": null,
+            "scoreSource": null,
+            "scoreSourceUrl": null,
+            "scoreUpdatedAt": "2026-12-22T18:21:56.480Z",
+            "updatedAt": "2026-12-22T18:21:56.484Z"
           },
           {
             "id": "cms-189",
@@ -6897,14 +6969,14 @@
             "leagueGame": false,
             "opponent": "Troy",
             "site": "home",
-            "venue": null,
+            "venue": "El Camino High School",
             "status": "scheduled",
             "teamScore": null,
             "opponentScore": null,
             "scoreSource": null,
             "scoreSourceUrl": null,
-            "scoreUpdatedAt": "2026-12-10T00:29:54.491Z",
-            "updatedAt": "2026-12-10T00:29:54.492Z"
+            "scoreUpdatedAt": "2026-12-22T18:22:35.792Z",
+            "updatedAt": "2026-12-22T18:22:35.795Z"
           },
           {
             "id": "cms-216",
@@ -7285,14 +7357,14 @@
             "leagueGame": false,
             "opponent": "Francis Parker",
             "site": "home",
-            "venue": null,
+            "venue": "Torrey Pines High School",
             "status": "scheduled",
             "teamScore": null,
             "opponentScore": null,
             "scoreSource": null,
             "scoreSourceUrl": null,
-            "scoreUpdatedAt": "2026-12-10T02:01:00.875Z",
-            "updatedAt": "2026-12-10T02:01:00.878Z"
+            "scoreUpdatedAt": "2026-12-22T18:22:18.880Z",
+            "updatedAt": "2026-12-22T18:22:18.884Z"
           },
           {
             "id": "cms-238",
@@ -7303,14 +7375,14 @@
             "leagueGame": false,
             "opponent": "Eastside Catholic",
             "site": "home",
-            "venue": null,
+            "venue": "Torrey Pines High School",
             "status": "scheduled",
             "teamScore": null,
             "opponentScore": null,
             "scoreSource": null,
             "scoreSourceUrl": null,
-            "scoreUpdatedAt": "2026-12-10T02:01:00.922Z",
-            "updatedAt": "2026-12-10T02:01:00.924Z"
+            "scoreUpdatedAt": "2026-12-22T18:22:28.230Z",
+            "updatedAt": "2026-12-22T18:22:28.243Z"
           },
           {
             "id": "cms-239",
@@ -8376,14 +8448,14 @@
             "leagueGame": false,
             "opponent": "Classical Academy",
             "site": "home",
-            "venue": null,
+            "venue": "El Camino High School",
             "status": "scheduled",
             "teamScore": null,
             "opponentScore": null,
             "scoreSource": null,
             "scoreSourceUrl": null,
-            "scoreUpdatedAt": "2026-12-19T18:30:22.953Z",
-            "updatedAt": "2026-12-19T18:30:22.954Z"
+            "scoreUpdatedAt": "2026-12-22T18:22:42.572Z",
+            "updatedAt": "2026-12-22T18:22:42.574Z"
           },
           {
             "id": "cms-307",
@@ -9171,13 +9243,13 @@
             "opponent": "Calexico",
             "site": "home",
             "venue": null,
-            "status": "scheduled",
-            "teamScore": null,
-            "opponentScore": null,
-            "scoreSource": null,
-            "scoreSourceUrl": null,
-            "scoreUpdatedAt": "2026-12-19T19:07:41.111Z",
-            "updatedAt": "2026-12-19T19:07:41.111Z"
+            "status": "final",
+            "teamScore": 61,
+            "opponentScore": 50,
+            "scoreSource": "maxpreps",
+            "scoreSourceUrl": "https://www.maxpreps.com/ca/basketball/game/calexico-vs-oceanside/12-19-2026/?c=a8617a43-4629-4fd5-b077-23268b2a8cf7",
+            "scoreUpdatedAt": "2026-12-22T18:20:30.745Z",
+            "updatedAt": "2026-12-22T18:20:30.752Z"
           },
           {
             "id": "cms-328",
