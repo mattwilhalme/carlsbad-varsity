@@ -1,7 +1,7 @@
 {
   "articles": {
     "version": "north-county-varsity.articles.v1",
-    "generatedAt": "2026-12-23T16:35:52.590Z",
+    "generatedAt": "2026-12-23T18:50:58.861Z",
     "outsideCoverage": [
       {
         "id": "4",
@@ -171,7 +171,7 @@
   },
   "homepage": {
     "version": "north-county-varsity.homepage.v1",
-    "generatedAt": "2026-12-23T16:35:52.929Z",
+    "generatedAt": "2026-12-23T18:50:58.802Z",
     "homepage": {
       "id": "1",
       "title": "North County Varsity",
@@ -197,7 +197,7 @@
   },
   "scheduleDisplay": {
     "version": "north-county-varsity.schedule-display.v2",
-    "generatedAt": "2026-12-23T16:35:56.298Z",
+    "generatedAt": "2026-12-23T18:51:01.007Z",
     "display": {
       "id": "1",
       "title": "North County Varsity Schedule Display",
@@ -441,13 +441,13 @@
               "opponent": "Tri City Christian",
               "site": "away",
               "venue": null,
-              "status": "scheduled",
-              "teamScore": null,
-              "opponentScore": null,
-              "scoreSource": null,
-              "scoreSourceUrl": null,
-              "scoreUpdatedAt": "2026-12-23T14:05:34.256Z",
-              "updatedAt": "2026-12-23T14:05:34.259Z"
+              "status": "final",
+              "teamScore": 55,
+              "opponentScore": 72,
+              "scoreSource": "staff",
+              "scoreSourceUrl": "https://www.si.com/high-school/stats/california/basketball/games/6848447-sage-creek-vs-tricity-christian",
+              "scoreUpdatedAt": "2026-12-23T18:48:48.903Z",
+              "updatedAt": "2026-12-23T18:48:48.905Z"
             },
             {
               "id": "cms-261",
@@ -846,13 +846,13 @@
               "opponent": "University City",
               "site": "away",
               "venue": "Mira Mesa High School, 10510 Reagan Rd, San Diego, California, 92126",
-              "status": "scheduled",
-              "teamScore": null,
-              "opponentScore": null,
-              "scoreSource": null,
-              "scoreSourceUrl": null,
-              "scoreUpdatedAt": "2026-12-23T14:06:00.173Z",
-              "updatedAt": "2026-12-23T14:06:00.174Z"
+              "status": "final",
+              "teamScore": 54,
+              "opponentScore": 56,
+              "scoreSource": "maxpreps",
+              "scoreSourceUrl": "https://www.maxpreps.com/ca/basketball/game/carlsbad-vs-university-city-san-diego/12-21-2026/?c=005ba580-26e7-416b-86bb-a19ca0f26d69",
+              "scoreUpdatedAt": "2026-12-23T18:48:45.202Z",
+              "updatedAt": "2026-12-23T18:48:45.205Z"
             },
             {
               "id": "cms-40",
@@ -3177,13 +3177,13 @@
               "opponent": "Scripps Ranch",
               "site": "home",
               "venue": null,
-              "status": "scheduled",
-              "teamScore": null,
-              "opponentScore": null,
-              "scoreSource": null,
-              "scoreSourceUrl": null,
-              "scoreUpdatedAt": "2026-12-19T19:40:23.829Z",
-              "updatedAt": "2026-12-19T19:40:23.831Z"
+              "status": "final",
+              "teamScore": 43,
+              "opponentScore": 63,
+              "scoreSource": "maxpreps",
+              "scoreSourceUrl": "https://www.maxpreps.com/ca/san-diego/scripps-ranch-falcons/basketball/schedule/",
+              "scoreUpdatedAt": "2026-12-23T18:48:41.501Z",
+              "updatedAt": "2026-12-23T18:48:41.508Z"
             },
             {
               "id": "cms-384",
@@ -4113,13 +4113,13 @@
               "opponent": "Tri-City Christian",
               "site": "home",
               "venue": null,
-              "status": "scheduled",
-              "teamScore": null,
-              "opponentScore": null,
-              "scoreSource": null,
-              "scoreSourceUrl": null,
-              "scoreUpdatedAt": "2026-12-19T19:07:41.372Z",
-              "updatedAt": "2026-12-19T19:07:41.464Z"
+              "status": "final",
+              "teamScore": 39,
+              "opponentScore": 58,
+              "scoreSource": "staff",
+              "scoreSourceUrl": "https://www.si.com/high-school/stats/california/basketball/games/7346314-tricity-christian-vs-oceanside",
+              "scoreUpdatedAt": "2026-12-23T18:48:37.659Z",
+              "updatedAt": "2026-12-23T18:48:37.665Z"
             },
             {
               "id": "cms-329",
@@ -4626,13 +4626,13 @@
               "opponent": "Maranatha Christian",
               "site": "away",
               "venue": null,
-              "status": "scheduled",
-              "teamScore": null,
-              "opponentScore": null,
-              "scoreSource": null,
-              "scoreSourceUrl": null,
-              "scoreUpdatedAt": "2026-12-19T19:28:51.053Z",
-              "updatedAt": "2026-12-19T19:28:51.055Z"
+              "status": "final",
+              "teamScore": 49,
+              "opponentScore": 47,
+              "scoreSource": "staff",
+              "scoreSourceUrl": "https://www.si.com/high-school/stats/california/basketball/games/6842423-san-dieguito-academy-vs-maranatha-christian",
+              "scoreUpdatedAt": "2026-12-23T18:48:57.004Z",
+              "updatedAt": "2026-12-23T18:48:57.005Z"
             },
             {
               "id": "cms-356",
@@ -5716,13 +5716,13 @@
             "opponent": "Tri City Christian",
             "site": "away",
             "venue": null,
-            "status": "scheduled",
-            "teamScore": null,
-            "opponentScore": null,
-            "scoreSource": null,
-            "scoreSourceUrl": null,
-            "scoreUpdatedAt": "2026-12-23T14:05:34.256Z",
-            "updatedAt": "2026-12-23T14:05:34.259Z"
+            "status": "final",
+            "teamScore": 55,
+            "opponentScore": 72,
+            "scoreSource": "staff",
+            "scoreSourceUrl": "https://www.si.com/high-school/stats/california/basketball/games/6848447-sage-creek-vs-tricity-christian",
+            "scoreUpdatedAt": "2026-12-23T18:48:48.903Z",
+            "updatedAt": "2026-12-23T18:48:48.905Z"
           },
           {
             "id": "cms-19",
@@ -6410,13 +6410,13 @@
             "opponent": "University City",
             "site": "away",
             "venue": "Mira Mesa High School, 10510 Reagan Rd, San Diego, California, 92126",
-            "status": "scheduled",
-            "teamScore": null,
-            "opponentScore": null,
-            "scoreSource": null,
-            "scoreSourceUrl": null,
-            "scoreUpdatedAt": "2026-12-23T14:06:00.173Z",
-            "updatedAt": "2026-12-23T14:06:00.174Z"
+            "status": "final",
+            "teamScore": 54,
+            "opponentScore": 56,
+            "scoreSource": "maxpreps",
+            "scoreSourceUrl": "https://www.maxpreps.com/ca/basketball/game/carlsbad-vs-university-city-san-diego/12-21-2026/?c=005ba580-26e7-416b-86bb-a19ca0f26d69",
+            "scoreUpdatedAt": "2026-12-23T18:48:45.202Z",
+            "updatedAt": "2026-12-23T18:48:45.205Z"
           }
         ]
       },
@@ -9297,13 +9297,13 @@
             "opponent": "Tri-City Christian",
             "site": "home",
             "venue": null,
-            "status": "scheduled",
-            "teamScore": null,
-            "opponentScore": null,
-            "scoreSource": null,
-            "scoreSourceUrl": null,
-            "scoreUpdatedAt": "2026-12-19T19:07:41.372Z",
-            "updatedAt": "2026-12-19T19:07:41.464Z"
+            "status": "final",
+            "teamScore": 39,
+            "opponentScore": 58,
+            "scoreSource": "staff",
+            "scoreSourceUrl": "https://www.si.com/high-school/stats/california/basketball/games/7346314-tricity-christian-vs-oceanside",
+            "scoreUpdatedAt": "2026-12-23T18:48:37.659Z",
+            "updatedAt": "2026-12-23T18:48:37.665Z"
           },
           {
             "id": "cms-329",
@@ -9793,13 +9793,13 @@
             "opponent": "Maranatha Christian",
             "site": "away",
             "venue": null,
-            "status": "scheduled",
-            "teamScore": null,
-            "opponentScore": null,
-            "scoreSource": null,
-            "scoreSourceUrl": null,
-            "scoreUpdatedAt": "2026-12-19T19:28:51.053Z",
-            "updatedAt": "2026-12-19T19:28:51.055Z"
+            "status": "final",
+            "teamScore": 49,
+            "opponentScore": 47,
+            "scoreSource": "staff",
+            "scoreSourceUrl": "https://www.si.com/high-school/stats/california/basketball/games/6842423-san-dieguito-academy-vs-maranatha-christian",
+            "scoreUpdatedAt": "2026-12-23T18:48:57.004Z",
+            "updatedAt": "2026-12-23T18:48:57.005Z"
           },
           {
             "id": "cms-356",
@@ -10271,13 +10271,13 @@
             "opponent": "Scripps Ranch",
             "site": "home",
             "venue": null,
-            "status": "scheduled",
-            "teamScore": null,
-            "opponentScore": null,
-            "scoreSource": null,
-            "scoreSourceUrl": null,
-            "scoreUpdatedAt": "2026-12-19T19:40:23.829Z",
-            "updatedAt": "2026-12-19T19:40:23.831Z"
+            "status": "final",
+            "teamScore": 43,
+            "opponentScore": 63,
+            "scoreSource": "maxpreps",
+            "scoreSourceUrl": "https://www.maxpreps.com/ca/san-diego/scripps-ranch-falcons/basketball/schedule/",
+            "scoreUpdatedAt": "2026-12-23T18:48:41.501Z",
+            "updatedAt": "2026-12-23T18:48:41.508Z"
           },
           {
             "id": "cms-384",
