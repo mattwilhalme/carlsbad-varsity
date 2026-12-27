@@ -1,7 +1,7 @@
 {
   "articles": {
     "version": "north-county-varsity.articles.v1",
-    "generatedAt": "2026-12-27T18:03:50.404Z",
+    "generatedAt": "2026-12-27T21:19:00.655Z",
     "outsideCoverage": [
       {
         "id": "4",
@@ -171,7 +171,7 @@
   },
   "homepage": {
     "version": "north-county-varsity.homepage.v1",
-    "generatedAt": "2026-12-27T18:03:50.602Z",
+    "generatedAt": "2026-12-27T21:19:00.479Z",
     "homepage": {
       "id": "1",
       "title": "North County Varsity",
@@ -197,7 +197,7 @@
   },
   "scheduleDisplay": {
     "version": "north-county-varsity.schedule-display.v2",
-    "generatedAt": "2026-12-27T18:03:53.863Z",
+    "generatedAt": "2026-12-27T21:19:03.572Z",
     "display": {
       "id": "1",
       "title": "North County Varsity Schedule Display",
@@ -459,13 +459,13 @@
               "opponent": "Doral Academy Red Rock",
               "site": "away",
               "venue": "La Jolla Country Day, 9490 Genesee Avenue, La Jolla, California, 92037",
-              "status": "scheduled",
-              "teamScore": null,
-              "opponentScore": null,
-              "scoreSource": null,
-              "scoreSourceUrl": null,
-              "scoreUpdatedAt": "2026-12-27T13:39:35.442Z",
-              "updatedAt": "2026-12-27T13:39:35.444Z"
+              "status": "final",
+              "teamScore": 60,
+              "opponentScore": 57,
+              "scoreSource": "maxpreps",
+              "scoreSourceUrl": "https://www.maxpreps.com/ca/association/cif-san-diego-section/basketball/scores/?date=12%2F26%2F2026",
+              "scoreUpdatedAt": "2026-12-27T21:16:40.494Z",
+              "updatedAt": "2026-12-27T21:16:40.499Z"
             },
             {
               "id": "cms-19",
@@ -900,13 +900,13 @@
               "opponent": "Douglas",
               "site": "home",
               "venue": "Carlsbad High School",
-              "status": "scheduled",
-              "teamScore": null,
-              "opponentScore": null,
-              "scoreSource": null,
-              "scoreSourceUrl": null,
-              "scoreUpdatedAt": "2026-12-27T13:40:02.153Z",
-              "updatedAt": "2026-12-27T13:40:02.154Z"
+              "status": "final",
+              "teamScore": 77,
+              "opponentScore": 41,
+              "scoreSource": "maxpreps",
+              "scoreSourceUrl": "https://www.maxpreps.com/ca/association/cif-san-diego-section/basketball/scores/?date=12%2F26%2F2026",
+              "scoreUpdatedAt": "2026-12-27T21:16:59.815Z",
+              "updatedAt": "2026-12-27T21:16:59.816Z"
             },
             {
               "id": "cms-45",
@@ -1305,13 +1305,13 @@
               "opponent": "Troy",
               "site": "home",
               "venue": "El Camino High School",
-              "status": "scheduled",
-              "teamScore": null,
-              "opponentScore": null,
-              "scoreSource": null,
-              "scoreSourceUrl": null,
-              "scoreUpdatedAt": "2026-12-22T18:22:35.792Z",
-              "updatedAt": "2026-12-22T18:22:35.795Z"
+              "status": "final",
+              "teamScore": 48,
+              "opponentScore": 51,
+              "scoreSource": "maxpreps",
+              "scoreSourceUrl": "https://www.maxpreps.com/ca/association/cif-san-diego-section/basketball/scores/?date=12%2F26%2F2026",
+              "scoreUpdatedAt": "2026-12-27T21:16:55.720Z",
+              "updatedAt": "2026-12-27T21:16:55.724Z"
             },
             {
               "id": "cms-216",
@@ -1764,13 +1764,13 @@
               "opponent": "Verbum Dei Jesuit",
               "site": "neutral",
               "venue": "Torrey Pines High School",
-              "status": "scheduled",
-              "teamScore": null,
-              "opponentScore": null,
-              "scoreSource": null,
-              "scoreSourceUrl": null,
-              "scoreUpdatedAt": "2026-12-22T18:21:56.480Z",
-              "updatedAt": "2026-12-22T18:21:56.484Z"
+              "status": "final",
+              "teamScore": 69,
+              "opponentScore": 77,
+              "scoreSource": "maxpreps",
+              "scoreSourceUrl": "https://www.maxpreps.com/ca/association/cif-san-diego-section/basketball/scores/?date=12%2F26%2F2026",
+              "scoreUpdatedAt": "2026-12-27T21:16:46.722Z",
+              "updatedAt": "2026-12-27T21:16:46.725Z"
             },
             {
               "id": "cms-189",
@@ -2169,13 +2169,13 @@
               "opponent": "Eastside Catholic",
               "site": "home",
               "venue": "Torrey Pines High School",
-              "status": "scheduled",
-              "teamScore": null,
-              "opponentScore": null,
-              "scoreSource": null,
-              "scoreSourceUrl": null,
-              "scoreUpdatedAt": "2026-12-22T18:22:28.230Z",
-              "updatedAt": "2026-12-22T18:22:28.243Z"
+              "status": "final",
+              "teamScore": 61,
+              "opponentScore": 55,
+              "scoreSource": "maxpreps",
+              "scoreSourceUrl": "https://www.maxpreps.com/ca/association/cif-san-diego-section/basketball/scores/?date=12%2F26%2F2026",
+              "scoreUpdatedAt": "2026-12-27T21:16:51.493Z",
+              "updatedAt": "2026-12-27T21:16:51.495Z"
             },
             {
               "id": "cms-239",
@@ -3213,13 +3213,13 @@
               "opponent": "Rancho Bernardo",
               "site": "home",
               "venue": null,
-              "status": "scheduled",
-              "teamScore": null,
-              "opponentScore": null,
-              "scoreSource": null,
-              "scoreSourceUrl": null,
-              "scoreUpdatedAt": "2026-12-19T19:40:23.874Z",
-              "updatedAt": "2026-12-19T19:40:23.876Z"
+              "status": "final",
+              "teamScore": 36,
+              "opponentScore": 89,
+              "scoreSource": "maxpreps",
+              "scoreSourceUrl": "https://www.maxpreps.com/ca/association/cif-san-diego-section/basketball/scores/?date=12%2F26%2F2026",
+              "scoreUpdatedAt": "2026-12-27T21:17:09.905Z",
+              "updatedAt": "2026-12-27T21:17:09.908Z"
             },
             {
               "id": "cms-385",
@@ -3708,13 +3708,13 @@
               "opponent": "Classical Academy",
               "site": "home",
               "venue": "El Camino High School",
-              "status": "scheduled",
-              "teamScore": null,
-              "opponentScore": null,
-              "scoreSource": null,
-              "scoreSourceUrl": null,
-              "scoreUpdatedAt": "2026-12-22T18:22:42.572Z",
-              "updatedAt": "2026-12-22T18:22:42.574Z"
+              "status": "final",
+              "teamScore": 53,
+              "opponentScore": 52,
+              "scoreSource": "maxpreps",
+              "scoreSourceUrl": "https://www.maxpreps.com/ca/association/cif-san-diego-section/basketball/scores/?date=12%2F26%2F2026",
+              "scoreUpdatedAt": "2026-12-27T21:17:03.749Z",
+              "updatedAt": "2026-12-27T21:17:03.750Z"
             },
             {
               "id": "cms-307",
@@ -6004,13 +6004,13 @@
             "opponent": "Doral Academy Red Rock",
             "site": "away",
             "venue": "La Jolla Country Day, 9490 Genesee Avenue, La Jolla, California, 92037",
-            "status": "scheduled",
-            "teamScore": null,
-            "opponentScore": null,
-            "scoreSource": null,
-            "scoreSourceUrl": null,
-            "scoreUpdatedAt": "2026-12-27T13:39:35.442Z",
-            "updatedAt": "2026-12-27T13:39:35.444Z"
+            "status": "final",
+            "teamScore": 60,
+            "opponentScore": 57,
+            "scoreSource": "maxpreps",
+            "scoreSourceUrl": "https://www.maxpreps.com/ca/association/cif-san-diego-section/basketball/scores/?date=12%2F26%2F2026",
+            "scoreUpdatedAt": "2026-12-27T21:16:40.494Z",
+            "updatedAt": "2026-12-27T21:16:40.499Z"
           }
         ]
       },
@@ -6410,13 +6410,13 @@
             "opponent": "Douglas",
             "site": "home",
             "venue": "Carlsbad High School",
-            "status": "scheduled",
-            "teamScore": null,
-            "opponentScore": null,
-            "scoreSource": null,
-            "scoreSourceUrl": null,
-            "scoreUpdatedAt": "2026-12-27T13:40:02.153Z",
-            "updatedAt": "2026-12-27T13:40:02.154Z"
+            "status": "final",
+            "teamScore": 77,
+            "opponentScore": 41,
+            "scoreSource": "maxpreps",
+            "scoreSourceUrl": "https://www.maxpreps.com/ca/association/cif-san-diego-section/basketball/scores/?date=12%2F26%2F2026",
+            "scoreUpdatedAt": "2026-12-27T21:16:59.815Z",
+            "updatedAt": "2026-12-27T21:16:59.816Z"
           },
           {
             "id": "cms-420",
@@ -6690,13 +6690,13 @@
             "opponent": "Verbum Dei Jesuit",
             "site": "neutral",
             "venue": "Torrey Pines High School",
-            "status": "scheduled",
-            "teamScore": null,
-            "opponentScore": null,
-            "scoreSource": null,
-            "scoreSourceUrl": null,
-            "scoreUpdatedAt": "2026-12-22T18:21:56.480Z",
-            "updatedAt": "2026-12-22T18:21:56.484Z"
+            "status": "final",
+            "teamScore": 69,
+            "opponentScore": 77,
+            "scoreSource": "maxpreps",
+            "scoreSourceUrl": "https://www.maxpreps.com/ca/association/cif-san-diego-section/basketball/scores/?date=12%2F26%2F2026",
+            "scoreUpdatedAt": "2026-12-27T21:16:46.722Z",
+            "updatedAt": "2026-12-27T21:16:46.725Z"
           },
           {
             "id": "cms-189",
@@ -7042,13 +7042,13 @@
             "opponent": "Troy",
             "site": "home",
             "venue": "El Camino High School",
-            "status": "scheduled",
-            "teamScore": null,
-            "opponentScore": null,
-            "scoreSource": null,
-            "scoreSourceUrl": null,
-            "scoreUpdatedAt": "2026-12-22T18:22:35.792Z",
-            "updatedAt": "2026-12-22T18:22:35.795Z"
+            "status": "final",
+            "teamScore": 48,
+            "opponentScore": 51,
+            "scoreSource": "maxpreps",
+            "scoreSourceUrl": "https://www.maxpreps.com/ca/association/cif-san-diego-section/basketball/scores/?date=12%2F26%2F2026",
+            "scoreUpdatedAt": "2026-12-27T21:16:55.720Z",
+            "updatedAt": "2026-12-27T21:16:55.724Z"
           },
           {
             "id": "cms-216",
@@ -7448,13 +7448,13 @@
             "opponent": "Eastside Catholic",
             "site": "home",
             "venue": "Torrey Pines High School",
-            "status": "scheduled",
-            "teamScore": null,
-            "opponentScore": null,
-            "scoreSource": null,
-            "scoreSourceUrl": null,
-            "scoreUpdatedAt": "2026-12-22T18:22:28.230Z",
-            "updatedAt": "2026-12-22T18:22:28.243Z"
+            "status": "final",
+            "teamScore": 61,
+            "opponentScore": 55,
+            "scoreSource": "maxpreps",
+            "scoreSourceUrl": "https://www.maxpreps.com/ca/association/cif-san-diego-section/basketball/scores/?date=12%2F26%2F2026",
+            "scoreUpdatedAt": "2026-12-27T21:16:51.493Z",
+            "updatedAt": "2026-12-27T21:16:51.495Z"
           },
           {
             "id": "cms-239",
@@ -8521,13 +8521,13 @@
             "opponent": "Classical Academy",
             "site": "home",
             "venue": "El Camino High School",
-            "status": "scheduled",
-            "teamScore": null,
-            "opponentScore": null,
-            "scoreSource": null,
-            "scoreSourceUrl": null,
-            "scoreUpdatedAt": "2026-12-22T18:22:42.572Z",
-            "updatedAt": "2026-12-22T18:22:42.574Z"
+            "status": "final",
+            "teamScore": 53,
+            "opponentScore": 52,
+            "scoreSource": "maxpreps",
+            "scoreSourceUrl": "https://www.maxpreps.com/ca/association/cif-san-diego-section/basketball/scores/?date=12%2F26%2F2026",
+            "scoreUpdatedAt": "2026-12-27T21:17:03.749Z",
+            "updatedAt": "2026-12-27T21:17:03.750Z"
           },
           {
             "id": "cms-307",
@@ -10325,13 +10325,13 @@
             "opponent": "Rancho Bernardo",
             "site": "home",
             "venue": null,
-            "status": "scheduled",
-            "teamScore": null,
-            "opponentScore": null,
-            "scoreSource": null,
-            "scoreSourceUrl": null,
-            "scoreUpdatedAt": "2026-12-19T19:40:23.874Z",
-            "updatedAt": "2026-12-19T19:40:23.876Z"
+            "status": "final",
+            "teamScore": 36,
+            "opponentScore": 89,
+            "scoreSource": "maxpreps",
+            "scoreSourceUrl": "https://www.maxpreps.com/ca/association/cif-san-diego-section/basketball/scores/?date=12%2F26%2F2026",
+            "scoreUpdatedAt": "2026-12-27T21:17:09.905Z",
+            "updatedAt": "2026-12-27T21:17:09.908Z"
           },
           {
             "id": "cms-385",
