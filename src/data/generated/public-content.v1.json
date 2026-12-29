@@ -1,7 +1,7 @@
 {
   "articles": {
     "version": "north-county-varsity.articles.v1",
-    "generatedAt": "2026-12-29T03:44:42.278Z",
+    "generatedAt": "2026-12-29T12:25:46.999Z",
     "outsideCoverage": [
       {
         "id": "4",
@@ -171,7 +171,7 @@
   },
   "homepage": {
     "version": "north-county-varsity.homepage.v1",
-    "generatedAt": "2026-12-29T03:44:42.498Z",
+    "generatedAt": "2026-12-29T12:25:47.974Z",
     "homepage": {
       "id": "1",
       "title": "North County Varsity",
@@ -197,7 +197,7 @@
   },
   "scheduleDisplay": {
     "version": "north-county-varsity.schedule-display.v2",
-    "generatedAt": "2026-12-29T03:44:46.921Z",
+    "generatedAt": "2026-12-29T12:25:51.909Z",
     "display": {
       "id": "1",
       "title": "North County Varsity Schedule Display",
@@ -248,8 +248,8 @@
               "opponentScore": 65,
               "scoreSource": "school",
               "scoreSourceUrl": null,
-              "scoreUpdatedAt": "2026-12-28T22:42:54.610Z",
-              "updatedAt": "2026-12-28T22:42:54.612Z"
+              "scoreUpdatedAt": "2026-12-29T07:24:52.141Z",
+              "updatedAt": "2026-12-29T07:24:52.144Z"
             },
             {
               "id": "cms-3",
@@ -266,8 +266,8 @@
               "opponentScore": 90,
               "scoreSource": "maxpreps",
               "scoreSourceUrl": null,
-              "scoreUpdatedAt": "2026-12-28T22:42:54.901Z",
-              "updatedAt": "2026-12-28T22:42:54.903Z"
+              "scoreUpdatedAt": "2026-12-29T07:24:52.440Z",
+              "updatedAt": "2026-12-29T07:24:52.442Z"
             },
             {
               "id": "cms-259",
@@ -320,8 +320,8 @@
               "opponentScore": 72,
               "scoreSource": "maxpreps",
               "scoreSourceUrl": null,
-              "scoreUpdatedAt": "2026-12-28T22:42:55.988Z",
-              "updatedAt": "2026-12-28T22:42:55.989Z"
+              "scoreUpdatedAt": "2026-12-29T07:24:53.303Z",
+              "updatedAt": "2026-12-29T07:24:53.304Z"
             },
             {
               "id": "cms-258",
@@ -338,8 +338,8 @@
               "opponentScore": 74,
               "scoreSource": "maxpreps",
               "scoreSourceUrl": null,
-              "scoreUpdatedAt": "2026-12-28T22:42:56.269Z",
-              "updatedAt": "2026-12-28T22:42:56.271Z"
+              "scoreUpdatedAt": "2026-12-29T07:24:53.828Z",
+              "updatedAt": "2026-12-29T07:24:53.829Z"
             },
             {
               "id": "cms-9",
@@ -356,8 +356,8 @@
               "opponentScore": 52,
               "scoreSource": "maxpreps",
               "scoreSourceUrl": null,
-              "scoreUpdatedAt": "2026-12-28T22:42:56.551Z",
-              "updatedAt": "2026-12-28T22:42:56.552Z"
+              "scoreUpdatedAt": "2026-12-29T07:24:54.243Z",
+              "updatedAt": "2026-12-29T07:24:54.245Z"
             },
             {
               "id": "cms-10",
@@ -374,8 +374,8 @@
               "opponentScore": 40,
               "scoreSource": "maxpreps",
               "scoreSourceUrl": null,
-              "scoreUpdatedAt": "2026-12-28T22:42:56.833Z",
-              "updatedAt": "2026-12-28T22:42:56.835Z"
+              "scoreUpdatedAt": "2026-12-29T07:24:54.614Z",
+              "updatedAt": "2026-12-29T07:24:54.615Z"
             },
             {
               "id": "cms-11",
@@ -392,8 +392,8 @@
               "opponentScore": 51,
               "scoreSource": "maxpreps",
               "scoreSourceUrl": "https://www.maxpreps.com/ca/oceanside/oceanside-pirates/basketball/schedule/",
-              "scoreUpdatedAt": "2026-12-28T22:42:57.125Z",
-              "updatedAt": "2026-12-28T22:42:57.126Z"
+              "scoreUpdatedAt": "2026-12-29T07:24:54.912Z",
+              "updatedAt": "2026-12-29T07:24:54.915Z"
             },
             {
               "id": "cms-12",
@@ -410,8 +410,8 @@
               "opponentScore": 58,
               "scoreSource": "maxpreps",
               "scoreSourceUrl": null,
-              "scoreUpdatedAt": "2026-12-28T22:42:57.405Z",
-              "updatedAt": "2026-12-28T22:42:57.407Z"
+              "scoreUpdatedAt": "2026-12-29T07:24:55.201Z",
+              "updatedAt": "2026-12-29T07:24:55.202Z"
             },
             {
               "id": "cms-13",
@@ -428,8 +428,8 @@
               "opponentScore": 65,
               "scoreSource": "maxpreps",
               "scoreSourceUrl": null,
-              "scoreUpdatedAt": "2026-12-28T22:42:57.709Z",
-              "updatedAt": "2026-12-28T22:42:57.710Z"
+              "scoreUpdatedAt": "2026-12-29T07:24:55.487Z",
+              "updatedAt": "2026-12-29T07:24:55.489Z"
             },
             {
               "id": "cms-14",
@@ -446,8 +446,8 @@
               "opponentScore": 72,
               "scoreSource": "staff",
               "scoreSourceUrl": "https://www.si.com/high-school/stats/california/basketball/games/6848447-sage-creek-vs-tricity-christian",
-              "scoreUpdatedAt": "2026-12-28T22:42:57.990Z",
-              "updatedAt": "2026-12-28T22:42:57.991Z"
+              "scoreUpdatedAt": "2026-12-29T07:24:55.775Z",
+              "updatedAt": "2026-12-29T07:24:55.777Z"
             },
             {
               "id": "cms-261",
@@ -464,8 +464,8 @@
               "opponentScore": 57,
               "scoreSource": "maxpreps",
               "scoreSourceUrl": "https://www.maxpreps.com/ca/association/cif-san-diego-section/basketball/scores/?date=12%2F26%2F2026",
-              "scoreUpdatedAt": "2026-12-28T22:42:58.270Z",
-              "updatedAt": "2026-12-28T22:42:58.272Z"
+              "scoreUpdatedAt": "2026-12-29T07:24:56.064Z",
+              "updatedAt": "2026-12-29T07:24:56.066Z"
             },
             {
               "id": "cms-19",
@@ -482,8 +482,8 @@
               "opponentScore": null,
               "scoreSource": null,
               "scoreSourceUrl": null,
-              "scoreUpdatedAt": "2026-12-28T22:42:59.327Z",
-              "updatedAt": "2026-12-28T22:42:59.328Z"
+              "scoreUpdatedAt": "2026-12-29T07:24:57.141Z",
+              "updatedAt": "2026-12-29T07:24:57.143Z"
             },
             {
               "id": "cms-20",
@@ -500,8 +500,8 @@
               "opponentScore": null,
               "scoreSource": null,
               "scoreSourceUrl": null,
-              "scoreUpdatedAt": "2026-12-28T22:42:59.586Z",
-              "updatedAt": "2026-12-28T22:42:59.588Z"
+              "scoreUpdatedAt": "2026-12-29T07:24:57.418Z",
+              "updatedAt": "2026-12-29T07:24:57.420Z"
             },
             {
               "id": "cms-21",
@@ -518,8 +518,8 @@
               "opponentScore": null,
               "scoreSource": null,
               "scoreSourceUrl": null,
-              "scoreUpdatedAt": "2026-12-28T22:42:59.872Z",
-              "updatedAt": "2026-12-28T22:42:59.873Z"
+              "scoreUpdatedAt": "2026-12-29T07:24:57.678Z",
+              "updatedAt": "2026-12-29T07:24:57.680Z"
             },
             {
               "id": "cms-22",
@@ -536,8 +536,8 @@
               "opponentScore": null,
               "scoreSource": null,
               "scoreSourceUrl": null,
-              "scoreUpdatedAt": "2026-12-28T22:43:00.132Z",
-              "updatedAt": "2026-12-28T22:43:00.133Z"
+              "scoreUpdatedAt": "2026-12-29T07:24:57.938Z",
+              "updatedAt": "2026-12-29T07:24:57.940Z"
             },
             {
               "id": "cms-23",
@@ -554,8 +554,8 @@
               "opponentScore": null,
               "scoreSource": null,
               "scoreSourceUrl": null,
-              "scoreUpdatedAt": "2026-12-28T22:43:00.563Z",
-              "updatedAt": "2026-12-28T22:43:00.564Z"
+              "scoreUpdatedAt": "2026-12-29T07:24:58.255Z",
+              "updatedAt": "2026-12-29T07:24:58.257Z"
             },
             {
               "id": "cms-24",
@@ -572,8 +572,8 @@
               "opponentScore": null,
               "scoreSource": null,
               "scoreSourceUrl": null,
-              "scoreUpdatedAt": "2026-12-28T22:43:00.820Z",
-              "updatedAt": "2026-12-28T22:43:00.822Z"
+              "scoreUpdatedAt": "2026-12-29T07:24:59.385Z",
+              "updatedAt": "2026-12-29T07:24:59.388Z"
             },
             {
               "id": "cms-25",
@@ -590,8 +590,8 @@
               "opponentScore": null,
               "scoreSource": null,
               "scoreSourceUrl": null,
-              "scoreUpdatedAt": "2026-12-28T22:43:01.078Z",
-              "updatedAt": "2026-12-28T22:43:01.080Z"
+              "scoreUpdatedAt": "2026-12-29T07:24:59.651Z",
+              "updatedAt": "2026-12-29T07:24:59.653Z"
             },
             {
               "id": "cms-26",
@@ -608,8 +608,8 @@
               "opponentScore": null,
               "scoreSource": null,
               "scoreSourceUrl": null,
-              "scoreUpdatedAt": "2026-12-28T22:43:01.334Z",
-              "updatedAt": "2026-12-28T22:43:01.336Z"
+              "scoreUpdatedAt": "2026-12-29T07:24:59.920Z",
+              "updatedAt": "2026-12-29T07:24:59.924Z"
             },
             {
               "id": "cms-27",
@@ -626,8 +626,8 @@
               "opponentScore": null,
               "scoreSource": null,
               "scoreSourceUrl": null,
-              "scoreUpdatedAt": "2026-12-28T22:43:01.592Z",
-              "updatedAt": "2026-12-28T22:43:01.594Z"
+              "scoreUpdatedAt": "2026-12-29T07:25:00.197Z",
+              "updatedAt": "2026-12-29T07:25:00.198Z"
             },
             {
               "id": "cms-28",
@@ -644,8 +644,8 @@
               "opponentScore": null,
               "scoreSource": null,
               "scoreSourceUrl": null,
-              "scoreUpdatedAt": "2026-12-28T22:43:01.851Z",
-              "updatedAt": "2026-12-28T22:43:01.853Z"
+              "scoreUpdatedAt": "2026-12-29T07:25:00.469Z",
+              "updatedAt": "2026-12-29T07:25:00.470Z"
             }
           ]
         },
@@ -689,8 +689,8 @@
               "opponentScore": 54,
               "scoreSource": "maxpreps",
               "scoreSourceUrl": null,
-              "scoreUpdatedAt": "2026-12-28T22:43:22.234Z",
-              "updatedAt": "2026-12-28T22:43:22.235Z"
+              "scoreUpdatedAt": "2026-12-29T07:25:20.106Z",
+              "updatedAt": "2026-12-29T07:25:20.108Z"
             },
             {
               "id": "cms-30",
@@ -707,8 +707,8 @@
               "opponentScore": 85,
               "scoreSource": "maxpreps",
               "scoreSourceUrl": null,
-              "scoreUpdatedAt": "2026-12-28T22:43:22.513Z",
-              "updatedAt": "2026-12-28T22:43:22.515Z"
+              "scoreUpdatedAt": "2026-12-29T07:25:20.386Z",
+              "updatedAt": "2026-12-29T07:25:20.389Z"
             },
             {
               "id": "cms-31",
@@ -725,8 +725,8 @@
               "opponentScore": 67,
               "scoreSource": "maxpreps",
               "scoreSourceUrl": null,
-              "scoreUpdatedAt": "2026-12-28T22:43:22.790Z",
-              "updatedAt": "2026-12-28T22:43:22.792Z"
+              "scoreUpdatedAt": "2026-12-29T07:25:20.668Z",
+              "updatedAt": "2026-12-29T07:25:20.670Z"
             },
             {
               "id": "cms-170",
@@ -743,8 +743,8 @@
               "opponentScore": 29,
               "scoreSource": "maxpreps",
               "scoreSourceUrl": null,
-              "scoreUpdatedAt": "2026-12-28T22:43:23.068Z",
-              "updatedAt": "2026-12-28T22:43:23.071Z"
+              "scoreUpdatedAt": "2026-12-29T07:25:20.958Z",
+              "updatedAt": "2026-12-29T07:25:20.961Z"
             },
             {
               "id": "cms-33",
@@ -761,8 +761,8 @@
               "opponentScore": 60,
               "scoreSource": "maxpreps",
               "scoreSourceUrl": null,
-              "scoreUpdatedAt": "2026-12-28T22:43:23.348Z",
-              "updatedAt": "2026-12-28T22:43:23.350Z"
+              "scoreUpdatedAt": "2026-12-29T07:25:21.250Z",
+              "updatedAt": "2026-12-29T07:25:21.252Z"
             },
             {
               "id": "cms-34",
@@ -779,8 +779,8 @@
               "opponentScore": 39,
               "scoreSource": "maxpreps",
               "scoreSourceUrl": null,
-              "scoreUpdatedAt": "2026-12-28T22:43:23.625Z",
-              "updatedAt": "2026-12-28T22:43:23.627Z"
+              "scoreUpdatedAt": "2026-12-29T07:25:21.539Z",
+              "updatedAt": "2026-12-29T07:25:21.543Z"
             },
             {
               "id": "cms-35",
@@ -797,8 +797,8 @@
               "opponentScore": 48,
               "scoreSource": "maxpreps",
               "scoreSourceUrl": null,
-              "scoreUpdatedAt": "2026-12-28T22:43:23.904Z",
-              "updatedAt": "2026-12-28T22:43:23.905Z"
+              "scoreUpdatedAt": "2026-12-29T07:25:21.829Z",
+              "updatedAt": "2026-12-29T07:25:21.832Z"
             },
             {
               "id": "cms-36",
@@ -815,8 +815,8 @@
               "opponentScore": 43,
               "scoreSource": "maxpreps",
               "scoreSourceUrl": null,
-              "scoreUpdatedAt": "2026-12-28T22:43:24.182Z",
-              "updatedAt": "2026-12-28T22:43:24.184Z"
+              "scoreUpdatedAt": "2026-12-29T07:25:22.122Z",
+              "updatedAt": "2026-12-29T07:25:22.127Z"
             },
             {
               "id": "cms-37",
@@ -833,8 +833,8 @@
               "opponentScore": 34,
               "scoreSource": "maxpreps",
               "scoreSourceUrl": null,
-              "scoreUpdatedAt": "2026-12-28T22:43:24.463Z",
-              "updatedAt": "2026-12-28T22:43:24.465Z"
+              "scoreUpdatedAt": "2026-12-29T07:25:22.414Z",
+              "updatedAt": "2026-12-29T07:25:22.417Z"
             },
             {
               "id": "cms-420",
@@ -851,8 +851,8 @@
               "opponentScore": 56,
               "scoreSource": "maxpreps",
               "scoreSourceUrl": "https://www.maxpreps.com/ca/basketball/game/carlsbad-vs-university-city-san-diego/12-21-2026/?c=005ba580-26e7-416b-86bb-a19ca0f26d69",
-              "scoreUpdatedAt": "2026-12-28T22:43:24.744Z",
-              "updatedAt": "2026-12-28T22:43:24.746Z"
+              "scoreUpdatedAt": "2026-12-29T07:25:22.702Z",
+              "updatedAt": "2026-12-29T07:25:22.704Z"
             },
             {
               "id": "cms-421",
@@ -869,8 +869,8 @@
               "opponentScore": 38,
               "scoreSource": "maxpreps",
               "scoreSourceUrl": "https://www.maxpreps.com/ca/basketball/game/carlsbad-vs-san-diego/12-22-2026/?c=20c79025-bffe-4e3b-8acb-3a49fc79d230&tab=Matchup",
-              "scoreUpdatedAt": "2026-12-28T22:43:25.024Z",
-              "updatedAt": "2026-12-28T22:43:25.027Z"
+              "scoreUpdatedAt": "2026-12-29T07:25:22.985Z",
+              "updatedAt": "2026-12-29T07:25:22.987Z"
             },
             {
               "id": "cms-40",
@@ -887,8 +887,8 @@
               "opponentScore": 50,
               "scoreSource": "maxpreps",
               "scoreSourceUrl": "https://www.maxpreps.com/ca/basketball/game/bonita-vista-chula-vista-vs-carlsbad/12-23-2026/?c=e0620fd0-8900-4001-a9d9-d79598c1dc4a",
-              "scoreUpdatedAt": "2026-12-28T22:43:25.457Z",
-              "updatedAt": "2026-12-28T22:43:25.459Z"
+              "scoreUpdatedAt": "2026-12-29T07:25:23.268Z",
+              "updatedAt": "2026-12-29T07:25:23.270Z"
             },
             {
               "id": "cms-172",
@@ -905,8 +905,44 @@
               "opponentScore": 41,
               "scoreSource": "maxpreps",
               "scoreSourceUrl": "https://www.maxpreps.com/ca/association/cif-san-diego-section/basketball/scores/?date=12%2F26%2F2026",
-              "scoreUpdatedAt": "2026-12-28T22:43:25.740Z",
-              "updatedAt": "2026-12-28T22:43:25.742Z"
+              "scoreUpdatedAt": "2026-12-29T07:25:23.649Z",
+              "updatedAt": "2026-12-29T07:25:23.651Z"
+            },
+            {
+              "id": "cms-422",
+              "date": "2026-12-28",
+              "startsAt": "2026-12-29T01:25:00.000Z",
+              "timeTBD": false,
+              "eventTitle": null,
+              "leagueGame": false,
+              "opponent": "Verrado",
+              "site": "home",
+              "venue": null,
+              "status": "scheduled",
+              "teamScore": null,
+              "opponentScore": null,
+              "scoreSource": null,
+              "scoreSourceUrl": null,
+              "scoreUpdatedAt": "2026-12-29T07:25:23.867Z",
+              "updatedAt": "2026-12-29T07:25:23.869Z"
+            },
+            {
+              "id": "cms-423",
+              "date": "2026-12-29",
+              "startsAt": "2026-12-30T03:00:00.000Z",
+              "timeTBD": false,
+              "eventTitle": null,
+              "leagueGame": false,
+              "opponent": "St. Anthony",
+              "site": "home",
+              "venue": null,
+              "status": "scheduled",
+              "teamScore": null,
+              "opponentScore": null,
+              "scoreSource": null,
+              "scoreSourceUrl": null,
+              "scoreUpdatedAt": "2026-12-29T07:25:24.189Z",
+              "updatedAt": "2026-12-29T07:25:24.222Z"
             },
             {
               "id": "cms-45",
@@ -923,8 +959,8 @@
               "opponentScore": null,
               "scoreSource": null,
               "scoreSourceUrl": null,
-              "scoreUpdatedAt": "2026-12-28T22:43:26.810Z",
-              "updatedAt": "2026-12-28T22:43:26.811Z"
+              "scoreUpdatedAt": "2026-12-29T07:25:24.768Z",
+              "updatedAt": "2026-12-29T07:25:24.771Z"
             },
             {
               "id": "cms-46",
@@ -941,8 +977,8 @@
               "opponentScore": null,
               "scoreSource": null,
               "scoreSourceUrl": null,
-              "scoreUpdatedAt": "2026-12-28T22:43:27.068Z",
-              "updatedAt": "2026-12-28T22:43:27.069Z"
+              "scoreUpdatedAt": "2026-12-29T07:25:25.033Z",
+              "updatedAt": "2026-12-29T07:25:25.035Z"
             },
             {
               "id": "cms-47",
@@ -959,8 +995,8 @@
               "opponentScore": null,
               "scoreSource": null,
               "scoreSourceUrl": null,
-              "scoreUpdatedAt": "2026-12-28T22:43:27.325Z",
-              "updatedAt": "2026-12-28T22:43:27.326Z"
+              "scoreUpdatedAt": "2026-12-29T07:25:25.293Z",
+              "updatedAt": "2026-12-29T07:25:25.295Z"
             },
             {
               "id": "cms-49",
@@ -977,8 +1013,8 @@
               "opponentScore": null,
               "scoreSource": null,
               "scoreSourceUrl": null,
-              "scoreUpdatedAt": "2026-12-28T22:43:27.840Z",
-              "updatedAt": "2026-12-28T22:43:27.841Z"
+              "scoreUpdatedAt": "2026-12-29T07:25:25.812Z",
+              "updatedAt": "2026-12-29T07:25:25.813Z"
             },
             {
               "id": "cms-50",
@@ -995,8 +1031,8 @@
               "opponentScore": null,
               "scoreSource": null,
               "scoreSourceUrl": null,
-              "scoreUpdatedAt": "2026-12-28T22:43:28.097Z",
-              "updatedAt": "2026-12-28T22:43:28.098Z"
+              "scoreUpdatedAt": "2026-12-29T07:25:26.071Z",
+              "updatedAt": "2026-12-29T07:25:26.073Z"
             },
             {
               "id": "cms-51",
@@ -1013,8 +1049,8 @@
               "opponentScore": null,
               "scoreSource": null,
               "scoreSourceUrl": null,
-              "scoreUpdatedAt": "2026-12-28T22:43:28.355Z",
-              "updatedAt": "2026-12-28T22:43:28.356Z"
+              "scoreUpdatedAt": "2026-12-29T07:25:26.330Z",
+              "updatedAt": "2026-12-29T07:25:26.332Z"
             },
             {
               "id": "cms-52",
@@ -1031,8 +1067,8 @@
               "opponentScore": null,
               "scoreSource": null,
               "scoreSourceUrl": null,
-              "scoreUpdatedAt": "2026-12-28T22:43:28.613Z",
-              "updatedAt": "2026-12-28T22:43:28.614Z"
+              "scoreUpdatedAt": "2026-12-29T07:25:26.590Z",
+              "updatedAt": "2026-12-29T07:25:26.591Z"
             },
             {
               "id": "cms-53",
@@ -1049,8 +1085,8 @@
               "opponentScore": null,
               "scoreSource": null,
               "scoreSourceUrl": null,
-              "scoreUpdatedAt": "2026-12-28T22:43:28.873Z",
-              "updatedAt": "2026-12-28T22:43:28.875Z"
+              "scoreUpdatedAt": "2026-12-29T07:25:26.848Z",
+              "updatedAt": "2026-12-29T07:25:26.849Z"
             },
             {
               "id": "cms-54",
@@ -1067,8 +1103,8 @@
               "opponentScore": null,
               "scoreSource": null,
               "scoreSourceUrl": null,
-              "scoreUpdatedAt": "2026-12-28T22:43:29.148Z",
-              "updatedAt": "2026-12-28T22:43:29.150Z"
+              "scoreUpdatedAt": "2026-12-29T07:25:27.106Z",
+              "updatedAt": "2026-12-29T07:25:27.108Z"
             },
             {
               "id": "cms-55",
@@ -1085,8 +1121,8 @@
               "opponentScore": null,
               "scoreSource": null,
               "scoreSourceUrl": null,
-              "scoreUpdatedAt": "2026-12-28T22:43:29.407Z",
-              "updatedAt": "2026-12-28T22:43:29.407Z"
+              "scoreUpdatedAt": "2026-12-29T07:25:27.367Z",
+              "updatedAt": "2026-12-29T07:25:27.369Z"
             },
             {
               "id": "cms-56",
@@ -1103,8 +1139,8 @@
               "opponentScore": null,
               "scoreSource": null,
               "scoreSourceUrl": null,
-              "scoreUpdatedAt": "2026-12-28T22:43:29.663Z",
-              "updatedAt": "2026-12-28T22:43:29.664Z"
+              "scoreUpdatedAt": "2026-12-29T07:25:27.629Z",
+              "updatedAt": "2026-12-29T07:25:27.631Z"
             }
           ]
         },
@@ -5613,8 +5649,8 @@
             "opponentScore": 65,
             "scoreSource": "school",
             "scoreSourceUrl": null,
-            "scoreUpdatedAt": "2026-12-28T22:42:54.610Z",
-            "updatedAt": "2026-12-28T22:42:54.612Z"
+            "scoreUpdatedAt": "2026-12-29T07:24:52.141Z",
+            "updatedAt": "2026-12-29T07:24:52.144Z"
           },
           {
             "id": "cms-3",
@@ -5631,8 +5667,8 @@
             "opponentScore": 90,
             "scoreSource": "maxpreps",
             "scoreSourceUrl": null,
-            "scoreUpdatedAt": "2026-12-28T22:42:54.901Z",
-            "updatedAt": "2026-12-28T22:42:54.903Z"
+            "scoreUpdatedAt": "2026-12-29T07:24:52.440Z",
+            "updatedAt": "2026-12-29T07:24:52.442Z"
           },
           {
             "id": "cms-9",
@@ -5649,8 +5685,8 @@
             "opponentScore": 52,
             "scoreSource": "maxpreps",
             "scoreSourceUrl": null,
-            "scoreUpdatedAt": "2026-12-28T22:42:56.551Z",
-            "updatedAt": "2026-12-28T22:42:56.552Z"
+            "scoreUpdatedAt": "2026-12-29T07:24:54.243Z",
+            "updatedAt": "2026-12-29T07:24:54.245Z"
           },
           {
             "id": "cms-10",
@@ -5667,8 +5703,8 @@
             "opponentScore": 40,
             "scoreSource": "maxpreps",
             "scoreSourceUrl": null,
-            "scoreUpdatedAt": "2026-12-28T22:42:56.833Z",
-            "updatedAt": "2026-12-28T22:42:56.835Z"
+            "scoreUpdatedAt": "2026-12-29T07:24:54.614Z",
+            "updatedAt": "2026-12-29T07:24:54.615Z"
           },
           {
             "id": "cms-11",
@@ -5685,8 +5721,8 @@
             "opponentScore": 51,
             "scoreSource": "maxpreps",
             "scoreSourceUrl": "https://www.maxpreps.com/ca/oceanside/oceanside-pirates/basketball/schedule/",
-            "scoreUpdatedAt": "2026-12-28T22:42:57.125Z",
-            "updatedAt": "2026-12-28T22:42:57.126Z"
+            "scoreUpdatedAt": "2026-12-29T07:24:54.912Z",
+            "updatedAt": "2026-12-29T07:24:54.915Z"
           },
           {
             "id": "cms-12",
@@ -5703,8 +5739,8 @@
             "opponentScore": 58,
             "scoreSource": "maxpreps",
             "scoreSourceUrl": null,
-            "scoreUpdatedAt": "2026-12-28T22:42:57.405Z",
-            "updatedAt": "2026-12-28T22:42:57.407Z"
+            "scoreUpdatedAt": "2026-12-29T07:24:55.201Z",
+            "updatedAt": "2026-12-29T07:24:55.202Z"
           },
           {
             "id": "cms-13",
@@ -5721,8 +5757,8 @@
             "opponentScore": 65,
             "scoreSource": "maxpreps",
             "scoreSourceUrl": null,
-            "scoreUpdatedAt": "2026-12-28T22:42:57.709Z",
-            "updatedAt": "2026-12-28T22:42:57.710Z"
+            "scoreUpdatedAt": "2026-12-29T07:24:55.487Z",
+            "updatedAt": "2026-12-29T07:24:55.489Z"
           },
           {
             "id": "cms-14",
@@ -5739,8 +5775,8 @@
             "opponentScore": 72,
             "scoreSource": "staff",
             "scoreSourceUrl": "https://www.si.com/high-school/stats/california/basketball/games/6848447-sage-creek-vs-tricity-christian",
-            "scoreUpdatedAt": "2026-12-28T22:42:57.990Z",
-            "updatedAt": "2026-12-28T22:42:57.991Z"
+            "scoreUpdatedAt": "2026-12-29T07:24:55.775Z",
+            "updatedAt": "2026-12-29T07:24:55.777Z"
           },
           {
             "id": "cms-19",
@@ -5757,8 +5793,8 @@
             "opponentScore": null,
             "scoreSource": null,
             "scoreSourceUrl": null,
-            "scoreUpdatedAt": "2026-12-28T22:42:59.327Z",
-            "updatedAt": "2026-12-28T22:42:59.328Z"
+            "scoreUpdatedAt": "2026-12-29T07:24:57.141Z",
+            "updatedAt": "2026-12-29T07:24:57.143Z"
           },
           {
             "id": "cms-20",
@@ -5775,8 +5811,8 @@
             "opponentScore": null,
             "scoreSource": null,
             "scoreSourceUrl": null,
-            "scoreUpdatedAt": "2026-12-28T22:42:59.586Z",
-            "updatedAt": "2026-12-28T22:42:59.588Z"
+            "scoreUpdatedAt": "2026-12-29T07:24:57.418Z",
+            "updatedAt": "2026-12-29T07:24:57.420Z"
           },
           {
             "id": "cms-21",
@@ -5793,8 +5829,8 @@
             "opponentScore": null,
             "scoreSource": null,
             "scoreSourceUrl": null,
-            "scoreUpdatedAt": "2026-12-28T22:42:59.872Z",
-            "updatedAt": "2026-12-28T22:42:59.873Z"
+            "scoreUpdatedAt": "2026-12-29T07:24:57.678Z",
+            "updatedAt": "2026-12-29T07:24:57.680Z"
           },
           {
             "id": "cms-22",
@@ -5811,8 +5847,8 @@
             "opponentScore": null,
             "scoreSource": null,
             "scoreSourceUrl": null,
-            "scoreUpdatedAt": "2026-12-28T22:43:00.132Z",
-            "updatedAt": "2026-12-28T22:43:00.133Z"
+            "scoreUpdatedAt": "2026-12-29T07:24:57.938Z",
+            "updatedAt": "2026-12-29T07:24:57.940Z"
           },
           {
             "id": "cms-23",
@@ -5829,8 +5865,8 @@
             "opponentScore": null,
             "scoreSource": null,
             "scoreSourceUrl": null,
-            "scoreUpdatedAt": "2026-12-28T22:43:00.563Z",
-            "updatedAt": "2026-12-28T22:43:00.564Z"
+            "scoreUpdatedAt": "2026-12-29T07:24:58.255Z",
+            "updatedAt": "2026-12-29T07:24:58.257Z"
           },
           {
             "id": "cms-24",
@@ -5847,8 +5883,8 @@
             "opponentScore": null,
             "scoreSource": null,
             "scoreSourceUrl": null,
-            "scoreUpdatedAt": "2026-12-28T22:43:00.820Z",
-            "updatedAt": "2026-12-28T22:43:00.822Z"
+            "scoreUpdatedAt": "2026-12-29T07:24:59.385Z",
+            "updatedAt": "2026-12-29T07:24:59.388Z"
           },
           {
             "id": "cms-25",
@@ -5865,8 +5901,8 @@
             "opponentScore": null,
             "scoreSource": null,
             "scoreSourceUrl": null,
-            "scoreUpdatedAt": "2026-12-28T22:43:01.078Z",
-            "updatedAt": "2026-12-28T22:43:01.080Z"
+            "scoreUpdatedAt": "2026-12-29T07:24:59.651Z",
+            "updatedAt": "2026-12-29T07:24:59.653Z"
           },
           {
             "id": "cms-26",
@@ -5883,8 +5919,8 @@
             "opponentScore": null,
             "scoreSource": null,
             "scoreSourceUrl": null,
-            "scoreUpdatedAt": "2026-12-28T22:43:01.334Z",
-            "updatedAt": "2026-12-28T22:43:01.336Z"
+            "scoreUpdatedAt": "2026-12-29T07:24:59.920Z",
+            "updatedAt": "2026-12-29T07:24:59.924Z"
           },
           {
             "id": "cms-27",
@@ -5901,8 +5937,8 @@
             "opponentScore": null,
             "scoreSource": null,
             "scoreSourceUrl": null,
-            "scoreUpdatedAt": "2026-12-28T22:43:01.592Z",
-            "updatedAt": "2026-12-28T22:43:01.594Z"
+            "scoreUpdatedAt": "2026-12-29T07:25:00.197Z",
+            "updatedAt": "2026-12-29T07:25:00.198Z"
           },
           {
             "id": "cms-28",
@@ -5919,8 +5955,8 @@
             "opponentScore": null,
             "scoreSource": null,
             "scoreSourceUrl": null,
-            "scoreUpdatedAt": "2026-12-28T22:43:01.851Z",
-            "updatedAt": "2026-12-28T22:43:01.853Z"
+            "scoreUpdatedAt": "2026-12-29T07:25:00.469Z",
+            "updatedAt": "2026-12-29T07:25:00.470Z"
           },
           {
             "id": "cms-169",
@@ -5955,8 +5991,8 @@
             "opponentScore": 72,
             "scoreSource": "maxpreps",
             "scoreSourceUrl": null,
-            "scoreUpdatedAt": "2026-12-28T22:42:55.988Z",
-            "updatedAt": "2026-12-28T22:42:55.989Z"
+            "scoreUpdatedAt": "2026-12-29T07:24:53.303Z",
+            "updatedAt": "2026-12-29T07:24:53.304Z"
           },
           {
             "id": "cms-258",
@@ -5973,8 +6009,8 @@
             "opponentScore": 74,
             "scoreSource": "maxpreps",
             "scoreSourceUrl": null,
-            "scoreUpdatedAt": "2026-12-28T22:42:56.269Z",
-            "updatedAt": "2026-12-28T22:42:56.271Z"
+            "scoreUpdatedAt": "2026-12-29T07:24:53.828Z",
+            "updatedAt": "2026-12-29T07:24:53.829Z"
           },
           {
             "id": "cms-259",
@@ -6009,8 +6045,8 @@
             "opponentScore": 57,
             "scoreSource": "maxpreps",
             "scoreSourceUrl": "https://www.maxpreps.com/ca/association/cif-san-diego-section/basketball/scores/?date=12%2F26%2F2026",
-            "scoreUpdatedAt": "2026-12-28T22:42:58.270Z",
-            "updatedAt": "2026-12-28T22:42:58.272Z"
+            "scoreUpdatedAt": "2026-12-29T07:24:56.064Z",
+            "updatedAt": "2026-12-29T07:24:56.066Z"
           }
         ]
       },
@@ -6037,8 +6073,8 @@
             "opponentScore": 54,
             "scoreSource": "maxpreps",
             "scoreSourceUrl": null,
-            "scoreUpdatedAt": "2026-12-28T22:43:22.234Z",
-            "updatedAt": "2026-12-28T22:43:22.235Z"
+            "scoreUpdatedAt": "2026-12-29T07:25:20.106Z",
+            "updatedAt": "2026-12-29T07:25:20.108Z"
           },
           {
             "id": "cms-30",
@@ -6055,8 +6091,8 @@
             "opponentScore": 85,
             "scoreSource": "maxpreps",
             "scoreSourceUrl": null,
-            "scoreUpdatedAt": "2026-12-28T22:43:22.513Z",
-            "updatedAt": "2026-12-28T22:43:22.515Z"
+            "scoreUpdatedAt": "2026-12-29T07:25:20.386Z",
+            "updatedAt": "2026-12-29T07:25:20.389Z"
           },
           {
             "id": "cms-31",
@@ -6073,8 +6109,8 @@
             "opponentScore": 67,
             "scoreSource": "maxpreps",
             "scoreSourceUrl": null,
-            "scoreUpdatedAt": "2026-12-28T22:43:22.790Z",
-            "updatedAt": "2026-12-28T22:43:22.792Z"
+            "scoreUpdatedAt": "2026-12-29T07:25:20.668Z",
+            "updatedAt": "2026-12-29T07:25:20.670Z"
           },
           {
             "id": "cms-33",
@@ -6091,8 +6127,8 @@
             "opponentScore": 60,
             "scoreSource": "maxpreps",
             "scoreSourceUrl": null,
-            "scoreUpdatedAt": "2026-12-28T22:43:23.348Z",
-            "updatedAt": "2026-12-28T22:43:23.350Z"
+            "scoreUpdatedAt": "2026-12-29T07:25:21.250Z",
+            "updatedAt": "2026-12-29T07:25:21.252Z"
           },
           {
             "id": "cms-34",
@@ -6109,8 +6145,8 @@
             "opponentScore": 39,
             "scoreSource": "maxpreps",
             "scoreSourceUrl": null,
-            "scoreUpdatedAt": "2026-12-28T22:43:23.625Z",
-            "updatedAt": "2026-12-28T22:43:23.627Z"
+            "scoreUpdatedAt": "2026-12-29T07:25:21.539Z",
+            "updatedAt": "2026-12-29T07:25:21.543Z"
           },
           {
             "id": "cms-35",
@@ -6127,8 +6163,8 @@
             "opponentScore": 48,
             "scoreSource": "maxpreps",
             "scoreSourceUrl": null,
-            "scoreUpdatedAt": "2026-12-28T22:43:23.904Z",
-            "updatedAt": "2026-12-28T22:43:23.905Z"
+            "scoreUpdatedAt": "2026-12-29T07:25:21.829Z",
+            "updatedAt": "2026-12-29T07:25:21.832Z"
           },
           {
             "id": "cms-36",
@@ -6145,8 +6181,8 @@
             "opponentScore": 43,
             "scoreSource": "maxpreps",
             "scoreSourceUrl": null,
-            "scoreUpdatedAt": "2026-12-28T22:43:24.182Z",
-            "updatedAt": "2026-12-28T22:43:24.184Z"
+            "scoreUpdatedAt": "2026-12-29T07:25:22.122Z",
+            "updatedAt": "2026-12-29T07:25:22.127Z"
           },
           {
             "id": "cms-37",
@@ -6163,8 +6199,8 @@
             "opponentScore": 34,
             "scoreSource": "maxpreps",
             "scoreSourceUrl": null,
-            "scoreUpdatedAt": "2026-12-28T22:43:24.463Z",
-            "updatedAt": "2026-12-28T22:43:24.465Z"
+            "scoreUpdatedAt": "2026-12-29T07:25:22.414Z",
+            "updatedAt": "2026-12-29T07:25:22.417Z"
           },
           {
             "id": "cms-40",
@@ -6181,8 +6217,8 @@
             "opponentScore": 50,
             "scoreSource": "maxpreps",
             "scoreSourceUrl": "https://www.maxpreps.com/ca/basketball/game/bonita-vista-chula-vista-vs-carlsbad/12-23-2026/?c=e0620fd0-8900-4001-a9d9-d79598c1dc4a",
-            "scoreUpdatedAt": "2026-12-28T22:43:25.457Z",
-            "updatedAt": "2026-12-28T22:43:25.459Z"
+            "scoreUpdatedAt": "2026-12-29T07:25:23.268Z",
+            "updatedAt": "2026-12-29T07:25:23.270Z"
           },
           {
             "id": "cms-45",
@@ -6199,8 +6235,8 @@
             "opponentScore": null,
             "scoreSource": null,
             "scoreSourceUrl": null,
-            "scoreUpdatedAt": "2026-12-28T22:43:26.810Z",
-            "updatedAt": "2026-12-28T22:43:26.811Z"
+            "scoreUpdatedAt": "2026-12-29T07:25:24.768Z",
+            "updatedAt": "2026-12-29T07:25:24.771Z"
           },
           {
             "id": "cms-46",
@@ -6217,8 +6253,8 @@
             "opponentScore": null,
             "scoreSource": null,
             "scoreSourceUrl": null,
-            "scoreUpdatedAt": "2026-12-28T22:43:27.068Z",
-            "updatedAt": "2026-12-28T22:43:27.069Z"
+            "scoreUpdatedAt": "2026-12-29T07:25:25.033Z",
+            "updatedAt": "2026-12-29T07:25:25.035Z"
           },
           {
             "id": "cms-47",
@@ -6235,8 +6271,8 @@
             "opponentScore": null,
             "scoreSource": null,
             "scoreSourceUrl": null,
-            "scoreUpdatedAt": "2026-12-28T22:43:27.325Z",
-            "updatedAt": "2026-12-28T22:43:27.326Z"
+            "scoreUpdatedAt": "2026-12-29T07:25:25.293Z",
+            "updatedAt": "2026-12-29T07:25:25.295Z"
           },
           {
             "id": "cms-49",
@@ -6253,8 +6289,8 @@
             "opponentScore": null,
             "scoreSource": null,
             "scoreSourceUrl": null,
-            "scoreUpdatedAt": "2026-12-28T22:43:27.840Z",
-            "updatedAt": "2026-12-28T22:43:27.841Z"
+            "scoreUpdatedAt": "2026-12-29T07:25:25.812Z",
+            "updatedAt": "2026-12-29T07:25:25.813Z"
           },
           {
             "id": "cms-50",
@@ -6271,8 +6307,8 @@
             "opponentScore": null,
             "scoreSource": null,
             "scoreSourceUrl": null,
-            "scoreUpdatedAt": "2026-12-28T22:43:28.097Z",
-            "updatedAt": "2026-12-28T22:43:28.098Z"
+            "scoreUpdatedAt": "2026-12-29T07:25:26.071Z",
+            "updatedAt": "2026-12-29T07:25:26.073Z"
           },
           {
             "id": "cms-51",
@@ -6289,8 +6325,8 @@
             "opponentScore": null,
             "scoreSource": null,
             "scoreSourceUrl": null,
-            "scoreUpdatedAt": "2026-12-28T22:43:28.355Z",
-            "updatedAt": "2026-12-28T22:43:28.356Z"
+            "scoreUpdatedAt": "2026-12-29T07:25:26.330Z",
+            "updatedAt": "2026-12-29T07:25:26.332Z"
           },
           {
             "id": "cms-52",
@@ -6307,8 +6343,8 @@
             "opponentScore": null,
             "scoreSource": null,
             "scoreSourceUrl": null,
-            "scoreUpdatedAt": "2026-12-28T22:43:28.613Z",
-            "updatedAt": "2026-12-28T22:43:28.614Z"
+            "scoreUpdatedAt": "2026-12-29T07:25:26.590Z",
+            "updatedAt": "2026-12-29T07:25:26.591Z"
           },
           {
             "id": "cms-53",
@@ -6325,8 +6361,8 @@
             "opponentScore": null,
             "scoreSource": null,
             "scoreSourceUrl": null,
-            "scoreUpdatedAt": "2026-12-28T22:43:28.873Z",
-            "updatedAt": "2026-12-28T22:43:28.875Z"
+            "scoreUpdatedAt": "2026-12-29T07:25:26.848Z",
+            "updatedAt": "2026-12-29T07:25:26.849Z"
           },
           {
             "id": "cms-54",
@@ -6343,8 +6379,8 @@
             "opponentScore": null,
             "scoreSource": null,
             "scoreSourceUrl": null,
-            "scoreUpdatedAt": "2026-12-28T22:43:29.148Z",
-            "updatedAt": "2026-12-28T22:43:29.150Z"
+            "scoreUpdatedAt": "2026-12-29T07:25:27.106Z",
+            "updatedAt": "2026-12-29T07:25:27.108Z"
           },
           {
             "id": "cms-55",
@@ -6361,8 +6397,8 @@
             "opponentScore": null,
             "scoreSource": null,
             "scoreSourceUrl": null,
-            "scoreUpdatedAt": "2026-12-28T22:43:29.407Z",
-            "updatedAt": "2026-12-28T22:43:29.407Z"
+            "scoreUpdatedAt": "2026-12-29T07:25:27.367Z",
+            "updatedAt": "2026-12-29T07:25:27.369Z"
           },
           {
             "id": "cms-56",
@@ -6379,8 +6415,8 @@
             "opponentScore": null,
             "scoreSource": null,
             "scoreSourceUrl": null,
-            "scoreUpdatedAt": "2026-12-28T22:43:29.663Z",
-            "updatedAt": "2026-12-28T22:43:29.664Z"
+            "scoreUpdatedAt": "2026-12-29T07:25:27.629Z",
+            "updatedAt": "2026-12-29T07:25:27.631Z"
           },
           {
             "id": "cms-170",
@@ -6397,8 +6433,8 @@
             "opponentScore": 29,
             "scoreSource": "maxpreps",
             "scoreSourceUrl": null,
-            "scoreUpdatedAt": "2026-12-28T22:43:23.068Z",
-            "updatedAt": "2026-12-28T22:43:23.071Z"
+            "scoreUpdatedAt": "2026-12-29T07:25:20.958Z",
+            "updatedAt": "2026-12-29T07:25:20.961Z"
           },
           {
             "id": "cms-172",
@@ -6415,8 +6451,8 @@
             "opponentScore": 41,
             "scoreSource": "maxpreps",
             "scoreSourceUrl": "https://www.maxpreps.com/ca/association/cif-san-diego-section/basketball/scores/?date=12%2F26%2F2026",
-            "scoreUpdatedAt": "2026-12-28T22:43:25.740Z",
-            "updatedAt": "2026-12-28T22:43:25.742Z"
+            "scoreUpdatedAt": "2026-12-29T07:25:23.649Z",
+            "updatedAt": "2026-12-29T07:25:23.651Z"
           },
           {
             "id": "cms-420",
@@ -6433,8 +6469,8 @@
             "opponentScore": 56,
             "scoreSource": "maxpreps",
             "scoreSourceUrl": "https://www.maxpreps.com/ca/basketball/game/carlsbad-vs-university-city-san-diego/12-21-2026/?c=005ba580-26e7-416b-86bb-a19ca0f26d69",
-            "scoreUpdatedAt": "2026-12-28T22:43:24.744Z",
-            "updatedAt": "2026-12-28T22:43:24.746Z"
+            "scoreUpdatedAt": "2026-12-29T07:25:22.702Z",
+            "updatedAt": "2026-12-29T07:25:22.704Z"
           },
           {
             "id": "cms-421",
@@ -6451,8 +6487,44 @@
             "opponentScore": 38,
             "scoreSource": "maxpreps",
             "scoreSourceUrl": "https://www.maxpreps.com/ca/basketball/game/carlsbad-vs-san-diego/12-22-2026/?c=20c79025-bffe-4e3b-8acb-3a49fc79d230&tab=Matchup",
-            "scoreUpdatedAt": "2026-12-28T22:43:25.024Z",
-            "updatedAt": "2026-12-28T22:43:25.027Z"
+            "scoreUpdatedAt": "2026-12-29T07:25:22.985Z",
+            "updatedAt": "2026-12-29T07:25:22.987Z"
+          },
+          {
+            "id": "cms-422",
+            "date": "2026-12-28",
+            "startsAt": "2026-12-29T01:25:00.000Z",
+            "timeTBD": false,
+            "eventTitle": null,
+            "leagueGame": false,
+            "opponent": "Verrado",
+            "site": "home",
+            "venue": null,
+            "status": "scheduled",
+            "teamScore": null,
+            "opponentScore": null,
+            "scoreSource": null,
+            "scoreSourceUrl": null,
+            "scoreUpdatedAt": "2026-12-29T07:25:23.867Z",
+            "updatedAt": "2026-12-29T07:25:23.869Z"
+          },
+          {
+            "id": "cms-423",
+            "date": "2026-12-29",
+            "startsAt": "2026-12-30T03:00:00.000Z",
+            "timeTBD": false,
+            "eventTitle": null,
+            "leagueGame": false,
+            "opponent": "St. Anthony",
+            "site": "home",
+            "venue": null,
+            "status": "scheduled",
+            "teamScore": null,
+            "opponentScore": null,
+            "scoreSource": null,
+            "scoreSourceUrl": null,
+            "scoreUpdatedAt": "2026-12-29T07:25:24.189Z",
+            "updatedAt": "2026-12-29T07:25:24.222Z"
           }
         ]
       },
