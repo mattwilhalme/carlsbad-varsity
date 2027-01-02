@@ -1,7 +1,7 @@
 {
   "articles": {
     "version": "north-county-varsity.articles.v1",
-    "generatedAt": "2027-01-02T07:06:37.193Z",
+    "generatedAt": "2027-01-02T17:30:43.070Z",
     "outsideCoverage": [
       {
         "id": "4",
@@ -171,7 +171,7 @@
   },
   "homepage": {
     "version": "north-county-varsity.homepage.v1",
-    "generatedAt": "2027-01-02T07:06:37.316Z",
+    "generatedAt": "2027-01-02T17:30:43.168Z",
     "homepage": {
       "id": "1",
       "title": "North County Varsity",
@@ -197,7 +197,7 @@
   },
   "scheduleDisplay": {
     "version": "north-county-varsity.schedule-display.v2",
-    "generatedAt": "2027-01-02T07:06:41.239Z",
+    "generatedAt": "2027-01-02T17:30:46.430Z",
     "display": {
       "id": "1",
       "title": "North County Varsity Schedule Display",
@@ -3474,6 +3474,24 @@
               "updatedAt": "2026-12-30T15:23:28.935Z"
             },
             {
+              "id": "cms-427",
+              "date": "2026-12-30",
+              "startsAt": "2026-12-30T18:30:00.000Z",
+              "timeTBD": false,
+              "eventTitle": "Tournament",
+              "leagueGame": false,
+              "opponent": "High Tech CV",
+              "site": "neutral",
+              "venue": null,
+              "status": "final",
+              "teamScore": 55,
+              "opponentScore": 52,
+              "scoreSource": "maxpreps",
+              "scoreSourceUrl": "https://www.maxpreps.com/ca/basketball/game/high-tech-cv-chula-vista-vs-vista/12-30-2026/?c=7d4949c9-a23d-4be7-a598-3a0af4ffc807",
+              "scoreUpdatedAt": "2027-01-02T17:28:31.958Z",
+              "updatedAt": "2027-01-02T17:28:31.962Z"
+            },
+            {
               "id": "cms-385",
               "date": "2026-12-31",
               "startsAt": "2027-01-01T01:30:00.000Z",
@@ -3483,13 +3501,13 @@
               "opponent": "Morse",
               "site": "away",
               "venue": null,
-              "status": "scheduled",
-              "teamScore": null,
-              "opponentScore": null,
-              "scoreSource": null,
-              "scoreSourceUrl": null,
-              "scoreUpdatedAt": "2026-12-19T19:40:23.919Z",
-              "updatedAt": "2026-12-19T19:40:23.920Z"
+              "status": "final",
+              "teamScore": 36,
+              "opponentScore": 78,
+              "scoreSource": "maxpreps",
+              "scoreSourceUrl": "https://www.maxpreps.com/ca/vista/vista-panthers/basketball/schedule/",
+              "scoreUpdatedAt": "2027-01-02T17:27:58.690Z",
+              "updatedAt": "2027-01-02T17:27:58.695Z"
             },
             {
               "id": "cms-386",
@@ -10955,13 +10973,13 @@
             "opponent": "Morse",
             "site": "away",
             "venue": null,
-            "status": "scheduled",
-            "teamScore": null,
-            "opponentScore": null,
-            "scoreSource": null,
-            "scoreSourceUrl": null,
-            "scoreUpdatedAt": "2026-12-19T19:40:23.919Z",
-            "updatedAt": "2026-12-19T19:40:23.920Z"
+            "status": "final",
+            "teamScore": 36,
+            "opponentScore": 78,
+            "scoreSource": "maxpreps",
+            "scoreSourceUrl": "https://www.maxpreps.com/ca/vista/vista-panthers/basketball/schedule/",
+            "scoreUpdatedAt": "2027-01-02T17:27:58.690Z",
+            "updatedAt": "2027-01-02T17:27:58.695Z"
           },
           {
             "id": "cms-386",
@@ -11214,6 +11232,24 @@
             "scoreSourceUrl": "https://www.maxpreps.com/ca/basketball/game/san-diego-vs-vista/12-29-2026/?c=f3e44c9f-73bd-462d-abba-385f83e82b46",
             "scoreUpdatedAt": "2026-12-30T15:23:28.933Z",
             "updatedAt": "2026-12-30T15:23:28.935Z"
+          },
+          {
+            "id": "cms-427",
+            "date": "2026-12-30",
+            "startsAt": "2026-12-30T18:30:00.000Z",
+            "timeTBD": false,
+            "eventTitle": "Tournament",
+            "leagueGame": false,
+            "opponent": "High Tech CV",
+            "site": "neutral",
+            "venue": null,
+            "status": "final",
+            "teamScore": 55,
+            "opponentScore": 52,
+            "scoreSource": "maxpreps",
+            "scoreSourceUrl": "https://www.maxpreps.com/ca/basketball/game/high-tech-cv-chula-vista-vs-vista/12-30-2026/?c=7d4949c9-a23d-4be7-a598-3a0af4ffc807",
+            "scoreUpdatedAt": "2027-01-02T17:28:31.958Z",
+            "updatedAt": "2027-01-02T17:28:31.962Z"
           }
         ]
       }
